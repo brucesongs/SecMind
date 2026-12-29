@@ -32,15 +32,15 @@
     "wireless-telecom": 7
   },
   "by_status": {
-    "draft": 144,
-    "review": 9
+    "draft": 134,
+    "review": 19
   },
   "by_risk_level": {
     "high": 96,
     "low": 8,
     "medium": 49
   },
-  "contract_compliant": 9,
+  "contract_compliant": 19,
   "capabilities": [
     {
       "id": "skill:5g-6g-telecom-attack-advanced",
@@ -107,28 +107,30 @@
       "domain": "identity-attack",
       "category": "enterprise-cloud",
       "version": "0.2.0.2",
-      "compatibility": [
-        "claude-code",
-        "claude-sonnet-4.5",
-        "cursor",
-        "windsurf",
-        "openclaw"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "Active Directory Certificate Services (AD CS) abuse — ESC1-ESC15 attack patterns, PKINIT, PetitPotam to AD CS to Domain Admin chains, CVE-2022-26923 (Certifried), Shadow Credentials, Golden Certificate, certificate template ACL abuse, NTLM relay to web enrollment.",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved Active Directory security assessment scope.",
+          "ESC techniques depend on certificate template configuration, enrollment rights, and domain policy.",
+          "Successful certificate abuse must be mapped to a concrete template and identity path.",
+          "Domain-wide impact claims require evidence beyond a single controlled demonstration."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill ad-cs-abuse",
+          "python3 validation/validate-payloads.py --skill ad-cs-abuse",
+          "python3 validation/validate-testcases.py --skill ad-cs-abuse"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:privilege-escalation"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -596,27 +598,30 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "API Security Testing covers security assessment across three major API architectures: REST, GraphQL, and gRPC, focusing on the OWASP API Security Top 10 core risks: Broken Authentication, Broken Object Level Authorization (BOLA), Excessive Data Exposure, Rate Limiting Bypass.",
-      "last_reviewed": "2026-12-22",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved API security assessment scope.",
+          "REST, GraphQL, and gRPC require architecture-specific authorization and rate-limit tests.",
+          "Automated endpoint discovery can miss unpublished, internal, or generated routes.",
+          "Findings must be tied to a concrete request, response, and authorization context."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill api-security",
+          "python3 validation/validate-payloads.py --skill api-security",
+          "python3 validation/validate-testcases.py --skill api-security"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:api-auth-signing-bypass"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -2413,27 +2418,30 @@
       "domain": "identity-attack",
       "category": "cloud-identity",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "Identity Provider (IdP) attack patterns covering OAuth 2.0/OIDC, SAML, JWT, token theft/replay, MFA fatigue, service principal abuse (Azure AD/Entra ID), Okta, Auth0, Keycloak, and modern identity-based attacks.",
-      "last_reviewed": "2026-11-25",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved identity-provider assessment scope.",
+          "OAuth, OIDC, SAML, and vendor-specific behavior differs by implementation and configuration.",
+          "Token replay and session findings must be tied to issuer, audience, expiry, and client state.",
+          "Testing must not expose or retain production user credentials or refresh tokens."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill identity-provider-attack",
+          "python3 validation/validate-payloads.py --skill identity-provider-attack",
+          "python3 validation/validate-testcases.py --skill identity-provider-attack"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:ad-cs-abuse"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -3004,27 +3012,30 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "Network penetration testing covering the full attack chain from reconnaissance, port scanning, and service fingerprinting through vulnerability assessment, exploitation, traffic sniffing, and MITM attacks.",
-      "last_reviewed": "2026-11-30",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved network engagement scope.",
+          "Results depend on reachable segments, timing, filtering, and permission to generate traffic.",
+          "Service fingerprinting is probabilistic and must not be treated as definitive product evidence.",
+          "Exploitation must remain within the declared boundary and preserve rollback evidence."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill network-pentest",
+          "python3 validation/validate-payloads.py --skill network-pentest",
+          "python3 validation/validate-testcases.py --skill network-pentest"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:recon-osint"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -3035,27 +3046,30 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "Network Sniffing and MITM attacks focus on intercepting, analyzing, and manipulating network traffic between two communicating parties.",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only where traffic interception is explicitly authorized.",
+          "Cleartext capture, TLS interception, and credential observation must follow data-handling restrictions.",
+          "MITM success depends on routing, ARP behavior, certificate trust, and protocol hardening.",
+          "Absence of interception on one path does not prove network-wide protection."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill network-sniffing-mitm",
+          "python3 validation/validate-payloads.py --skill network-sniffing-mitm",
+          "python3 validation/validate-testcases.py --skill network-sniffing-mitm"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:network-tunneling-proxy"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -3157,28 +3171,30 @@
       "domain": "identity-attack",
       "category": "privileged-access-management",
       "version": "0.2.0.2",
-      "compatibility": [
-        "claude-code",
-        "claude-sonnet-4.5",
-        "cursor",
-        "windsurf",
-        "openclaw"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "Privileged Access Management (PAM) vendor abuse — VENDOR-BOUND: covers only CyberArk, BeyondTrust, Delinea, One Identity, ManageEngine, WALLIX, Devolutions, Xton; generic/domestic/custom PAM products are NOT covered here — use the vendor-agnostic five-layer framework in guides/generic-pam-testing-framework-guide.md instead. Vendor-specific abuse includes — CyberArk PVWA/PSM/EPV/AIM/CFE, BeyondTrust PRA/Password Safe/Identity Security Insights, Delinea Secret Server/Privilege Manager, One Identity Safeguard, ManageEngine Password Manager Pro, WALLIX Bastion, Devolutions Server, Xton Core. Covers PVWA auth bypass (CVE-2025-32564 area), CyberArk safe enumeration via WebSocket, credential file (.cue) theft and decryption, PSM session hijacking, AIM/CCP provider abuse, master key escrow analysis, BeyondTrust SAML account injection (CVE-2022-2451), Password Safe API abuse, session recording tampering, Delinea OAuth token theft, DPAPI-protected agent config extraction, distributed engine lateral movement, One Identity Safeguard SSL pinning bypass, ManageEngine PMP API key enumeration, PostgreSQL backend extraction (CVE-2022-28226 area), pass-the-hash in PAM contexts, golden ticket interaction with PAM credential rotation, and modern ransomware operator TTPs targeting PAM (BlackCat/ALPHV, LockBit, Royal/BlackSuit).",
-      "last_reviewed": "2026-12-22",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved privileged-access-management assessment scope.",
+          "Vendor coverage is explicit and does not generalize to unlisted domestic or custom PAM products.",
+          "Session and credential findings must preserve confidentiality and avoid production secret retention.",
+          "Exploit evidence must identify product version, configuration, and affected component."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill pam-privilege-attack",
+          "python3 validation/validate-payloads.py --skill pam-privilege-attack",
+          "python3 validation/validate-testcases.py --skill pam-privilege-attack"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:privilege-escalation"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -4411,27 +4427,30 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "Virtual Private Networks (VPNs) are a critical component of enterprise network security, providing encrypted tunnels for remote access and site-to-site connectivity.",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only against approved VPN endpoints and test accounts.",
+          "Vendor implementation, protocol mode, certificate policy, and patch level change exploitability.",
+          "Credential attacks must remain bounded and must not retain reusable production secrets.",
+          "A failed technique does not prove that the VPN architecture is secure."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill vpn-attack",
+          "python3 validation/validate-payloads.py --skill vpn-attack",
+          "python3 validation/validate-testcases.py --skill vpn-attack"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:network-tunneling-proxy"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -4600,27 +4619,30 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "SQL injection attacks and defense - covering all major SQLi types including error-based, union-based, blind (boolean/time), double query (error-based), stacked queries, and out-of-band injection.",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved application security test scope.",
+          "Payload success depends on database engine, query construction, error handling, and output behavior.",
+          "A blocked payload does not prove that all injection paths in the application are remediated.",
+          "Blind and out-of-band techniques require observable time, boolean, DNS, or HTTP channels."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill web-sqli",
+          "python3 validation/validate-payloads.py --skill web-sqli",
+          "python3 validation/validate-testcases.py --skill web-sqli"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:payload-generation"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -4631,27 +4653,30 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "Server-Side Request Forgery (SSRF) attacks including basic, blind, and advanced bypass techniques, internal port scanning, cloud metadata extraction (AWS/GCP/Azure), protocol smuggling (gopher://, dict://, file://), and chained RCE exploitation.",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved application and network security test scope.",
+          "Internal reachability and cloud metadata access depend on egress policy and DNS resolution behavior.",
+          "DNS rebinding and redirect chains require environment-specific validation.",
+          "A blocked request does not prove that every outbound URL parser is safe."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill web-ssrf",
+          "python3 validation/validate-payloads.py --skill web-ssrf",
+          "python3 validation/validate-testcases.py --skill web-ssrf"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:network-tunneling-proxy"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -4662,27 +4687,30 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
-      "compatibility": [
-        "openclaw",
-        "claude-code",
-        "cursor",
-        "windsurf"
-      ],
+      "compatibility": ">=0.1.0a3",
       "description": "XSS (Cross-Site Scripting) is an attack that injects malicious scripts into trusted websites.",
-      "last_reviewed": "2026-11-16",
+      "last_reviewed": "2026-12-29",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an approved web application security test scope.",
+          "Exploitability depends on input sink, output context, browser parser behavior, and CSP enforcement.",
+          "Payload execution in one context does not generalize to other templates or frameworks.",
+          "Cookie theft demonstrations require explicit authorization and must not retain user data."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill web-xss",
+          "python3 validation/validate-payloads.py --skill web-xss",
+          "python3 validation/validate-testcases.py --skill web-xss"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:browser-qa"
+        ],
+        "contract_compliant": true
       }
     },
     {

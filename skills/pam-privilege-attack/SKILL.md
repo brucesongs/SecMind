@@ -3,12 +3,7 @@ name: pam-privilege-attack
 description: "Privileged Access Management (PAM) vendor abuse — VENDOR-BOUND: covers only CyberArk, BeyondTrust, Delinea, One Identity, ManageEngine, WALLIX, Devolutions, Xton; generic/domestic/custom PAM products are NOT covered here — use the vendor-agnostic five-layer framework in guides/generic-pam-testing-framework-guide.md instead. Vendor-specific abuse includes — CyberArk PVWA/PSM/EPV/AIM/CFE, BeyondTrust PRA/Password Safe/Identity Security Insights, Delinea Secret Server/Privilege Manager, One Identity Safeguard, ManageEngine Password Manager Pro, WALLIX Bastion, Devolutions Server, Xton Core. Covers PVWA auth bypass (CVE-2025-32564 area), CyberArk safe enumeration via WebSocket, credential file (.cue) theft and decryption, PSM session hijacking, AIM/CCP provider abuse, master key escrow analysis, BeyondTrust SAML account injection (CVE-2022-2451), Password Safe API abuse, session recording tampering, Delinea OAuth token theft, DPAPI-protected agent config extraction, distributed engine lateral movement, One Identity Safeguard SSL pinning bypass, ManageEngine PMP API key enumeration, PostgreSQL backend extraction (CVE-2022-28226 area), pass-the-hash in PAM contexts, golden ticket interaction with PAM credential rotation, and modern ransomware operator TTPs targeting PAM (BlackCat/ALPHV, LockBit, Royal/BlackSuit)."
 origin: kali-claw
 version: "0.2.0.2"
-compatibility:
-  - claude-code
-  - claude-sonnet-4.5
-  - cursor
-  - windsurf
-  - openclaw
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -59,7 +54,27 @@ metadata:
     - BlackCat
     - ALPHV
     - LockBit
-  last_reviewed: "2026-12-22"
+  last_reviewed: "2026-12-29"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an approved privileged-access-management assessment scope."
+    - "Vendor coverage is explicit and does not generalize to unlisted domestic or custom PAM products."
+    - "Session and credential findings must preserve confidentiality and avoid production secret retention."
+    - "Exploit evidence must identify product version, configuration, and affected component."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill pam-privilege-attack"
+    - "python3 validation/validate-payloads.py --skill pam-privilege-attack"
+    - "python3 validation/validate-testcases.py --skill pam-privilege-attack"
+  dependencies:
+    - "skill:privilege-escalation"
+  contract_compliant: true
 ---
 
 # Skill: Privileged Access Management (PAM) Privilege Attack

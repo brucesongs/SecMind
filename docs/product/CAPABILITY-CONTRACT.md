@@ -123,6 +123,8 @@ Every executable capability must record:
 7. Result status
 8. Output hash
 9. Error or refusal reason
+10. Concrete target capability IDs
+11. Previous record hash and current record hash for persisted audit chains
 
 The first MCP implementation records these fields for every `tools/call`.
 
@@ -150,21 +152,31 @@ Implemented:
   - `get_skill`
   - `search_skills`
   - `dependency_check`
+  - `knowledge_inventory`
+  - `list_knowledge`
+  - `get_knowledge`
+  - `search_knowledge`
+  - `run_tool`
+- Knowledge: `src/secmind/knowledge_contract.py`
+- Capability authorization: `src/secmind/capability_authorization.py`
+- Read-only Tool runner: `src/secmind/tool_runner.py`
 
 Current state:
 
 - 153 SKILL records are represented.
-- 9 skills have explicit contract-complete metadata.
-- 144 imported skills are marked as draft and contract-incomplete.
-- 1 Tool manifest is represented.
-- The MCP is read-only, deterministic, permission-controlled, audited, and exposes dependency checks.
+- 19 skills have explicit contract-complete metadata.
+- 134 imported skills are marked as draft and contract-incomplete.
+- 1 Tool manifest is represented and executable through the read-only runner.
+- 1 Knowledge pack is represented.
+- The capability graph has 156 records and 42 dependency edges, with 0 errors and 78 review warnings.
+- The MCP is read-only, deterministic, protected by tool and capability authorization, audited with a hash chain, and exposes dependency checks.
 
 See [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) and [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md).
 
 ## 8. Next Contract Milestones
 
-1. Define the Knowledge layer contract.
+1. Add the first external-source Knowledge pack.
 2. Continue contract review for high-value imported skills.
-3. Add the first executable Tool wrapper beyond manifest validation.
-4. Add per-capability authorization and tamper-evident audit persistence.
+3. Extend the read-only Tool wrapper beyond the repository linter.
+4. Add operator-facing audit-chain verification and retention policy.
 5. Extend dependency resolution to runtime installability and artifact provenance.

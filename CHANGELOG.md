@@ -2,6 +2,70 @@
 
 Older kali-claw and pre-reposition history remains available in Git history. This file now records SecMind product releases only.
 
+## 2026-12-29 — Knowledge Layer, Capability Authorization, Tool Runner, and Audit Chain
+
+> Version: `0.1.0a4`
+
+### Added
+
+- Knowledge layer contract and typed validation in `src/secmind/knowledge_contract.py`.
+- First Knowledge pack: `knowledge:capability-contract`, with structured facts, source citations, confidence, freshness, applicability, and counterexamples.
+- MCP Knowledge tools:
+  - `knowledge_inventory`
+  - `list_knowledge`
+  - `get_knowledge`
+  - `search_knowledge`
+- Second batch of ten reviewed high-value imported skills:
+  - `web-sqli`
+  - `web-xss`
+  - `web-ssrf`
+  - `api-security`
+  - `network-pentest`
+  - `network-sniffing-mitm`
+  - `vpn-attack`
+  - `ad-cs-abuse`
+  - `identity-provider-attack`
+  - `pam-privilege-attack`
+- First executable read-only Tool wrapper, `src/secmind/tool_runner.py`, for `tool:skill-lint`.
+- MCP `run_tool` operation for the approved read-only Tool manifest.
+- Capability-level authorization in `src/secmind/capability_authorization.py`, using exact capability IDs or glob patterns.
+- Tamper-evident audit persistence with schema v2, target capability IDs, previous-record hashes, and record hashes in a forward SHA-256 chain.
+- Dependency-resolution support for Knowledge capabilities.
+- Hardened Knowledge source-path validation against `file://`, Windows absolute paths, and traversal paths.
+- Tool runner argument validation for enumerated values and numeric bounds.
+- MCP `run_tool` output schema now includes the executed command array.
+- Empty MCP and capability allow-list environment values are rejected instead of silently denying everything.
+
+### Changed
+
+- Contract-complete skills increased from 9 to 19; imported skills still awaiting review decreased from 144 to 134.
+- The capability graph now contains 156 records: 153 skills, one Tool, one Knowledge pack, and one MCP capability.
+- MCP now exposes ten read-only tools and enforces both the outer tool allow-list and the inner capability allow-list.
+- MCP argument validation now runs before capability-target authorization so missing required fields are reported as validation errors rather than permission denials.
+- MCP passes its resolved capability policy into the Tool runner, preventing an environment-policy mismatch for the same request.
+- The version advanced to `0.1.0a4`.
+- Product documentation, generated skill documents, capability inventory, and CI now reflect the new layers and counts.
+
+### Validation
+
+- SecMind unit tests: 69/69 OK.
+- Skill lint: 153 skills; 0 errors; 0 warnings.
+- Payload validation: 153 skills; 0 errors; 44 skills with warnings.
+- Test-case validation: 2,091 cases; 0 errors; 16 skills with warnings.
+- Knowledge contract: 1/1 pack valid.
+- Tool contract: 1/1 manifest valid.
+- Controlled Tool runner: `tool:skill-lint` completed with exit code 0.
+- Capability graph: 156 records, 42 dependency edges, 0 errors, 78 review warnings.
+- Ruff checks passed for the targeted Python paths.
+
+### Known Limitations
+
+- The Tool runner is a controlled read-only wrapper, not an OS-level sandbox.
+- The runner and registry currently assume a repository checkout; root-level Tool and Knowledge manifests are not yet packaged for wheel distribution.
+- The audit chain detects JSONL modification but is not a digital signature and does not identify an attacker.
+- The Knowledge seed pack is internal normative material, not external research evidence.
+- Dependency resolution does not verify artifact provenance or runtime installability.
+
 ## 2026-12-29 — Cloud Posture, Tools Contract, and Dependency Resolution
 
 > Version: `0.1.0a3`

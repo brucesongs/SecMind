@@ -3,11 +3,7 @@ name: network-sniffing-mitm
 description: "Network Sniffing and MITM attacks focus on intercepting, analyzing, and manipulating network traffic between two communicating parties."
 origin: openclaw
 version: "0.2.0.2"
-compatibility:
-  - openclaw
-  - claude-code
-  - cursor
-  - windsurf
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -20,7 +16,27 @@ metadata:
   tool_count: 10
   guide_count: 3
   mitre: "TA0006-Credential Access"
-  last_reviewed: "2026-11-16"
+  last_reviewed: "2026-12-29"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only where traffic interception is explicitly authorized."
+    - "Cleartext capture, TLS interception, and credential observation must follow data-handling restrictions."
+    - "MITM success depends on routing, ARP behavior, certificate trust, and protocol hardening."
+    - "Absence of interception on one path does not prove network-wide protection."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill network-sniffing-mitm"
+    - "python3 validation/validate-payloads.py --skill network-sniffing-mitm"
+    - "python3 validation/validate-testcases.py --skill network-sniffing-mitm"
+  dependencies:
+    - "skill:network-tunneling-proxy"
+  contract_compliant: true
 ---
 
 

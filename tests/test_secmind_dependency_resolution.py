@@ -47,8 +47,8 @@ class VersionCompatibilityTests(unittest.TestCase):
 class DependencyResolutionTests(unittest.TestCase):
     def test_repository_graph_resolves_without_errors(self):
         report = dependency_report()
-        self.assertEqual(report.total_capabilities, 155)
-        self.assertEqual(report.total_dependencies, 32)
+        self.assertEqual(report.total_capabilities, 156)
+        self.assertEqual(report.total_dependencies, 42)
         self.assertTrue(report.ok)
         self.assertIn("skill:cloud-posture-hardening", report.resolved_order)
         self.assertIn("tool:skill-lint", report.resolved_order)
@@ -59,6 +59,7 @@ class DependencyResolutionTests(unittest.TestCase):
         report = dependency_report(
             index=index,
             tool_manifests=(),
+            knowledge_manifests=(),
             secmind_version="0.1.0a2",
             runtime_version="3.11.0",
         )
@@ -75,6 +76,7 @@ class DependencyResolutionTests(unittest.TestCase):
         report = dependency_report(
             index=index,
             tool_manifests=(),
+            knowledge_manifests=(),
             secmind_version="0.1.0a2",
             runtime_version="3.11.0",
         )
@@ -96,6 +98,7 @@ class DependencyResolutionTests(unittest.TestCase):
         report = dependency_report(
             index=index,
             tool_manifests=(),
+            knowledge_manifests=(),
             secmind_version="0.1.0a2",
             runtime_version="3.11.0",
         )
@@ -114,6 +117,7 @@ class DependencyResolutionTests(unittest.TestCase):
         report = dependency_report(
             index=index,
             tool_manifests=(),
+            knowledge_manifests=(),
             secmind_version="0.1.0a2",
             runtime_version="3.11.0",
         )

@@ -90,7 +90,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Define validation and audit requirements
 - Define composability rules
 
-**Status: first implementation complete.** Nine skills now have explicit contract-complete metadata, including the P0 cloud posture skill and four reviewed high-value imports; the remaining imports are explicitly marked draft and incomplete.
+**Status: first implementation complete.** Nineteen skills now have explicit contract-complete metadata: five P0 defensive skills and fourteen reviewed high-value imports. The remaining 134 imported skills are explicitly marked draft and incomplete.
 
 ### Phase 2 — MCP Foundation
 
@@ -98,7 +98,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Implement permission and audit boundaries
 - Validate with one security capability
 
-**Status: first implementation complete.** The read-only capability registry MCP exposes input/output schemas, permission decisions, audit records, and dependency compatibility checks.
+**Status: first implementation complete.** The read-only capability registry MCP exposes ten tools, input/output schemas, an MCP tool allow-list, capability-level authorization, audit records, a tamper-evident JSONL hash chain, and dependency compatibility checks. Its `run_tool` operation executes only the approved read-only `tool:skill-lint` wrapper.
 
 ### Phase 3 — Capability Marketplace
 
@@ -128,11 +128,12 @@ This project starts from the completed legacy skill corpus, including:
 - Authorization, sandbox, and audit foundations
 - Agentic AI security capabilities
 
-The imported foundation is now augmented with five SecMind P0 defensive skills and four reviewed high-value legacy capabilities.
+The imported foundation is now augmented with five SecMind P0 defensive skills. Fourteen high-value imported skills have reviewed contracts; the other imported skills remain explicitly incomplete.
 
 ## 9. Next Priority
 
-1. Define the Knowledge layer contract
+1. Add the first external-source Knowledge pack with confidence and freshness review
 2. Continue reviewing high-value imported skills in bounded batches
-3. Add the first side-effect-free Tool wrapper beyond contract validation
-4. Add per-capability authorization and tamper-evident audit persistence
+3. Extend the read-only Tool wrapper without claiming OS sandbox isolation
+4. Add operator-facing audit-chain verification and retention policy
+5. Extend dependency resolution to installability and artifact provenance

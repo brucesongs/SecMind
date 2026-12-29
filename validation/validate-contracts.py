@@ -11,16 +11,22 @@ import argparse
 import json
 import sys
 from secmind.dependency_resolution import dependency_report
+from secmind.knowledge_contract import load_knowledge_manifests
 from secmind.tools_contract import load_tool_manifests
 
 
 def build_report() -> dict:
-    manifests = load_tool_manifests()
-    report = dependency_report(tool_manifests=manifests)
+    tool_manifests = load_tool_manifests()
+    knowledge_manifests = load_knowledge_manifests()
+    report = dependency_report(tool_manifests=tool_manifests)
     document = report.to_dict()
     document["tools"] = {
-        "total": len(manifests),
-        "ids": [manifest.id for manifest in manifests],
+        "total": len(tool_manifests),
+        "ids": [manifest.id for manifest in tool_manifests],
+    }
+    document["knowledge"] = {
+        "total": len(knowledge_manifests),
+        "ids": [manifest.id for manifest in knowledge_manifests],
     }
     return document
 
@@ -42,6 +48,10 @@ def main() -> None:
         print(
             f"Tools: {document['tools']['total']} "
             f"({', '.join(document['tools']['ids'])})"
+        )
+        print(
+            f"Knowledge: {document['knowledge']['total']} "
+            f"({', '.join(document['knowledge']['ids'])})"
         )
         print(
             f"Issues: {document['issue_count']} "

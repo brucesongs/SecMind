@@ -124,3 +124,33 @@ The first seed manifest is:
 It wraps the repository's deterministic skill lint operation. It is read-only, bounded by a timeout, and has no side effects.
 
 The manifest is intentionally conservative: it proves the contract shape before SecMind begins wrapping higher-risk external security tools.
+
+
+## 10. Controlled Read-Only Runner
+
+`src/secmind/tool_runner.py` is the first executable wrapper:
+
+```bash
+PYTHONPATH=src python3 -m secmind.tool_runner tool:skill-lint --skill cloud-posture-hardening
+```
+
+The runner only accepts a manifest loaded from `tools/manifests`. Before execution it rejects deprecated tools, non-read-only authorization, declared side effects, retry policies other than `no-retry`, invalid timeouts, and invalid arguments. It executes from the repository root and enforces the manifest timeout.
+
+The result records:
+
+- Tool ID
+- Executed command
+- Exit code
+- stdout and stderr
+- Timeout flag
+- Duration in milliseconds
+- SHA-256 output hash
+- Status
+
+The MCP `run_tool` operation uses the same runner and is additionally protected by the MCP tool allow-list and capability-level authorization.
+
+The current runner assumes a repository checkout. Packaging the root-level `tools/` and `knowledge/` manifests into a wheel is a later distribution milestone; the module entry point does not by itself make an installed package self-contained.
+
+### Runner Boundary
+
+This is a controlled read-only wrapper, not an OS sandbox. It is appropriate for the repository-local skill linter. Higher-risk external tools require a separate isolation design, operator approval, scope binding, and rollback evidence before they can be admitted.

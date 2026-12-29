@@ -3,12 +3,7 @@ name: ad-cs-abuse
 description: "Active Directory Certificate Services (AD CS) abuse — ESC1-ESC15 attack patterns, PKINIT, PetitPotam to AD CS to Domain Admin chains, CVE-2022-26923 (Certifried), Shadow Credentials, Golden Certificate, certificate template ACL abuse, NTLM relay to web enrollment."
 origin: kali-claw
 version: "0.2.0.2"
-compatibility:
-  - claude-code
-  - claude-sonnet-4.5
-  - cursor
-  - windsurf
-  - openclaw
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -22,7 +17,7 @@ metadata:
   tool_count: 13
   guide_count: 1
   mitre: "T1552-Unsecured Credentials"
-  last_reviewed: "2026-11-16"
+  last_reviewed: "2026-12-29"
   keywords:
     - AD CS
     - PKI
@@ -37,6 +32,26 @@ metadata:
     - Shadow Credentials
     - Golden Certificate
     - NTLM relay
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an approved Active Directory security assessment scope."
+    - "ESC techniques depend on certificate template configuration, enrollment rights, and domain policy."
+    - "Successful certificate abuse must be mapped to a concrete template and identity path."
+    - "Domain-wide impact claims require evidence beyond a single controlled demonstration."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill ad-cs-abuse"
+    - "python3 validation/validate-payloads.py --skill ad-cs-abuse"
+    - "python3 validation/validate-testcases.py --skill ad-cs-abuse"
+  dependencies:
+    - "skill:privilege-escalation"
+  contract_compliant: true
 ---
 
 

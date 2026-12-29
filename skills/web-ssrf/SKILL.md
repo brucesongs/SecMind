@@ -3,11 +3,7 @@ name: web-ssrf
 description: "Server-Side Request Forgery (SSRF) attacks including basic, blind, and advanced bypass techniques, internal port scanning, cloud metadata extraction (AWS/GCP/Azure), protocol smuggling (gopher://, dict://, file://), and chained RCE exploitation."
 origin: openclaw
 version: "0.2.0.2"
-compatibility:
-  - openclaw
-  - claude-code
-  - cursor
-  - windsurf
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -21,7 +17,27 @@ metadata:
   guide_count: 6
   owasp: "A10:2021-SSRF"
   mitre: "T1190-Exploit Public-Facing App"
-  last_reviewed: "2026-11-16"
+  last_reviewed: "2026-12-29"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an approved application and network security test scope."
+    - "Internal reachability and cloud metadata access depend on egress policy and DNS resolution behavior."
+    - "DNS rebinding and redirect chains require environment-specific validation."
+    - "A blocked request does not prove that every outbound URL parser is safe."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill web-ssrf"
+    - "python3 validation/validate-payloads.py --skill web-ssrf"
+    - "python3 validation/validate-testcases.py --skill web-ssrf"
+  dependencies:
+    - "skill:network-tunneling-proxy"
+  contract_compliant: true
 ---
 
 

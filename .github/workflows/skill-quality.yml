@@ -26,7 +26,17 @@ jobs:
         run: python3 validation/validate-payloads.py
       - name: Test-case validation
         run: python3 validation/validate-testcases.py
-      - name: Tool and dependency contract validation
+      - name: Knowledge and Tool contract validation
+        run: |
+          PYTHONPATH=src python3 -m secmind.knowledge_contract
+          PYTHONPATH=src python3 -m secmind.tools_contract
+      - name: Controlled Tool runner smoke test
+        run: PYTHONPATH=src python3 -m secmind.tool_runner tool:skill-lint --skill cloud-posture-hardening
+      - name: Tool, Knowledge, and dependency contract validation
         run: PYTHONPATH=src python3 validation/validate-contracts.py
       - name: Generated-document drift check
         run: python3 validation/gen-skill-handbook.py --check
+      - name: Capability inventory drift check
+        run: |
+          PYTHONPATH=src python3 scripts/build_capability_inventory.py
+          git diff --exit-code docs/product/CAPABILITY-INVENTORY.md docs/product/CAPABILITY-INVENTORY.json

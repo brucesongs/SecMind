@@ -3,11 +3,7 @@ name: web-xss
 description: "XSS (Cross-Site Scripting) is an attack that injects malicious scripts into trusted websites."
 origin: openclaw
 version: "0.2.0.2"
-compatibility:
-  - openclaw
-  - claude-code
-  - cursor
-  - windsurf
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -21,7 +17,27 @@ metadata:
   guide_count: 5
   owasp: "A03:2021-Injection"
   mitre: "T1189-Drive-by Compromise"
-  last_reviewed: "2026-11-16"
+  last_reviewed: "2026-12-29"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an approved web application security test scope."
+    - "Exploitability depends on input sink, output context, browser parser behavior, and CSP enforcement."
+    - "Payload execution in one context does not generalize to other templates or frameworks."
+    - "Cookie theft demonstrations require explicit authorization and must not retain user data."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill web-xss"
+    - "python3 validation/validate-payloads.py --skill web-xss"
+    - "python3 validation/validate-testcases.py --skill web-xss"
+  dependencies:
+    - "skill:browser-qa"
+  contract_compliant: true
 ---
 
 

@@ -13,6 +13,10 @@ import sys
 import uuid
 from typing import Any, Mapping
 
+from .capability_authorization import (
+    CapabilityAuthorizationPolicy,
+    target_capabilities_for_tool,
+)
 from .capability_registry import (
     TRACKS,
     capability_inventory,
@@ -20,6 +24,14 @@ from .capability_registry import (
     search_capabilities,
 )
 from .dependency_resolution import dependency_report
+from .knowledge_contract import (
+    KnowledgeContract,
+    get_knowledge,
+    knowledge_inventory,
+    load_knowledge_facts,
+    search_knowledge,
+)
+from .tool_runner import ToolRunner
 from .mcp_security import (
     AuditLog,
     PermissionPolicy,
@@ -30,7 +42,7 @@ from .mcp_security import (
 
 PROTOCOL_VERSION = "2026-01-28"
 SERVER_NAME = "secmind-capability-registry"
-SERVER_VERSION = "0.1.0a3"
+SERVER_VERSION = "0.1.0a4"
 CAPABILITY_ID = "mcp:secmind-capability-registry"
 DEFAULT_CALLER_ID = "local-agent"
 
@@ -183,7 +195,146 @@ _TOOLS: list[dict[str, Any]] = [
             "idempotentHint": True,
             "openWorldHint": False,
         },
-    }
+    },
+    {
+        "name": "knowledge_inventory",
+        "description": "Return SecMind Knowledge pack totals by track, status, and confidence.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "total": {"type": "integer", "minimum": 0},
+                "by_track": {"type": "object"},
+                "by_status": {"type": "object"},
+                "by_confidence": {"type": "object"},
+                "contract_compliant": {"type": "integer", "minimum": 0},
+            },
+            "required": ["total", "by_track", "by_status", "by_confidence", "contract_compliant"],
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "title": "Knowledge inventory",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    {
+        "name": "list_knowledge",
+        "description": "List SecMind Knowledge packs, optionally filtered by track.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "track": {"type": "string", "enum": list(TRACKS)},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 500},
+            },
+            "additionalProperties": False,
+        },
+        "outputSchema": {"type": "array", "items": {"type": "object"}},
+        "annotations": {
+            "title": "List knowledge",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    {
+        "name": "get_knowledge",
+        "description": "Return one SecMind Knowledge pack and its structured facts by exact ID.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"id": {"type": "string", "minLength": 1}},
+            "required": ["id"],
+            "additionalProperties": False,
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string"},
+                "layer": {"type": "string"},
+                "facts": {"type": "object"},
+            },
+            "required": ["id", "layer", "facts"],
+            "additionalProperties": True,
+        },
+        "annotations": {
+            "title": "Get knowledge",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    {
+        "name": "search_knowledge",
+        "description": "Search SecMind Knowledge packs by free text and track.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "query": {"type": "string"},
+                "track": {"type": "string", "enum": list(TRACKS)},
+                "limit": {"type": "integer", "minimum": 1, "maximum": 500},
+            },
+            "additionalProperties": False,
+        },
+        "outputSchema": {"type": "array", "items": {"type": "object"}},
+        "annotations": {
+            "title": "Search knowledge",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    {
+        "name": "run_tool",
+        "description": "Execute one approved read-only SecMind Tool manifest with a bounded timeout.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "tool_id": {"type": "string", "enum": ["tool:skill-lint"]},
+                "skill": {"type": "string", "minLength": 1},
+                "json": {"type": "boolean"},
+            },
+            "required": ["tool_id", "skill"],
+            "additionalProperties": False,
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "tool_id": {"type": "string"},
+                "command": {"type": "array", "items": {"type": "string"}},
+                "exit_code": {"type": ["integer", "null"]},
+                "stdout": {"type": "string"},
+                "stderr": {"type": "string"},
+                "timed_out": {"type": "boolean"},
+                "duration_ms": {"type": "integer"},
+                "output_hash": {"type": "string"},
+                "status": {"type": "string"},
+            },
+            "required": [
+                "tool_id",
+                "command",
+                "exit_code",
+                "stdout",
+                "stderr",
+                "timed_out",
+                "duration_ms",
+                "output_hash",
+                "status",
+            ],
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "title": "Run approved read-only tool",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
 ]
 
 _TOOL_NAMES = frozenset(tool["name"] for tool in _TOOLS)
@@ -289,7 +440,11 @@ def _validate_arguments(tool: Mapping[str, Any], arguments: Mapping[str, Any]) -
                 raise MCPError(f"{field} must be <= {maximum}")
 
 
-def _invoke_tool(tool_name: str, arguments: Mapping[str, Any]) -> tuple[Any, str]:
+def _invoke_tool(
+    tool_name: str,
+    arguments: Mapping[str, Any],
+    capability_policy: CapabilityAuthorizationPolicy | None = None,
+) -> tuple[Any, str]:
     if tool_name == "capability_inventory":
         inventory = capability_inventory()
         payload = {
@@ -318,6 +473,51 @@ def _invoke_tool(tool_name: str, arguments: Mapping[str, Any]) -> tuple[Any, str
     if tool_name == "dependency_check":
         return dependency_report().to_dict(), "ok"
 
+    if tool_name == "knowledge_inventory":
+        inventory = knowledge_inventory()
+        return {
+            "total": inventory["total"],
+            "by_track": inventory["by_track"],
+            "by_status": inventory["by_status"],
+            "by_confidence": inventory["by_confidence"],
+            "contract_compliant": inventory["contract_compliant"],
+        }, "ok"
+
+    if tool_name == "list_knowledge":
+        track = arguments.get("track")
+        limit = int(arguments.get("limit", 50))
+        return search_knowledge(track=track, limit=limit), "ok"
+
+    if tool_name == "get_knowledge":
+        knowledge_id = str(arguments.get("id", ""))
+        payload = get_knowledge(knowledge_id)
+        if payload is None:
+            return {"error": f"knowledge not found: {knowledge_id}"}, "not_found"
+        manifest = KnowledgeContract.from_mapping(payload)
+        facts = load_knowledge_facts(manifest)
+        return {**payload, "facts": facts}, "ok"
+
+    if tool_name == "search_knowledge":
+        query = str(arguments.get("query", ""))
+        track = arguments.get("track")
+        limit = int(arguments.get("limit", 50))
+        return search_knowledge(query=query, track=track, limit=limit), "ok"
+
+    if tool_name == "run_tool":
+        tool_id = str(arguments.get("tool_id", ""))
+        runner_arguments: dict[str, Any] = {
+            "skill": str(arguments.get("skill", "")),
+        }
+        if "json" in arguments:
+            runner_arguments["json"] = bool(arguments["json"])
+        try:
+            result = ToolRunner(authorization_policy=capability_policy).run(
+                tool_id, runner_arguments
+            )
+        except ValueError as exc:
+            return {"error": str(exc)}, "error"
+        return result.to_dict(), "ok" if result.status == "ok" else "error"
+
     query = str(arguments.get("query", ""))
     track = arguments.get("track")
     domain = arguments.get("domain")
@@ -334,11 +534,13 @@ def _call_tool(
     jsonrpc_id: Any = None,
     audit_log: AuditLog | None = None,
     permission_policy: PermissionPolicy | None = None,
+    capability_policy: CapabilityAuthorizationPolicy | None = None,
 ) -> dict[str, Any]:
     args = dict(arguments or {})
     tool_name = str(args.get("name", ""))
     started_at = utc_now()
     request_id = _request_id(jsonrpc_id)
+    target_capability_ids: tuple[str, ...] = ()
     try:
         policy = permission_policy or PermissionPolicy.from_environment(_TOOL_NAMES)
     except ValueError as exc:
@@ -412,9 +614,10 @@ def _call_tool(
         raise MCPError(error, code=-32601)
 
     tool = next(tool for tool in _TOOLS if tool["name"] == tool_name)
-    tool_args = args.get("arguments") or {}
-    if not isinstance(tool_args, dict):
+    raw_tool_args = args.get("arguments") or {}
+    if not isinstance(raw_tool_args, dict):
         error = "tools/call arguments must be an object"
+        target_capability_ids = target_capabilities_for_tool(tool_name, {})
         audit_target = audit_log or _AUDIT_LOG
         audit_target.append(
             build_audit_record(
@@ -432,15 +635,85 @@ def _call_tool(
                 result_status="error",
                 output={"error": error},
                 error=error,
+                target_capability_ids=target_capability_ids,
             )
         )
         raise MCPError(error)
+    tool_args = raw_tool_args
+
+    target_capability_ids = target_capabilities_for_tool(tool_name, tool_args)
+    try:
+        _validate_arguments(tool, tool_args)
+        selected_capability_policy = (
+            capability_policy or CapabilityAuthorizationPolicy.from_environment()
+        )
+        capability_decision = selected_capability_policy.authorize_tool_call(
+            tool_name, tool_args
+        )
+    except MCPError as exc:
+        error = str(exc)
+        audit_target = audit_log or _AUDIT_LOG
+        audit_target.append(
+            build_audit_record(
+                request_id=request_id,
+                jsonrpc_id=jsonrpc_id,
+                caller_id=_caller_id(),
+                capability_id=CAPABILITY_ID,
+                capability_version=SERVER_VERSION,
+                tool_name=tool_name,
+                input_arguments=tool_args,
+                authorization_decision="allow" if decision.allowed else "deny",
+                authorization_reason=decision.reason,
+                started_at=started_at,
+                ended_at=utc_now(),
+                result_status="error",
+                output={"error": error},
+                error=error,
+                target_capability_ids=target_capability_ids,
+            )
+        )
+        raise
+    except ValueError as exc:
+        error = f"invalid capability authorization policy: {exc}"
+        target_capability_ids = target_capabilities_for_tool(tool_name, tool_args)
+        audit_target = audit_log or _AUDIT_LOG
+        audit_target.append(
+            build_audit_record(
+                request_id=request_id,
+                jsonrpc_id=jsonrpc_id,
+                caller_id=_caller_id(),
+                capability_id=CAPABILITY_ID,
+                capability_version=SERVER_VERSION,
+                tool_name=tool_name,
+                input_arguments=tool_args,
+                authorization_decision="deny",
+                authorization_reason="capability authorization policy configuration is invalid",
+                started_at=started_at,
+                ended_at=utc_now(),
+                result_status="error",
+                output={"error": error},
+                error=error,
+                target_capability_ids=target_capability_ids,
+            )
+        )
+        raise MCPError(error, code=-32003) from exc
+
+    target_capability_ids = capability_decision.target_capability_ids
+    authorization_allowed = decision.allowed and capability_decision.allowed
+    authorization_reason = (
+        decision.reason
+        if not decision.allowed
+        else capability_decision.reason
+    )
 
     try:
         if not decision.allowed:
             raise MCPPermissionError(decision.reason)
-        _validate_arguments(tool, tool_args)
-        payload, status = _invoke_tool(tool_name, tool_args)
+        if not capability_decision.allowed:
+            raise MCPPermissionError(capability_decision.reason)
+        payload, status = _invoke_tool(
+            tool_name, tool_args, selected_capability_policy
+        )
         is_error = status != "ok"
         result = {
             "content": _text_content(payload),
@@ -466,13 +739,14 @@ def _call_tool(
             capability_version=SERVER_VERSION,
             tool_name=tool_name,
             input_arguments=tool_args,
-            authorization_decision="allow" if decision.allowed else "deny",
-            authorization_reason=decision.reason,
+            authorization_decision="allow" if authorization_allowed else "deny",
+            authorization_reason=authorization_reason,
             started_at=started_at,
             ended_at=utc_now(),
             result_status=status,
             output=payload,
             error=error,
+            target_capability_ids=target_capability_ids,
         )
     )
 
@@ -488,6 +762,7 @@ def handle_request(
     *,
     audit_log: AuditLog | None = None,
     permission_policy: PermissionPolicy | None = None,
+    capability_policy: CapabilityAuthorizationPolicy | None = None,
 ) -> dict[str, Any]:
     """Handle one decoded JSON-RPC request and return a response object."""
 
@@ -520,6 +795,7 @@ def handle_request(
                     jsonrpc_id=request_id,
                     audit_log=audit_log,
                     permission_policy=permission_policy,
+                    capability_policy=capability_policy,
                 ),
             }
         raise MCPError(f"unknown method: {method}", code=-32601)

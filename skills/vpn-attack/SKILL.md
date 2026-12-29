@@ -3,11 +3,7 @@ name: vpn-attack
 description: "Virtual Private Networks (VPNs) are a critical component of enterprise network security, providing encrypted tunnels for remote access and site-to-site connectivity."
 origin: openclaw
 version: "0.2.0.2"
-compatibility:
-  - openclaw
-  - claude-code
-  - cursor
-  - windsurf
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -21,7 +17,27 @@ metadata:
   tool_count: 5
   guide_count: 8
   mitre: "T1133-External Remote Services, T1190-Exploit Public-Facing Application, T1078-Valid Accounts, T1046-Network Service Scanning"
-  last_reviewed: "2026-11-16"
+  last_reviewed: "2026-12-29"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only against approved VPN endpoints and test accounts."
+    - "Vendor implementation, protocol mode, certificate policy, and patch level change exploitability."
+    - "Credential attacks must remain bounded and must not retain reusable production secrets."
+    - "A failed technique does not prove that the VPN architecture is secure."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill vpn-attack"
+    - "python3 validation/validate-payloads.py --skill vpn-attack"
+    - "python3 validation/validate-testcases.py --skill vpn-attack"
+  dependencies:
+    - "skill:network-tunneling-proxy"
+  contract_compliant: true
 ---
 
 

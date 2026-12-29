@@ -1,0 +1,87 @@
+{
+  "layers": {
+    "value": ["skill", "mcp", "tool", "knowledge"],
+    "source": "docs/product/CAPABILITY-CONTRACT.md",
+    "applicability": "SecMind capability classification"
+  },
+  "tracks": {
+    "value": ["red", "blue", "purple", "governance"],
+    "source": "docs/product/CAPABILITY-CONTRACT.md",
+    "applicability": "Capability track assignment"
+  },
+  "status_values": {
+    "value": ["draft", "review", "stable", "deprecated"],
+    "source": "src/secmind/capability_contract.py",
+    "applicability": "Capability lifecycle metadata"
+  },
+  "risk_levels": {
+    "value": ["low", "medium", "high", "critical"],
+    "source": "src/secmind/capability_contract.py",
+    "applicability": "Capability risk classification"
+  },
+  "authorization_modes": {
+    "value": ["read-only", "scope-bound", "operator-approval"],
+    "source": "src/secmind/capability_contract.py",
+    "applicability": "Capability authorization boundary"
+  },
+  "common_metadata": {
+    "value": [
+      "id",
+      "name",
+      "layer",
+      "track",
+      "version",
+      "compatibility",
+      "status",
+      "risk_level",
+      "authorization",
+      "description",
+      "limitations",
+      "owner",
+      "last_reviewed",
+      "validation",
+      "dependencies",
+      "contract_compliant"
+    ],
+    "source": "docs/product/CAPABILITY-CONTRACT.md",
+    "applicability": "Publishable capability metadata"
+  },
+  "composability_rules": {
+    "value": [
+      "authorization scopes must overlap",
+      "risk levels must be compatible",
+      "output schema must match the next input schema",
+      "side effects must be declared",
+      "failure paths must be defined"
+    ],
+    "source": "docs/product/CAPABILITY-CONTRACT.md",
+    "applicability": "Capability composition review"
+  },
+  "audit_fields": {
+    "value": [
+      "caller identity",
+      "request id",
+      "capability id and version",
+      "input arguments",
+      "authorization decision",
+      "start and end time",
+      "result status",
+      "output hash",
+      "error or refusal reason"
+    ],
+    "source": "docs/product/CAPABILITY-CONTRACT.md",
+    "applicability": "Executable capability audit"
+  },
+  "validation_requirements": {
+    "value": [
+      "deterministic test",
+      "validation command",
+      "expected output",
+      "failure condition",
+      "evidence artifact",
+      "review cadence"
+    ],
+    "source": "docs/product/CAPABILITY-CONTRACT.md",
+    "applicability": "Capability publishability"
+  }
+}

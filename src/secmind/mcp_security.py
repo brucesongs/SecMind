@@ -1,17 +1,18 @@
-"""Permission and audit primitives for SecMind MCP servers."""
+"""Permission, audit, and tamper-evident persistence primitives."""
 
 from __future__ import annotations
 
 import hashlib
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Mapping, TextIO
+from typing import Any, Iterable, Mapping, TextIO
 
 
-AUDIT_SCHEMA_VERSION = 1
+AUDIT_SCHEMA_VERSION = 2
+GENESIS_RECORD_HASH = "0" * 64
 
 
 def canonical_json(value: Any) -> str:
@@ -24,6 +25,20 @@ def output_hash(value: Any) -> str:
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+
+
+def _record_hash(record: Mapping[str, Any]) -> str:
+    payload = dict(record)
+    payload.pop("record_hash", None)
+    return hashlib.sha256(canonical_json(payload).encode("utf-8")).hexdigest()
+
+
+def _is_hash(value: Any) -> bool:
+    return (
+        isinstance(value, str)
+        and len(value) == 64
+        and all(char in "0123456789abcdef" for char in value)
+    )
 
 
 @dataclass(frozen=True)
@@ -44,6 +59,8 @@ class PermissionPolicy:
         if raw is None:
             return cls(default_tools)
         requested = {item.strip() for item in raw.split(",") if item.strip()}
+        if not requested:
+            raise ValueError("SECMIND_MCP_ALLOWED_TOOLS must not be empty")
         unknown = requested - set(default_tools)
         if unknown:
             raise ValueError(
@@ -60,7 +77,7 @@ class PermissionPolicy:
 
 @dataclass(frozen=True)
 class AuditRecord:
-    """One auditable MCP tool invocation."""
+    """One auditable and chain-linked MCP tool invocation."""
 
     request_id: str
     jsonrpc_id: Any
@@ -76,6 +93,9 @@ class AuditRecord:
     result_status: str
     output_hash: str
     error: str | None
+    target_capability_ids: tuple[str, ...] = ()
+    previous_record_hash: str = GENESIS_RECORD_HASH
+    record_hash: str = ""
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -89,16 +109,108 @@ class AuditRecord:
             "input_arguments": self.input_arguments,
             "authorization_decision": self.authorization_decision,
             "authorization_reason": self.authorization_reason,
+            "target_capability_ids": list(self.target_capability_ids),
             "started_at": self.started_at,
             "ended_at": self.ended_at,
             "result_status": self.result_status,
             "output_hash": self.output_hash,
             "error": self.error,
+            "previous_record_hash": self.previous_record_hash,
+            "record_hash": self.record_hash,
         }
 
 
+@dataclass(frozen=True)
+class AuditChainVerification:
+    """Result of verifying one persisted audit chain."""
+
+    valid: bool
+    record_count: int
+    last_record_hash: str
+    error: str | None = None
+
+
+class AuditChainError(ValueError):
+    """Raised when an audit chain is invalid or cannot be extended."""
+
+
+def verify_audit_chain(path: str | Path) -> AuditChainVerification:
+    """Verify a JSONL audit file as a forward hash chain."""
+
+    audit_path = Path(path)
+    try:
+        lines = audit_path.read_text(encoding="utf-8").splitlines()
+    except OSError as exc:
+        return AuditChainVerification(
+            valid=False,
+            record_count=0,
+            last_record_hash=GENESIS_RECORD_HASH,
+            error=f"could not read audit chain: {exc}",
+        )
+
+    previous = GENESIS_RECORD_HASH
+    count = 0
+    for line_number, line in enumerate(lines, start=1):
+        if not line.strip():
+            continue
+        try:
+            record = json.loads(line)
+        except json.JSONDecodeError as exc:
+            return AuditChainVerification(
+                valid=False,
+                record_count=count,
+                last_record_hash=previous,
+                error=f"invalid JSON at line {line_number}: {exc}",
+            )
+        if not isinstance(record, dict):
+            return AuditChainVerification(
+                valid=False,
+                record_count=count,
+                last_record_hash=previous,
+                error=f"line {line_number} is not an audit object",
+            )
+        recorded_previous = record.get("previous_record_hash")
+        recorded_hash = record.get("record_hash")
+        if recorded_previous != previous:
+            return AuditChainVerification(
+                valid=False,
+                record_count=count,
+                last_record_hash=previous,
+                error=(
+                    f"broken previous hash at line {line_number}: "
+                    f"expected {previous}, found {recorded_previous}"
+                ),
+            )
+        if not _is_hash(recorded_hash):
+            return AuditChainVerification(
+                valid=False,
+                record_count=count,
+                last_record_hash=previous,
+                error=f"invalid record hash at line {line_number}",
+            )
+        expected_hash = _record_hash(record)
+        if recorded_hash != expected_hash:
+            return AuditChainVerification(
+                valid=False,
+                record_count=count,
+                last_record_hash=previous,
+                error=(
+                    f"record hash mismatch at line {line_number}: "
+                    f"expected {expected_hash}, found {recorded_hash}"
+                ),
+            )
+        previous = recorded_hash
+        count += 1
+    return AuditChainVerification(
+        valid=True,
+        record_count=count,
+        last_record_hash=previous,
+        error=None,
+    )
+
+
 class AuditLog:
-    """In-memory audit log with optional JSONL persistence."""
+    """In-memory audit log with tamper-evident JSONL persistence."""
 
     def __init__(self, sink: TextIO | None = None, path: str | Path | None = None):
         self._records: list[AuditRecord] = []
@@ -112,15 +224,69 @@ class AuditLog:
         path = os.getenv("SECMIND_AUDIT_PATH")
         return cls(sink=sink, path=path)
 
+    def _chain_head(self) -> str:
+        if self._path is not None and self._path.exists():
+            verification = verify_audit_chain(self._path)
+            if not verification.valid:
+                raise AuditChainError(verification.error or "audit chain is invalid")
+            if self._records and self._records[-1].record_hash != verification.last_record_hash:
+                raise AuditChainError("in-memory audit head does not match persisted chain")
+            return verification.last_record_hash
+        if self._records:
+            return self._records[-1].record_hash
+        return GENESIS_RECORD_HASH
+
     def append(self, record: AuditRecord) -> None:
-        self._records.append(record)
-        line = canonical_json(record.to_dict()) + "\n"
+        previous = self._chain_head()
+        record_dict = record.to_dict()
+        record_dict["previous_record_hash"] = previous
+        record_hash = _record_hash(record_dict)
+        record_dict["record_hash"] = record_hash
+        chained = replace(
+            record,
+            target_capability_ids=tuple(record_dict["target_capability_ids"]),
+            previous_record_hash=previous,
+            record_hash=record_hash,
+        )
+        self._records.append(chained)
+        line = canonical_json(record_dict) + "\n"
         if self._sink is not None:
             self._sink.write(line)
             self._sink.flush()
         if self._path is not None:
             with self._path.open("a", encoding="utf-8") as handle:
                 handle.write(line)
+
+    def verify(self) -> AuditChainVerification:
+        """Verify the active persisted chain, or the in-memory chain."""
+
+        if self._path is not None:
+            return verify_audit_chain(self._path)
+        previous = GENESIS_RECORD_HASH
+        for index, record in enumerate(self._records, start=1):
+            record_dict = record.to_dict()
+            if record_dict["previous_record_hash"] != previous:
+                return AuditChainVerification(
+                    valid=False,
+                    record_count=index - 1,
+                    last_record_hash=previous,
+                    error=f"broken in-memory chain at record {index}",
+                )
+            expected_hash = _record_hash(record_dict)
+            if record_dict["record_hash"] != expected_hash:
+                return AuditChainVerification(
+                    valid=False,
+                    record_count=index - 1,
+                    last_record_hash=previous,
+                    error=f"in-memory record hash mismatch at record {index}",
+                )
+            previous = record_dict["record_hash"]
+        return AuditChainVerification(
+            valid=True,
+            record_count=len(self._records),
+            last_record_hash=previous,
+            error=None,
+        )
 
     @property
     def records(self) -> tuple[AuditRecord, ...]:
@@ -143,6 +309,7 @@ def build_audit_record(
     result_status: str,
     output: Any,
     error: str | None = None,
+    target_capability_ids: Iterable[str] | None = None,
 ) -> AuditRecord:
     payload = output if error is None else {"error": error}
     return AuditRecord(
@@ -160,4 +327,5 @@ def build_audit_record(
         result_status=result_status,
         output_hash=output_hash(payload),
         error=error,
+        target_capability_ids=tuple(target_capability_ids or ()),
     )

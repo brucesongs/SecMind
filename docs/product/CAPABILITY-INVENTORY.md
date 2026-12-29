@@ -12,14 +12,14 @@
 | governance | 8 | 5.2% |
 | **Total** | **153** | **100.0%** |
 
-**Contract-complete capabilities**: 9 / 153 (5.9%)
+**Contract-complete capabilities**: 19 / 153 (12.4%)
 
 ## Contract Status
 
 | Status | Count |
 |---|---:|
-| draft | 144 |
-| review | 9 |
+| draft | 134 |
+| review | 19 |
 
 ## Risk Levels
 
@@ -58,7 +58,7 @@
 
 ## Contract-Complete Capabilities
 
-`api-abuse-detection`, `cloud-posture-hardening`, `cloud-security`, `container-security`, `identity-governance-hardening`, `kubernetes-attack`, `mcp-plugin-integrity-audit`, `network-detection-engineering`, `web-appsec-hardening`
+`ad-cs-abuse`, `api-abuse-detection`, `api-security`, `cloud-posture-hardening`, `cloud-security`, `container-security`, `identity-governance-hardening`, `identity-provider-attack`, `kubernetes-attack`, `mcp-plugin-integrity-audit`, `network-detection-engineering`, `network-pentest`, `network-sniffing-mitm`, `pam-privilege-attack`, `vpn-attack`, `web-appsec-hardening`, `web-sqli`, `web-ssrf`, `web-xss`
 
 ## Machine-Readable Contract
 

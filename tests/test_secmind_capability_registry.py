@@ -33,6 +33,16 @@ CONTRACT_COMPLETE_BLUE_SKILLS = (
 CONTRACT_COMPLETE_SKILLS = (
     *CONTRACT_COMPLETE_BLUE_SKILLS,
     "kubernetes-attack",
+    "web-sqli",
+    "web-xss",
+    "web-ssrf",
+    "api-security",
+    "network-pentest",
+    "network-sniffing-mitm",
+    "vpn-attack",
+    "ad-cs-abuse",
+    "identity-provider-attack",
+    "pam-privilege-attack",
 )
 
 
@@ -43,7 +53,7 @@ class CapabilityRegistryTests(unittest.TestCase):
         self.assertEqual(sum(inventory["by_track"].values()), 153)
         self.assertEqual(set(inventory["by_track"]), set(TRACKS))
         self.assertEqual(inventory["by_track"]["blue"], 21)
-        self.assertEqual(inventory["contract_compliant"], 9)
+        self.assertEqual(inventory["contract_compliant"], 19)
 
     def test_classification_is_deterministic_and_covers_all_tracks(self):
         capabilities = build_capabilities()
@@ -74,7 +84,7 @@ class CapabilityRegistryTests(unittest.TestCase):
             self.assertTrue(contract["validation"])
 
     def test_legacy_skills_are_marked_contract_incomplete(self):
-        capability = get_capability("web-sqli")
+        capability = get_capability("web-auth-bypass")
         self.assertIsNotNone(capability)
         assert capability is not None
         self.assertEqual(capability["contract"]["status"], "draft")

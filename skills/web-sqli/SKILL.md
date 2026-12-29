@@ -3,11 +3,7 @@ name: web-sqli
 description: "SQL injection attacks and defense - covering all major SQLi types including error-based, union-based, blind (boolean/time), double query (error-based), stacked queries, and out-of-band injection."
 origin: openclaw
 version: "0.2.0.2"
-compatibility:
-  - openclaw
-  - claude-code
-  - cursor
-  - windsurf
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -21,7 +17,27 @@ metadata:
   guide_count: 14
   owasp: "A03:2021-Injection"
   mitre: "T1190-Exploit Public-Facing App"
-  last_reviewed: "2026-11-16"
+  last_reviewed: "2026-12-29"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an approved application security test scope."
+    - "Payload success depends on database engine, query construction, error handling, and output behavior."
+    - "A blocked payload does not prove that all injection paths in the application are remediated."
+    - "Blind and out-of-band techniques require observable time, boolean, DNS, or HTTP channels."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill web-sqli"
+    - "python3 validation/validate-payloads.py --skill web-sqli"
+    - "python3 validation/validate-testcases.py --skill web-sqli"
+  dependencies:
+    - "skill:payload-generation"
+  contract_compliant: true
 ---
 
 

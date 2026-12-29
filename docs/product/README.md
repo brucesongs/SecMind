@@ -9,21 +9,28 @@
 | [SEC-MIND-CHARTER.md](SEC-MIND-CHARTER.md) | 定位、范围、能力模型、路线图 |
 | [CAPABILITY-CONTRACT.md](CAPABILITY-CONTRACT.md) | 统一能力契约 |
 | [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) | 契约实现、覆盖与局限 |
-| [TOOLS-LAYER-CONTRACT.md](TOOLS-LAYER-CONTRACT.md) | Tools 层契约与首个工具清单 |
-| [CAPABILITY-INVENTORY.md](CAPABILITY-INVENTORY.md) | 153 个能力的轨道、状态与风险统计 |
+| [KNOWLEDGE-LAYER-CONTRACT.md](KNOWLEDGE-LAYER-CONTRACT.md) | Knowledge 层契约与首个知识包 |
+| [TOOLS-LAYER-CONTRACT.md](TOOLS-LAYER-CONTRACT.md) | Tools 层契约、首个工具与只读执行器 |
+| [CAPABILITY-INVENTORY.md](CAPABILITY-INVENTORY.md) | 153 个技能的轨道、状态与风险统计 |
 | [DEFENSE-GAP-ANALYSIS.md](DEFENSE-GAP-ANALYSIS.md) | 防御缺口与攻防配对计划 |
-| [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md) | MCP 权限、调用方、审计与验证 |
+| [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md) | MCP 权限、能力授权、审计链与验证 |
 
 ## 当前闭环状态
 
 | 指标 | 当前值 |
 |---|---:|
-| 项目版本 | 0.1.0a3 |
-| 能力总数 | 153 |
+| 项目版本 | 0.1.0a4 |
+| 技能总数 | 153 |
 | Red / Blue / Purple / Governance | 96 / 21 / 28 / 8 |
-| 契约完整技能 | 9 |
-| 导入但契约未复核技能 | 144 |
+| 契约完整技能 | 19 |
+| 导入但契约未复核技能 | 134 |
+| Knowledge 知识包 | 1 |
+| Tool 清单 | 1 |
+| 能力图节点 | 156 |
+| MCP 工具 | 10 |
 
-首个 MCP Registry 已具备输入 / 输出 Schema、只读工具注解、允许列表、调用方标识、审计记录和可选 JSONL 审计持久化，并提供 `dependency_check` 只读工具用于能力图解析与兼容性检查。
+首个 MCP Registry 已具备输入 / 输出 Schema、只读工具注解、MCP 工具允许列表、能力级允许列表、调用方标识、审计记录、JSONL 前向哈希链持久化和能力图兼容性检查。
 
-Tools 层首个契约清单为 `tool:skill-lint`，当前只声明本地只读质量检查操作，不执行外部安全工具。
+Knowledge 层当前提供 `knowledge:capability-contract`，内容为内部规范型结构化事实，不是外部研究证据。
+
+Tools 层首个可执行工具为 `tool:skill-lint`。执行器只接受声明过的只读清单，进行参数校验并应用超时；它不提供操作系统级沙箱。

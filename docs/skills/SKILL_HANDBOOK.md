@@ -1,6 +1,6 @@
 # SecMind SKILL 使用手册
 
-> **版本**: 0.1.0a3 | **生成日期**: 2026-12-29 | **SKILL 总数**: 153 / **域数**: 23
+> **版本**: 0.1.0a4 | **生成日期**: 2026-12-29 | **SKILL 总数**: 153 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 ---
@@ -1057,7 +1057,7 @@
 
 ### ad-cs-abuse
 
-**版本**: 0.2.0.2 | **域**: identity-attack | **MITRE**: T1552-Unsecured Credentials | reviewed 2026-11-16
+**版本**: 0.2.0.2 | **域**: identity-attack | **MITRE**: T1552-Unsecured Credentials | reviewed 2026-12-29
 
 > Active Directory Certificate Services (AD CS) abuse — ESC1-ESC15 attack patterns, PKINIT, PetitPotam to AD CS to Domain Admin chains, CVE-2022-26923 (Certifried), Shadow Credentials, Golden Certificate, certificate template ACL abuse, NTLM relay to web enrollment.
 
@@ -1093,7 +1093,7 @@
 
 ### identity-provider-attack
 
-**版本**: 0.2.0.2 | **域**: identity-attack | **MITRE**: TA0006-Credential Access, T1556-Modify Authentication Process | reviewed 2026-11-25
+**版本**: 0.2.0.2 | **域**: identity-attack | **MITRE**: TA0006-Credential Access, T1556-Modify Authentication Process | reviewed 2026-12-29
 
 > Identity Provider (IdP) attack patterns covering OAuth 2.0/OIDC, SAML, JWT, token theft/replay, MFA fatigue, service principal abuse (Azure AD/Entra ID), Okta, Auth0, Keycloak, and modern identity-based attacks.
 
@@ -1105,7 +1105,7 @@
 
 ### pam-privilege-attack
 
-**版本**: 0.2.0.2 | **域**: identity-attack | **MITRE**: T1552-Unsecured Credentials | reviewed 2026-12-22
+**版本**: 0.2.0.2 | **域**: identity-attack | **MITRE**: T1552-Unsecured Credentials | reviewed 2026-12-29
 
 > Privileged Access Management (PAM) vendor abuse — VENDOR-BOUND: covers only CyberArk, BeyondTrust, Delinea, One Identity, ManageEngine, WALLIX, Devolutions, Xton; generic/domestic/custom PAM products are NOT covered here — use the vendor-agnostic five-layer framework in guides/generic-pam-testing-framework-guide.md instead. Vendor-specific abuse includes — CyberArk PVWA/PSM/EPV/AIM/CFE, BeyondTrust PRA/Password Safe/Identity Security Insights, Delinea Secret Server/Privilege Manager, One Identity Safeguard, ManageEngine Password Manager Pro, WALLIX Bastion, Devolutions Server, Xton Core. Covers PVWA auth bypass (CVE-2025-32564 area), CyberArk safe enumeration via WebSocket, credential file (.cue) theft and decryption, PSM session hijacking, AIM/CCP provider abuse, master key escrow analysis, BeyondTrust SAML account injection (CVE-2022-2451), Password Safe API abuse, session recording tampering, Delinea OAuth token theft, DPAPI-protected agent config extraction, distributed engine lateral movement, One Identity Safeguard SSL pinning bypass, ManageEngine PMP API key enumeration, PostgreSQL backend extraction (CVE-2022-28226 area), pass-the-hash in PAM contexts, golden ticket interaction with PAM credential rotation, and modern ransomware operator TTPs targeting PAM (BlackCat/ALPHV, LockBit, Royal/BlackSuit).
 
@@ -1217,7 +1217,7 @@
 
 ### network-pentest
 
-**版本**: 0.2.0.2 | **域**: network-attack | **MITRE**: TA0046-Initial Access | reviewed 2026-11-30
+**版本**: 0.2.0.2 | **域**: network-attack | **MITRE**: TA0046-Initial Access | reviewed 2026-12-29
 
 > Network penetration testing covering the full attack chain from reconnaissance, port scanning, and service fingerprinting through vulnerability assessment, exploitation, traffic sniffing, and MITM attacks.
 
@@ -1229,7 +1229,7 @@
 
 ### network-sniffing-mitm
 
-**版本**: 0.2.0.2 | **域**: network-attack | **MITRE**: TA0006-Credential Access | reviewed 2026-11-16
+**版本**: 0.2.0.2 | **域**: network-attack | **MITRE**: TA0006-Credential Access | reviewed 2026-12-29
 
 > Network Sniffing and MITM attacks focus on intercepting, analyzing, and manipulating network traffic between two communicating parties.
 
@@ -1277,7 +1277,7 @@
 
 ### vpn-attack
 
-**版本**: 0.2.0.2 | **域**: network-attack | **MITRE**: T1133-External Remote Services, T1190-Exploit Public-Facing Application, T1078-Valid Accounts, T1046-Network Service Scanning | reviewed 2026-11-16
+**版本**: 0.2.0.2 | **域**: network-attack | **MITRE**: T1133-External Remote Services, T1190-Exploit Public-Facing Application, T1078-Valid Accounts, T1046-Network Service Scanning | reviewed 2026-12-29
 
 > Virtual Private Networks (VPNs) are a critical component of enterprise network security, providing encrypted tunnels for remote access and site-to-site connectivity.
 
@@ -1675,7 +1675,7 @@
 
 ### api-security
 
-**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1190-Exploit Public-Facing Application, T1528-Steal Application Access Token, T1539-Steal Web Session Cookie, T1552.001-Credentials In Files | **OWASP**: API Security Top 10 | reviewed 2026-12-22
+**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1190-Exploit Public-Facing Application, T1528-Steal Application Access Token, T1539-Steal Web Session Cookie, T1552.001-Credentials In Files | **OWASP**: API Security Top 10 | reviewed 2026-12-29
 
 > API Security Testing covers security assessment across three major API architectures: REST, GraphQL, and gRPC, focusing on the OWASP API Security Top 10 core risks: Broken Authentication, Broken Object Level Authorization (BOLA), Excessive Data Exposure, Rate Limiting Bypass.
 
@@ -1783,7 +1783,7 @@
 
 ### web-sqli
 
-**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1190-Exploit Public-Facing App | **OWASP**: A03:2021-Injection | reviewed 2026-11-16
+**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1190-Exploit Public-Facing App | **OWASP**: A03:2021-Injection | reviewed 2026-12-29
 
 > SQL injection attacks and defense - covering all major SQLi types including error-based, union-based, blind (boolean/time), double query (error-based), stacked queries, and out-of-band injection.
 
@@ -1795,7 +1795,7 @@
 
 ### web-ssrf
 
-**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1190-Exploit Public-Facing App | **OWASP**: A10:2021-SSRF | reviewed 2026-11-16
+**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1190-Exploit Public-Facing App | **OWASP**: A10:2021-SSRF | reviewed 2026-12-29
 
 > Server-Side Request Forgery (SSRF) attacks including basic, blind, and advanced bypass techniques, internal port scanning, cloud metadata extraction (AWS/GCP/Azure), protocol smuggling (gopher://, dict://, file://), and chained RCE exploitation.
 
@@ -1807,7 +1807,7 @@
 
 ### web-xss
 
-**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1189-Drive-by Compromise | **OWASP**: A03:2021-Injection | reviewed 2026-11-16
+**版本**: 0.2.0.2 | **域**: web-appsec | **MITRE**: T1189-Drive-by Compromise | **OWASP**: A03:2021-Injection | reviewed 2026-12-29
 
 > XSS (Cross-Site Scripting) is an attack that injects malicious scripts into trusted websites.
 

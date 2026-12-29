@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from .capability_registry import build_capabilities
+from .knowledge_contract import KnowledgeContract, load_knowledge_manifests
 from .tools_contract import ToolContract, load_tool_manifests
 
 
@@ -172,6 +173,27 @@ def _skill_records(index: Mapping[str, Any] | None) -> list[dict[str, Any]]:
             }
         )
     return records
+
+
+def _knowledge_records(manifests: Iterable[KnowledgeContract]) -> list[dict[str, Any]]:
+    return [
+        {
+            "id": manifest.id,
+            "name": manifest.name,
+            "layer": manifest.layer,
+            "track": manifest.track,
+            "version": manifest.version,
+            "status": manifest.status,
+            "risk_level": manifest.risk_level,
+            "authorization": manifest.authorization,
+            "contract_compliant": manifest.contract_compliant,
+            "dependencies": list(manifest.dependencies),
+            "compatibility": {
+                "secmind": f">={manifest.version}",
+            },
+        }
+        for manifest in manifests
+    ]
 
 
 def _tool_records(manifests: Iterable[ToolContract]) -> list[dict[str, Any]]:
@@ -421,6 +443,7 @@ def dependency_report(
     *,
     index: Mapping[str, Any] | None = None,
     tool_manifests: Iterable[ToolContract] | None = None,
+    knowledge_manifests: Iterable[KnowledgeContract] | None = None,
     secmind_version: str | None = None,
     runtime_version: str | None = None,
 ) -> DependencyReport:
@@ -431,9 +454,15 @@ def dependency_report(
     selected_tools = (
         tuple(load_tool_manifests()) if tool_manifests is None else tuple(tool_manifests)
     )
+    selected_knowledge = (
+        tuple(load_knowledge_manifests())
+        if knowledge_manifests is None
+        else tuple(knowledge_manifests)
+    )
     records_list = [
         *_skill_records(index),
         *_tool_records(selected_tools),
+        *_knowledge_records(selected_knowledge),
         *_mcp_records(selected_version),
     ]
     records: dict[str, dict[str, Any]] = {}
@@ -463,10 +492,15 @@ def resolve_dependency_order(
     *,
     index: Mapping[str, Any] | None = None,
     tool_manifests: Iterable[ToolContract] | None = None,
+    knowledge_manifests: Iterable[KnowledgeContract] | None = None,
 ) -> tuple[str, ...]:
     """Return a deterministic load order or raise on graph errors."""
 
-    report = dependency_report(index=index, tool_manifests=tool_manifests)
+    report = dependency_report(
+        index=index,
+        tool_manifests=tool_manifests,
+        knowledge_manifests=knowledge_manifests,
+    )
     if not report.ok:
         messages = "; ".join(issue.message for issue in report.errors)
         raise DependencyResolutionError(messages)

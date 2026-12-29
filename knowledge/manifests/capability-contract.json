@@ -1,0 +1,51 @@
+{
+  "id": "knowledge:capability-contract",
+  "name": "SecMind Capability Contract Knowledge Pack",
+  "layer": "knowledge",
+  "track": "governance",
+  "version": "0.1.0a4",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Structured facts for SecMind capability layers, common metadata, authorization modes, risk levels, composability rules, audit fields, and validation requirements.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-29",
+  "source_citations": [
+    {
+      "title": "SecMind Capability Contract",
+      "source_type": "internal-normative",
+      "citation_strength": "strong",
+      "path_or_url": "docs/product/CAPABILITY-CONTRACT.md"
+    },
+    {
+      "title": "SecMind Capability Contract Implementation",
+      "source_type": "internal-normative",
+      "citation_strength": "strong",
+      "path_or_url": "docs/product/CAPABILITY-CONTRACT-IMPLEMENTATION.md"
+    }
+  ],
+  "facts_file": "knowledge/packs/capability-contract/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-29",
+  "applicability": [
+    "SecMind capability metadata and contract validation",
+    "SKILL, MCP, Tool, and Knowledge layer composition",
+    "Local capability registry and dependency resolution"
+  ],
+  "counterexamples": [
+    "This pack does not authorize offensive testing by itself.",
+    "This pack does not replace execution tests or runtime evidence.",
+    "This pack does not treat imported legacy compatibility hints as reviewed SecMind constraints."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_secmind_knowledge_contract",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/capability-contract.json"
+  ],
+  "limitations": [
+    "This is an internal normative pack, not external research evidence.",
+    "The facts describe the current SecMind contract and may change with product decisions.",
+    "The pack does not encode every future Knowledge-layer schema extension."
+  ],
+  "contract_compliant": true
+}

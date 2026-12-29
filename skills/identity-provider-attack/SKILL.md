@@ -3,11 +3,7 @@ name: identity-provider-attack
 description: "Identity Provider (IdP) attack patterns covering OAuth 2.0/OIDC, SAML, JWT, token theft/replay, MFA fatigue, service principal abuse (Azure AD/Entra ID), Okta, Auth0, Keycloak, and modern identity-based attacks."
 origin: kali-claw
 version: "0.2.0.2"
-compatibility:
-  - openclaw
-  - claude-code
-  - cursor
-  - windsurf
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -21,8 +17,28 @@ metadata:
   tool_count: 7
   guide_count: 1
   mitre: "TA0006-Credential Access, T1556-Modify Authentication Process"
-  last_reviewed: "2026-11-25"
+  last_reviewed: "2026-12-29"
   keywords: ["OAuth", "OIDC", "SAML", "JWT", "IdP", "Azure AD", "Okta", "Auth0", "Keycloak", "MFA fatigue", "token theft"]
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an approved identity-provider assessment scope."
+    - "OAuth, OIDC, SAML, and vendor-specific behavior differs by implementation and configuration."
+    - "Token replay and session findings must be tied to issuer, audience, expiry, and client state."
+    - "Testing must not expose or retain production user credentials or refresh tokens."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill identity-provider-attack"
+    - "python3 validation/validate-payloads.py --skill identity-provider-attack"
+    - "python3 validation/validate-testcases.py --skill identity-provider-attack"
+  dependencies:
+    - "skill:ad-cs-abuse"
+  contract_compliant: true
 ---
 
 # Skill: identity-provider-attack

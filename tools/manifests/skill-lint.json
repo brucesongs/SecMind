@@ -3,7 +3,7 @@
   "name": "SecMind Skill Lint",
   "layer": "tool",
   "track": "governance",
-  "version": "0.1.0a3",
+  "version": "0.1.0a4",
   "status": "review",
   "risk_level": "low",
   "authorization": "read-only",
@@ -34,7 +34,7 @@
   "environment": {
     "runtime": "Python",
     "runtime_version": ">=3.11,<4",
-    "package": "secmind 0.1.0a3",
+    "package": "secmind 0.1.0a4",
     "variables": [
       {
         "name": "PYTHONPATH",
@@ -109,7 +109,8 @@
   "dependencies": [],
   "validation": [
     "PYTHONPATH=src python3 -m unittest tests.test_secmind_tools_contract",
-    "PYTHONPATH=src python3 -m secmind.tools_contract --manifest tools/manifests/skill-lint.json"
+    "PYTHONPATH=src python3 -m secmind.tools_contract --manifest tools/manifests/skill-lint.json",
+    "PYTHONPATH=src python3 -m secmind.tool_runner tool:skill-lint --skill cloud-posture-hardening"
   ],
   "limitations": [
     "The linter checks structure and required sections, not semantic correctness of every security claim.",

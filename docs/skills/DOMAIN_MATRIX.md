@@ -1,6 +1,6 @@
 # SecMind 域覆盖矩阵
 
-> **版本**: 0.1.0a3 | **生成日期**: 2026-12-29 | **SKILL 总数**: 153 / **域数**: 23
+> **版本**: 0.1.0a4 | **生成日期**: 2026-12-29 | **SKILL 总数**: 153 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 | 域 | SKILL 数 | Defense Triple 完整 | 豁免 | SKILL 清单 |

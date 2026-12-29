@@ -3,11 +3,7 @@ name: api-security
 description: "API Security Testing covers security assessment across three major API architectures: REST, GraphQL, and gRPC, focusing on the OWASP API Security Top 10 core risks: Broken Authentication, Broken Object Level Authorization (BOLA), Excessive Data Exposure, Rate Limiting Bypass."
 origin: openclaw
 version: "0.2.0.2"
-compatibility:
-  - openclaw
-  - claude-code
-  - cursor
-  - windsurf
+compatibility: ">=0.1.0a3"
 allowed-tools:
   - Bash
   - Read
@@ -21,7 +17,27 @@ metadata:
   guide_count: 7
   owasp: "API Security Top 10"
   mitre: "T1190-Exploit Public-Facing Application, T1528-Steal Application Access Token, T1539-Steal Web Session Cookie, T1552.001-Credentials In Files"
-  last_reviewed: "2026-12-22"
+  last_reviewed: "2026-12-29"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an approved API security assessment scope."
+    - "REST, GraphQL, and gRPC require architecture-specific authorization and rate-limit tests."
+    - "Automated endpoint discovery can miss unpublished, internal, or generated routes."
+    - "Findings must be tied to a concrete request, response, and authorization context."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill api-security"
+    - "python3 validation/validate-payloads.py --skill api-security"
+    - "python3 validation/validate-testcases.py --skill api-security"
+  dependencies:
+    - "skill:api-auth-signing-bypass"
+  contract_compliant: true
 ---
 
 

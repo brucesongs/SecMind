@@ -4,7 +4,7 @@
 
 ## 1. Current Balance
 
-After the first P0 defensive batch and cloud posture addition, the corpus remains red-team weighted but has started to move toward a balanced capability foundation:
+After the P0 defensive batch, cloud posture addition, and second high-value import review, the corpus remains red-team weighted but has started to move toward a balanced capability foundation:
 
 | Track | Count | Share |
 |---|---:|---:|
@@ -51,7 +51,7 @@ Each skill includes:
 | Incident response | `post-exploitation` | `digital-forensics`, `agentic-attack-forensics` | Response orchestration and containment | `incident-response-orchestration` | P2 |
 | Governance | — | `eu-ai-act-compliance-redteam` | Security risk and audit governance | `security-risk-governance` | P2 |
 
-Web, API, network, identity, and cloud rows from the previous P0 matrix are now covered by the five implemented skills.
+Web, API, network, identity, and cloud rows from the previous P0 matrix are now covered by the five implemented defensive skills. Their high-value offensive dependencies are represented by fourteen reviewed imported skills in total; this improves traceability but does not change the blue-skill count.
 
 ## 4. Pairing Rule
 
@@ -74,4 +74,4 @@ The defense gap is closed when:
 4. Defensive skills include detection, hardening, response, and limitations
 5. The MCP registry exposes both red and blue capabilities for agent selection
 
-Current status: 21 blue skills versus 96 red skills. The 30% target is not yet met. `cloud-posture-hardening` is complete; the next priority is P1 Kubernetes and supply-chain defense depth.
+Current status: 21 blue skills versus 96 red skills, and 19 of 153 skills have complete contracts. The 30% blue-count target is not yet met. `cloud-posture-hardening` is complete; the next defense priority is P1 Kubernetes and supply-chain depth, while contract review continues in bounded batches.
