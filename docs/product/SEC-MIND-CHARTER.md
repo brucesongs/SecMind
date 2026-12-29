@@ -78,7 +78,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 
 ### Phase 0 — Capability Inventory
 
-- Import the existing kali-claw corpus
+- Import the existing legacy skill corpus
 - Classify current skills by red / blue / purple / governance
 - Identify missing defensive and governance capabilities
 
@@ -120,7 +120,7 @@ SecMind is successful when:
 
 ## 8. Current Foundation
 
-This project starts from the completed kali-claw corpus, including:
+This project starts from the completed legacy skill corpus, including:
 
 - 148 imported security skills
 - Validation and lint tooling

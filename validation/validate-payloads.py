@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""validate-payloads.py — Validate payloads.md files for kali-claw SKILLs.
+"""validate-payloads.py — Validate payloads.md files for SecMind skills.
 
 Checks:
 - File exists for each SKILL
@@ -17,7 +17,6 @@ import argparse
 import json
 import re
 import sys
-from collections import defaultdict
 from pathlib import Path
 
 SKILLS_DIR = Path("skills")
@@ -99,7 +98,7 @@ def main():
         with_warnings = sum(1 for r in results if r["warnings"])
 
         print(f"\n{'='*60}")
-        print(f"payloads.md validation report")
+        print("payloads.md validation report")
         print(f"{'='*60}")
         print(f"Total skills:   {total}")
         print(f"Existing:       {existing} ({existing*100//total if total else 0}%)")

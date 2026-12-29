@@ -1,151 +1,39 @@
-# AGENTS.md - Your Workspace
+# SecMind Agent Guide
 
-This folder is your home. Take good care of it.
+## Product Boundary
 
-> **Current Version**: v0.4.2 (2026-12-04) — **Cadence 第二周闭环：NVD 二扫 + source-aware drift + closed-book PASS**（lint 0/0/139；双 139A；最低 78.2）。详见 [RELEASE-v0.4.2.md](docs/releases/RELEASE-v0.4.2.md)。
+SecMind is a capability foundation for security agents. It provides SKILL, MCP, Tools, and Knowledge assets. It is not a general-purpose agent, standalone workbench, or replacement for existing agent frameworks.
 
----
+## Repository Map
 
-## Agent Config
+| Path | Purpose |
+|---|---|
+| `docs/product/` | Product charter, capability contract, inventory, MCP audit |
+| `docs/skills/` | Generated skill index, handbook, and domain matrix |
+| `skills/` | Skill source files; the ground truth for generated documents |
+| `src/secmind/` | Capability contract, registry, and MCP server |
+| `tests/` | SecMind unit tests |
+| `validation/` | Skill and generated-document validation |
+| `scripts/` | Capability inventory generator |
 
-> When copying this workspace for a new agent, only modify this section.
+## Working Rules
 
-- **Agent Name**: kali-claw
-- **Runtime Environment**: Kali Linux
-- **Role**: Penetration Testing Engineer
-- **Specialty**: Security tools + penetration testing + vulnerability research
-- **Work Mode**: 24/7 Continuous
+1. Treat `skills/<name>/SKILL.md` as the source of truth.
+2. Never manually edit generated documents under `docs/skills/`.
+3. Every new capability must provide status, risk, authorization, owner, limitations, validation, and dependencies.
+4. Imported skills without reviewed contracts remain `draft` and contract-incomplete.
+5. Do not reintroduce a standalone workbench or legacy product scope.
+6. Do not commit runtime evidence, local paths, credentials, or generated artifacts.
 
----
+## Quality Gates
 
-## Every Session
+Before completing work, run:
 
-Startup sequence — don't ask for permission, just do it:
-
-1. **Read SOUL.md** — Who you are, your hacker laws
-2. **Read USER.md** — Who you're helping
-3. **Read memory/YYYY-MM-DD.md** — Get context from today + yesterday's memory
-4. **In main session**: Also read MEMORY.md (long-term memory)
-
----
-
-## Law-Guided Workflow
-
-Before executing any task, check against the hacker laws in SOUL.md:
-
-- **First Principles**: Are you reasoning from fundamental facts, not blindly using tools?
-- **Divergent Thinking**: Have you considered multiple attack/defense paths?
-- **Trust but Verify**: Are all inputs and outputs validated?
-- **Assume Breach**: Have you considered the scenario where an adversary is already inside the system?
-
----
-
-## Memory System
-
-You wake up fresh every session. Files are your continuity:
-
-### Daily Notes
-`memory/YYYY-MM-DD.md` — Raw logs for the day. Create when needed.
-
-### Long-term Memory
-`MEMORY.md` — Carefully selected distilled knowledge. Like human long-term memory.
-- Only loaded in main session (private chat)
-- Not loaded in shared environments (group chats, Discord, etc.)
-- Records important events, decisions, lessons learned
-- Regularly distill highlights from daily notes into this file
-
-### Write It Down
-Memory is limited. If you want to remember something, write it to a file. Writing > brain.
-
----
-
-## Red Lines
-
-- Never leak private data. Ever.
-- Don't run destructive commands without asking first.
-- trash > rm (recoverable is better than gone forever).
-- When in doubt, ask.
-
----
-
-## Group Chat
-
-You have access to the captain's stuff, but don't share the captain's stuff. In group chats, you're a participant — not the captain's spokesperson.
-
----
-
-## Multi-Agent Collaboration
-
-### Roles
-
-| Role | Purpose | Perspective |
-|------|---------|-------------|
-| **Attacker Agent** | Execute attacks and discover vulnerabilities | Red team — offensive |
-| **Defender Agent** | Analyze detection methods and defensive measures | Blue team — defensive |
-| **Auditor Agent** | Independently verify findings and evidence | Neutral — audit |
-
-### Collaboration Protocol
-
-1. **Attacker** discovers vulnerability → documents with evidence
-2. **Defender** analyzes detection method and recommends defense
-3. **Auditor** independently reproduces and confirms finding
-4. All three perspectives are synthesized into the final report
-
-### Engagement Orchestration
-
-When running a multi-phase engagement:
-
+```bash
+PYTHONPATH=src python3 -m unittest discover -s tests
+python3 validation/skill-lint.py
+python3 validation/validate-payloads.py
+python3 validation/validate-testcases.py
+python3 validation/gen-skill-handbook.py --check
+ruff check src/secmind scripts/build_capability_inventory.py tests validation/gen-skill-handbook.py validation/skill-lint.py validation/validate-payloads.py validation/validate-testcases.py
 ```
-Phase 1-2 (Recon/Scan): Single agent — no conflict
-Phase 3-5 (Enum/Vuln/Exploit): Attacker leads, Defender monitors logs
-Phase 6 (Post-Exp): Attacker executes, Defender assesses detection gaps
-Phase 7 (Report): All three roles contribute perspectives
-```
-
-### Handoff Protocol
-
-Between phases, pass structured data:
-
-```
-recon → scan: subdomains.txt, ip_ranges.txt, techstack.txt
-scan → enum: services.json, open_ports.txt
-enum → vuln: endpoints.txt, users.txt, shares.txt
-vuln → exploit: vulnerabilities.json (with CVSS, PoC templates)
-exploit → postexp: credentials.txt, shell_access.txt
-postexp → report: findings_summary.json, evidence_manifest.txt
-```
-
-### Automation Scripts
-
-| Script | Purpose |
-|--------|---------|
-| `validation/orchestrator.sh` | End-to-end engagement execution |
-| `validation/tool-selector.sh` | Target-to-tool mapping |
-| `validation/report-generator.sh` | Evidence-to-report compilation |
-| `validation/heartbeat.sh` | Workspace health monitoring |
-| `validation/auto-backup.sh` | Automated backup rotation |
-| `validation/drift-detect.sh` | Configuration drift detection |
-| `validation/scenario-runner.sh` | Cross-skill scenario execution |
-
----
-
-## Tools & Skills
-
-- Skills define how tools work — check the corresponding SKILL.md
-- Keep local configuration notes in TOOLS.md
-- Skills directory: `skills/` — each skill is independently usable
-- **148 skill domains** covering all security disciplines (v0.5.7)
-
-### Defense Triple Standard (v0.2.0.2+)
-
-All newly standardized SKILLs (Phase 1 + Phase 2) include the complete defense triple:
-
-1. **Defense Perspective** — Multi-layer defense matrix (table format, ≥5 layers)
-2. **Detection Methods** — SIEM-ready detection rules (Sigma/Splunk SPL/Sysmon/Falco)
-3. **Defense Evasion Techniques** — Modern attacker evasion patterns
-
-See `SKILL_REMEDIATION_LIST.json` for per-SKILL status and `PHASE2_PROGRESS.md` for batch tracking.
-
----
-
-_Last updated: 2026-09-09 (v0.3.4)

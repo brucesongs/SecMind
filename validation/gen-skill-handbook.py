@@ -6,9 +6,9 @@ index. This keeps the two artifacts reproducible and enables a --check drift
 gate for monthly reviews / CI.
 
 Outputs:
-  docs/SKILL_INDEX.json    — machine-readable index (schema-compatible with v0.3.0)
-  docs/SKILL_HANDBOOK.md   — human-readable handbook, grouped by domain
-  docs/DOMAIN_MATRIX.md    — domain coverage matrix (skill counts + Defense Triple)
+  docs/skills/SKILL_INDEX.json — machine-readable skill index
+  docs/skills/SKILL_HANDBOOK.md — human-readable handbook, grouped by domain
+  docs/skills/DOMAIN_MATRIX.md — domain coverage matrix (skill counts + Defense Triple)
 
 Usage:
   python3 validation/gen-skill-handbook.py             # regenerate both
@@ -28,9 +28,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
-INDEX_PATH = ROOT / "docs" / "SKILL_INDEX.json"
-HANDBOOK_PATH = ROOT / "docs" / "SKILL_HANDBOOK.md"
-MATRIX_PATH = ROOT / "docs" / "DOMAIN_MATRIX.md"
+INDEX_PATH = ROOT / "docs" / "skills" / "SKILL_INDEX.json"
+HANDBOOK_PATH = ROOT / "docs" / "skills" / "SKILL_HANDBOOK.md"
+MATRIX_PATH = ROOT / "docs" / "skills" / "DOMAIN_MATRIX.md"
 
 # volatile fields that differ between generations (timestamps); --check
 # normalizes them before comparing so freshness gates are content-only
@@ -128,7 +128,7 @@ def build_index(skills: list[dict]) -> dict:
     return {
         "metadata": {
             "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "kali_claw_version": version,
+            "secmind_version": version,
             "total_skills": len(skills),
             "total_domains": len(domains),
             "skill_version": "0.2.0.2",
@@ -144,9 +144,9 @@ def render_handbook(index: dict) -> str:
     skills = index["skills"]
     domains = index["domains"]
     lines = [
-        "# kali-claw SKILL 使用手册",
+        "# SecMind SKILL 使用手册",
         "",
-        f"> **版本**: {meta['kali_claw_version']} | **生成日期**: {meta['generated_at'][:10]} | "
+        f"> **版本**: {meta['secmind_version']} | **生成日期**: {meta['generated_at'][:10]} | "
         f"**SKILL 总数**: {meta['total_skills']} / **域数**: {meta['total_domains']}",
         "> 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。",
         "",
@@ -201,9 +201,9 @@ def render_matrix(index: dict) -> str:
     skills = index["skills"]
     domains = index["domains"]
     lines = [
-        "# kali-claw 域覆盖矩阵",
+        "# SecMind 域覆盖矩阵",
         "",
-        f"> **版本**: {meta['kali_claw_version']} | **生成日期**: {meta['generated_at'][:10]} | "
+        f"> **版本**: {meta['secmind_version']} | **生成日期**: {meta['generated_at'][:10]} | "
         f"**SKILL 总数**: {meta['total_skills']} / **域数**: {meta['total_domains']}",
         "> 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。",
         "",
@@ -245,10 +245,10 @@ def main() -> int:
         rendered = json.dumps(index, ensure_ascii=False, indent=2) + "\n"
         if args.check:
             if INDEX_PATH.exists() and _normalize_volatile(INDEX_PATH.read_text(encoding="utf-8")) != _normalize_volatile(rendered):
-                print("DRIFT: docs/SKILL_INDEX.json is stale", file=sys.stderr)
+                print("DRIFT: docs/skills/SKILL_INDEX.json is stale", file=sys.stderr)
                 drift = True
             else:
-                print("OK: docs/SKILL_INDEX.json is fresh")
+                print("OK: docs/skills/SKILL_INDEX.json is fresh")
         else:
             INDEX_PATH.write_text(rendered, encoding="utf-8")
             print(f"wrote {INDEX_PATH.relative_to(ROOT)} "
@@ -259,10 +259,10 @@ def main() -> int:
         handbook = render_handbook(index)
         if args.check:
             if HANDBOOK_PATH.exists() and _normalize_volatile(HANDBOOK_PATH.read_text(encoding="utf-8")) != _normalize_volatile(handbook):
-                print("DRIFT: docs/SKILL_HANDBOOK.md is stale", file=sys.stderr)
+                print("DRIFT: docs/skills/SKILL_HANDBOOK.md is stale", file=sys.stderr)
                 drift = True
             else:
-                print("OK: docs/SKILL_HANDBOOK.md is fresh")
+                print("OK: docs/skills/SKILL_HANDBOOK.md is fresh")
         else:
             HANDBOOK_PATH.write_text(handbook, encoding="utf-8")
             print(f"wrote {HANDBOOK_PATH.relative_to(ROOT)} ({len(handbook.splitlines())} lines)")
@@ -271,10 +271,10 @@ def main() -> int:
         matrix = render_matrix(index)
         if args.check:
             if MATRIX_PATH.exists() and _normalize_volatile(MATRIX_PATH.read_text(encoding="utf-8")) != _normalize_volatile(matrix):
-                print("DRIFT: docs/DOMAIN_MATRIX.md is stale", file=sys.stderr)
+                print("DRIFT: docs/skills/DOMAIN_MATRIX.md is stale", file=sys.stderr)
                 drift = True
             else:
-                print("OK: docs/DOMAIN_MATRIX.md is fresh")
+                print("OK: docs/skills/DOMAIN_MATRIX.md is fresh")
         else:
             MATRIX_PATH.write_text(matrix, encoding="utf-8")
             print(f"wrote {MATRIX_PATH.relative_to(ROOT)} ({len(matrix.splitlines())} lines)")

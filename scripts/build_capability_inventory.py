@@ -16,7 +16,7 @@ from secmind.capability_registry import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_INDEX = ROOT / "docs" / "SKILL_INDEX.json"
+DEFAULT_INDEX = ROOT / "docs" / "skills" / "SKILL_INDEX.json"
 DEFAULT_JSON = ROOT / "docs" / "product" / "CAPABILITY-INVENTORY.json"
 DEFAULT_MD = ROOT / "docs" / "product" / "CAPABILITY-INVENTORY.md"
 
@@ -35,7 +35,7 @@ def render_markdown(inventory: dict[str, Any]) -> str:
     lines = [
         "# SecMind Capability Inventory",
         "",
-        "> Generated from `docs/SKILL_INDEX.json`. Classification and contract derivation are deterministic.",
+        "> Generated from `docs/skills/SKILL_INDEX.json`. Classification and contract derivation are deterministic.",
         "",
         "## Summary",
         "",

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""validate-testcases.py — Validate test-cases.md files for kali-claw SKILLs.
+"""validate-testcases.py — Validate test-cases.md files for SecMind skills.
 
 Checks:
 - File exists
@@ -107,7 +107,7 @@ def main():
         total_tcs = sum(r["stats"].get("test_cases", 0) for r in results)
 
         print(f"\n{'='*60}")
-        print(f"test-cases.md validation report")
+        print("test-cases.md validation report")
         print(f"{'='*60}")
         print(f"Total skills:   {total}")
         print(f"Existing:       {existing}")

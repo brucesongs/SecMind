@@ -44,3 +44,25 @@ disposition: challenge or revoke session after review
 ```text
 rule_id | sensor | attack_reference | positive_sample | negative_sample | threshold | owner | precision
 ```
+
+## 7. Rule Deployment Record
+
+```text
+Rule ID:       <rule-id>
+Sensor:        <sensor-id>
+Zone model:    <version>
+Attack sample: <sample id>
+Benign sample: <sample id>
+Owner:         <owner>
+Review date:   <date>
+```
+
+## 8. Sensor Health Checklist
+
+```text
+[ ] Sensor clock is synchronized
+[ ] Zone mapping is current
+[ ] Asset inventory is current
+[ ] Rule version is recorded
+[ ] Response owner is assigned
+```

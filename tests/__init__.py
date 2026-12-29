@@ -1,1 +1,1 @@
-"""Tests for the kali-claw full-cycle workbench package."""
+"""Tests for the SecMind capability foundation."""

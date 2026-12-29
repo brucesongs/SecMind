@@ -132,7 +132,7 @@ class CapabilityContract:
 def legacy_contract(track: str) -> CapabilityContract:
     """Return the explicit non-compliant contract used for imported skills.
 
-    Imported kali-claw skills are valuable source material, but most of them do
+    Imported legacy skills are valuable source material, but most of them do
     not yet carry the full SecMind contract.  Representing them as incomplete
     is more truthful than silently treating derived metadata as reviewed.
     """

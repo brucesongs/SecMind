@@ -45,3 +45,25 @@ disposition: reject query and record schema hash
 ```text
 rule_id | attack_reference | positive_sample | negative_sample | threshold | owner | status
 ```
+
+## 7. Rule Deployment Record
+
+```text
+Rule ID:         <rule-id>
+Rule version:    <semver>
+Owner:           <owner>
+Positive sample: <sample id>
+Negative sample: <sample id>
+Deployment:      <monitor | alert | block>
+Review cadence:  <interval>
+```
+
+## 8. Response Checklist
+
+```text
+[ ] Caller identity is confirmed
+[ ] Tenant context is confirmed
+[ ] False-positive review is completed
+[ ] Token or session action is recorded
+[ ] Downstream impact is correlated
+```

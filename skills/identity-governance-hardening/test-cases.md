@@ -1,14 +1,71 @@
 # Identity Governance Hardening Test Cases
 
-| ID | Objective | Steps | Expected Result | Limitation |
-|---|---|---|---|---|
-| IGH-001 | Validate identity inventory | Export all identities and classify them | Every identity has class, owner, and lifecycle state | External identities may require federation data |
-| IGH-002 | Validate MFA policy | Attempt administrator login without required MFA | Access is denied and decision is logged | Recovery paths must also be governed |
-| IGH-003 | Validate just-in-time privilege | Request elevation through approved workflow | Privilege is time-bound and audited | Emergency paths require separate testing |
-| IGH-004 | Validate privileged revocation | Let an elevation expire or revoke it early | Access no longer works and revocation is logged | Existing sessions may require forced termination |
-| IGH-005 | Validate dormant account policy | Simulate an unused account beyond policy | Account moves to dormant and later disabled | Business exceptions need owner review |
-| IGH-006 | Validate service account control | Attempt interactive login with a service account | Login is denied | Some legacy systems require exceptions |
-| IGH-007 | Validate certificate template hardening | Attempt enrollment with a restricted template | Unauthorized requester is denied | Existing issued certificates must be reviewed |
-| IGH-008 | Validate delegation scope | Request a workload token beyond required scope | Scope is reduced or denied | Existing grants require migration |
-| IGH-009 | Validate emergency access | Use a break-glass account under monitored conditions | Access works, is alerted, and requires review | Account must remain separate from routine admin |
-| IGH-010 | Validate audit correlation | Correlate identity change with later access | Change, approval, and access are linked | Requires synchronized clocks and identifiers |
+## TC-IGH-001: Validate Identity Inventory
+
+**Arrange:** Export identities from the authoritative directory.
+**Act:** Classify each identity by class, owner, and lifecycle state.
+**Assert:** Every identity has a class, owner, and lifecycle state.
+**Limitation:** External identities may require federation data.
+
+## TC-IGH-002: Validate MFA Policy
+
+**Arrange:** Configure the required MFA policy for administrators.
+**Act:** Attempt administrator login without the required MFA method.
+**Assert:** Access is denied and the decision is logged.
+**Limitation:** Recovery paths must also be governed.
+
+## TC-IGH-003: Validate Just-in-Time Privilege
+
+**Arrange:** Configure an approvable privileged role.
+**Act:** Request elevation through the approved workflow.
+**Assert:** Privilege is time-bound, scoped, and audited.
+**Limitation:** Emergency paths require separate testing.
+
+## TC-IGH-004: Validate Privileged Revocation
+
+**Arrange:** Grant one time-bound elevation.
+**Act:** Let the elevation expire or revoke it early.
+**Assert:** Access no longer works and revocation is logged.
+**Limitation:** Existing sessions may require forced termination.
+
+## TC-IGH-005: Validate Dormant Account Policy
+
+**Arrange:** Create or identify an unused test account beyond policy.
+**Act:** Apply the dormancy policy.
+**Assert:** The account moves to dormant and later disabled.
+**Limitation:** Business exceptions need owner review.
+
+## TC-IGH-006: Validate Service Account Control
+
+**Arrange:** Configure a service account with no interactive login.
+**Act:** Attempt interactive login with the service account.
+**Assert:** Interactive login is denied.
+**Limitation:** Some legacy systems require exceptions.
+
+## TC-IGH-007: Validate Certificate Template Hardening
+
+**Arrange:** Restrict enrollment permissions on a test certificate template.
+**Act:** Attempt enrollment as an unauthorized requester.
+**Assert:** The request is denied and the decision is logged.
+**Limitation:** Existing issued certificates must be reviewed.
+
+## TC-IGH-008: Validate Delegation Scope
+
+**Arrange:** Record the minimum required OAuth or service scope.
+**Act:** Request a workload token beyond the required scope.
+**Assert:** The scope is reduced or denied.
+**Limitation:** Existing grants require migration.
+
+## TC-IGH-009: Validate Emergency Access
+
+**Arrange:** Configure a monitored break-glass identity.
+**Act:** Use the identity under controlled conditions.
+**Assert:** Access works, is alerted, and requires review.
+**Limitation:** The account must remain separate from routine administration.
+
+## TC-IGH-010: Validate Audit Correlation
+
+**Arrange:** Make one identity change and one later resource access.
+**Act:** Correlate the change, approval, and access records.
+**Assert:** All records are linked by synchronized identifiers.
+**Limitation:** This requires synchronized clocks and identifiers.

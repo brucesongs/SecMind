@@ -1,6 +1,6 @@
 # SecMind Capability Inventory
 
-> Generated from `docs/SKILL_INDEX.json`. Classification and contract derivation are deterministic.
+> Generated from `docs/skills/SKILL_INDEX.json`. Classification and contract derivation are deterministic.
 
 ## Summary
 

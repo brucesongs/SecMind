@@ -15,7 +15,7 @@ from typing import Any, Iterable, Mapping
 from .capability_contract import CapabilityContract, legacy_contract
 
 
-DEFAULT_SKILL_INDEX = Path(__file__).resolve().parents[2] / "docs" / "SKILL_INDEX.json"
+DEFAULT_SKILL_INDEX = Path(__file__).resolve().parents[2] / "docs" / "skills" / "SKILL_INDEX.json"
 
 TRACKS = ("red", "blue", "purple", "governance")
 
@@ -98,7 +98,7 @@ class Capability:
 
 
 def load_skill_index(path: str | Path = DEFAULT_SKILL_INDEX) -> dict[str, Any]:
-    """Load and minimally validate ``docs/SKILL_INDEX.json``."""
+    """Load and minimally validate ``docs/skills/SKILL_INDEX.json``."""
 
     index_path = Path(path)
     try:

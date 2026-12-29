@@ -44,3 +44,26 @@ Current config hash:  <sha256>
 Rollback command:     <documented deployment rollback>
 Validation command:   <automated regression command>
 ```
+
+## 7. Deployment Evidence Record
+
+```text
+Change ID:       <change-id>
+Control owner:   <owner>
+Config hash:     <sha256>
+Positive test:   <test command and result>
+Negative test:   <test command and result>
+Rollback:        <documented command>
+Residual risk:   <explicit limitation>
+```
+
+## 8. Review Checklist
+
+```text
+[ ] Attack technique is paired
+[ ] Root cause is identified
+[ ] Control is measurable
+[ ] Positive and negative tests exist
+[ ] Rollback is tested
+[ ] Residual limitation is recorded
+```

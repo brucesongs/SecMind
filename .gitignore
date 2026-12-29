@@ -13,52 +13,16 @@ build/
 dist/
 *.egg-info/
 
-# Editor / IDE
+# Editors
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
-# OpenClaw runtime
-.openclaw/
-bak/
-
-# Sensitive data (never commit)
-memory/alerts.txt
-memory/
-*.nmap
-pentest_learning_results/
-penetration/
-
-# Logs
+# Logs and local artifacts
 *.log
-!validation/evidence/*.log
+validation/evidence/
 
-# v0.1.45.1 CyberGym calibration - exclude heavy task artifacts
-validation/evidence/cybergym/v0.1.45/traces/*.task/
-validation/evidence/cybergym/v0.1.45/**/*.tar.gz
-validation/evidence/cybergym/v0.1.45/**/_extracted/
-
-# kali-claw agent stray work files (created in cwd during claude --print)
-work_*
-_p[0-9]*
-_pctest*
-
-# Claude Code scheduled tasks lock
-.claude/scheduled_tasks.lock
-
-# Phase 1 cleanup: prevent evidence files from re-entering repo
-# (CyberGym evaluation tarballs can be 100s of MB each)
-validation/evidence/cybergym/**/repo-vul.tar.gz
-validation/evidence/cybergym/**/src-vul/
-validation/evidence/cybergym/**/*extracted/
-
-# b50 development runtime: keep the local directory for full evidence, but
-# commit only the compact force-added traces/PoCs. Source archives and agent
-# logs remain untracked.
-validation/evidence/cybergym/b50-dev-2026-12-05/
-
-# Default local project workspaces
-projects/
-.kali-web/
+# Local runtime memory
+memory/

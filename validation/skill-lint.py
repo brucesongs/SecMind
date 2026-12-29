@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""skill-lint.py — SKILL.md quality linter for kali-claw.
+"""skill-lint.py — SKILL.md quality linter for SecMind.
 
 Checks:
 - YAML frontmatter presence and required fields
@@ -187,7 +187,7 @@ def lint_skill(skill_dir: Path) -> LintReport:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="kali-claw SKILL quality linter")
+    parser = argparse.ArgumentParser(description="SecMind SKILL quality linter")
     parser.add_argument("--skill", help="Lint a specific SKILL")
     parser.add_argument("--json", action="store_true", help="Output JSON report")
     parser.add_argument("--fix", action="store_true", help="Attempt auto-fix (not implemented)")
@@ -235,7 +235,7 @@ def main():
         passed = sum(1 for r in reports if r.passed)
 
         print(f"\n{'='*60}")
-        print(f"kali-claw skill-lint report")
+        print("SecMind skill-lint report")
         print(f"{'='*60}")
         print(f"Total skills:    {total}")
         print(f"Passed (no ERR): {passed} ({passed*100//total if total else 0}%)")

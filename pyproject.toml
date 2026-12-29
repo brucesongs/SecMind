@@ -11,11 +11,7 @@ requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
-kali-claw = "kali_claw.cli:main"
 secmind-mcp = "secmind.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.setuptools.package-data]
-kali_claw = ["web_static/*"]

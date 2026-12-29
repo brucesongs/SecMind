@@ -43,3 +43,25 @@ action: deny interactive login and plan migration to short-lived credential
 identity | resource | current_access | business_justification | owner_decision
 review_date | next_review_date | removal_date
 ```
+
+## 7. Identity Review Record
+
+```text
+Review ID:     <review-id>
+Identity set:  <class and environment>
+Owner:         <owner>
+Access changes: <count removed | count retained>
+Evidence:      <review artifact>
+Next review:   <date>
+```
+
+## 8. Lifecycle Checklist
+
+```text
+[ ] Owner is assigned
+[ ] Lifecycle state is current
+[ ] Authentication policy is applied
+[ ] Privilege is time-bound
+[ ] Revocation is tested
+[ ] Audit correlation is verified
+```
