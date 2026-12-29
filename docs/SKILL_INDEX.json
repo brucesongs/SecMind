@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "generated_at": "2026-12-26T22:59:10+00:00",
+    "generated_at": "2026-12-29T02:32:57+00:00",
     "kali_claw_version": "0.5.12a1",
-    "total_skills": 148,
+    "total_skills": 152,
     "total_domains": 23,
     "skill_version": "0.2.0.2",
     "source": "regenerated from skills/ frontmatter by validation/gen-skill-handbook.py"
@@ -75,10 +75,14 @@
     ],
     "defense-detection": [
       "agentic-offensive-framework-detection",
+      "api-abuse-detection",
       "deception-honeypot",
       "detection-engineering",
+      "identity-governance-hardening",
       "logging-monitoring",
-      "threat-hunting"
+      "network-detection-engineering",
+      "threat-hunting",
+      "web-appsec-hardening"
     ],
     "exploit-development": [
       "binary-reverse",
@@ -568,6 +572,48 @@
       "has_defense_perspective": true,
       "has_detection": true,
       "has_evasion": true
+    },
+    "api-abuse-detection": {
+      "name": "api-abuse-detection",
+      "description": "Defensive engineering skill for detecting API authentication abuse, authorization abuse, token replay, credential stuffing, rate-limit evasion, GraphQL complexity abuse, and abnormal service-to-service API traffic using structured logs, identity context, and regression-tested detections.",
+      "version": "0.2.0.2",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "T1078 Valid Accounts; T1528 Steal Application Access Token; T1110 Brute Force; T1499 Endpoint Denial of Service",
+      "owasp": "",
+      "last_reviewed": "2026-12-29",
+      "files": [
+        "SKILL.md",
+        "guides/detection-priorities.md",
+        "payloads.md",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Detection quality depends on complete API identity, tenant, route, and status logging.",
+          "Rate and volume thresholds must be tuned per API and client population.",
+          "Encrypted or externally terminated traffic can reduce available telemetry."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill api-abuse-detection"
+        ],
+        "dependencies": [
+          "skill:api-security",
+          "skill:api-auth-signing-bypass"
+        ],
+        "contract_compliant": true
+      }
     },
     "api-auth-signing-bypass": {
       "name": "api-auth-signing-bypass",
@@ -1979,6 +2025,49 @@
       "has_detection": true,
       "has_evasion": true
     },
+    "identity-governance-hardening": {
+      "name": "identity-governance-hardening",
+      "description": "Defensive engineering skill for hardening identity lifecycle, authentication, privileged access, certificate trust, service accounts, delegation, and identity governance with measurable controls and audit evidence across workforce, cloud, and machine identities.",
+      "version": "0.2.0.2",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "T1078 Valid Accounts; T1098 Account Manipulation; T1552 Unsecured Credentials; T1136 Create Account; T1484 Domain Policy Modification",
+      "owasp": "",
+      "last_reviewed": "2026-12-29",
+      "files": [
+        "SKILL.md",
+        "guides/identity-control-matrix.md",
+        "payloads.md",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Identity governance requires authoritative ownership and reliable joiner-mover-leaver data.",
+          "Privileged access changes can disrupt emergency operations if rollback is not tested.",
+          "Certificate and delegation controls are environment-specific."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill identity-governance-hardening"
+        ],
+        "dependencies": [
+          "skill:ad-cs-abuse",
+          "skill:identity-provider-attack",
+          "skill:pam-privilege-attack"
+        ],
+        "contract_compliant": true
+      }
+    },
     "identity-provider-attack": {
       "name": "identity-provider-attack",
       "description": "Identity Provider (IdP) attack patterns covering OAuth 2.0/OIDC, SAML, JWT, token theft/replay, MFA fatigue, service principal abuse (Azure AD/Entra ID), Okta, Auth0, Keycloak, and modern identity-based attacks.",
@@ -2402,6 +2491,49 @@
       "has_defense_perspective": true,
       "has_detection": true,
       "has_evasion": true
+    },
+    "network-detection-engineering": {
+      "name": "network-detection-engineering",
+      "description": "Defensive engineering skill for designing, testing, and operating network detections and segmentation controls using Zeek, Suricata, NetFlow, firewall telemetry, identity context, and purple-team validation across perimeter, east-west, cloud, VPN, and egress boundaries.",
+      "version": "0.2.0.2",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "T1046 Network Service Discovery; T1021 Remote Services; T1071 Application Layer Protocol; T1090 Proxy; T1133 External Remote Services",
+      "owasp": "",
+      "last_reviewed": "2026-12-29",
+      "files": [
+        "SKILL.md",
+        "guides/sensor-and-zone-model.md",
+        "payloads.md",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Encrypted traffic limits payload-based inspection without controlled TLS termination.",
+          "Network telemetry without asset and identity context is often ambiguous.",
+          "Segmentation controls require change management and rollback testing."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill network-detection-engineering"
+        ],
+        "dependencies": [
+          "skill:network-pentest",
+          "skill:network-sniffing-mitm",
+          "skill:vpn-attack"
+        ],
+        "contract_compliant": true
+      }
     },
     "network-pentest": {
       "name": "network-pentest",
@@ -3627,6 +3759,50 @@
       "has_defense_perspective": true,
       "has_detection": true,
       "has_evasion": true
+    },
+    "web-appsec-hardening": {
+      "name": "web-appsec-hardening",
+      "description": "Defensive engineering skill for reducing exploitable web application exposure through control mapping, secure configuration, regression testing, and evidence-based hardening across authentication, authorization, input handling, session management, and deployment boundaries.",
+      "version": "0.2.0.2",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "T1190 Exploit Public-Facing Application; T1189 Drive-by Compromise; T1539 Steal Web Session Cookie",
+      "owasp": "",
+      "last_reviewed": "2026-12-29",
+      "files": [
+        "SKILL.md",
+        "guides/control-matrix.md",
+        "payloads.md",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Does not replace a context-specific application threat model.",
+          "Control recommendations must be reviewed against business availability and browser compatibility before deployment.",
+          "Static hardening checklists do not prove that all authorization paths are covered."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill web-appsec-hardening"
+        ],
+        "dependencies": [
+          "skill:web-sqli",
+          "skill:web-xss",
+          "skill:web-ssrf",
+          "skill:api-security"
+        ],
+        "contract_compliant": true
+      }
     },
     "web-auth-bypass": {
       "name": "web-auth-bypass",

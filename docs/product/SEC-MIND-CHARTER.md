@@ -6,8 +6,7 @@
 
 SecMind is the **capability foundation for security agents**.
 
-It is not another standalone workbench and not another general-purpose agent.
-It provides the professional assets that a security agent needs to perform trustworthy security work:
+It is not another standalone workbench and not another general-purpose agent. It provides the professional assets that a security agent needs to perform trustworthy security work:
 
 - **SKILL**
 - **MCP**
@@ -83,11 +82,15 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Classify current skills by red / blue / purple / governance
 - Identify missing defensive and governance capabilities
 
+**Status: complete.** 152 skills are classified.
+
 ### Phase 1 — Capability Contract
 
 - Define the metadata schema for SKILL, MCP, Tools, and Knowledge
 - Define validation and audit requirements
 - Define composability rules
+
+**Status: first implementation complete.** Four P0 skills have contract-complete metadata; legacy imports are explicitly marked draft and incomplete.
 
 ### Phase 2 — MCP Foundation
 
@@ -95,11 +98,15 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Implement permission and audit boundaries
 - Validate with one security capability
 
+**Status: first implementation complete.** The read-only capability registry MCP exposes input/output schemas, permission decisions, and audit records.
+
 ### Phase 3 — Capability Marketplace
 
 - Package capabilities for distribution
 - Provide installation and update paths
 - Enable agents to select capabilities by task
+
+**Status: not started.**
 
 ## 7. Success Criteria
 
@@ -111,14 +118,21 @@ SecMind is successful when:
 4. Every capability has tests, evidence, limitations, and version metadata.
 5. Red and blue capabilities are paired rather than isolated.
 
-## 8. Current Imported Foundation
+## 8. Current Foundation
 
 This project starts from the completed kali-claw corpus, including:
 
-- 148 security skills
+- 148 imported security skills
 - Validation and lint tooling
 - Evidence and reporting model
 - Authorization, sandbox, and audit foundations
 - Agentic AI security capabilities
 
-The imported foundation becomes the first capability corpus for SecMind.
+The imported foundation is now augmented with four SecMind P0 defensive skills.
+
+## 9. Next Priority
+
+1. Add `cloud-posture-hardening`
+2. Review high-value legacy skills against the contract
+3. Define the Tools layer contract
+4. Add dependency resolution and compatibility checking

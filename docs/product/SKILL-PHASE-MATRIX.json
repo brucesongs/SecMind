@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "generated_date": "2026-12-29",
   "source": "docs/SKILL_INDEX.json",
-  "total_skills": 148,
+  "total_skills": 152,
   "standards": {
     "international": "PTES",
     "domestic": "DJCP"
@@ -514,6 +514,28 @@
       "execution_role": "impact-validation",
       "primary_artifact": "impact-evidence.md",
       "human_approval_required": true,
+      "source": "docs/SKILL_INDEX.json"
+    },
+    {
+      "skill": "api-abuse-detection",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "last_reviewed": "2026-12-29",
+      "product_stages": [
+        "evidence-reporting",
+        "remediation-retest"
+      ],
+      "ptes_phases": [
+        "reporting"
+      ],
+      "djcp_phases": [
+        "analysis-reporting",
+        "remediation-retest"
+      ],
+      "execution_role": "reporting",
+      "primary_artifact": "report-section.md",
+      "human_approval_required": false,
       "source": "docs/SKILL_INDEX.json"
     },
     {
@@ -1936,6 +1958,28 @@
       "source": "docs/SKILL_INDEX.json"
     },
     {
+      "skill": "identity-governance-hardening",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "last_reviewed": "2026-12-29",
+      "product_stages": [
+        "evidence-reporting",
+        "remediation-retest"
+      ],
+      "ptes_phases": [
+        "reporting"
+      ],
+      "djcp_phases": [
+        "analysis-reporting",
+        "remediation-retest"
+      ],
+      "execution_role": "reporting",
+      "primary_artifact": "report-section.md",
+      "human_approval_required": false,
+      "source": "docs/SKILL_INDEX.json"
+    },
+    {
       "skill": "identity-provider-attack",
       "domain": "identity-attack",
       "category": "cloud-identity",
@@ -2387,6 +2431,28 @@
       ],
       "execution_role": "orchestration",
       "primary_artifact": "stage-run.json",
+      "human_approval_required": false,
+      "source": "docs/SKILL_INDEX.json"
+    },
+    {
+      "skill": "network-detection-engineering",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "last_reviewed": "2026-12-29",
+      "product_stages": [
+        "evidence-reporting",
+        "remediation-retest"
+      ],
+      "ptes_phases": [
+        "reporting"
+      ],
+      "djcp_phases": [
+        "analysis-reporting",
+        "remediation-retest"
+      ],
+      "execution_role": "reporting",
+      "primary_artifact": "report-section.md",
       "human_approval_required": false,
       "source": "docs/SKILL_INDEX.json"
     },
@@ -3614,6 +3680,28 @@
       "execution_role": "verification",
       "primary_artifact": "verification-result.json",
       "human_approval_required": true,
+      "source": "docs/SKILL_INDEX.json"
+    },
+    {
+      "skill": "web-appsec-hardening",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "last_reviewed": "2026-12-29",
+      "product_stages": [
+        "evidence-reporting",
+        "remediation-retest"
+      ],
+      "ptes_phases": [
+        "reporting"
+      ],
+      "djcp_phases": [
+        "analysis-reporting",
+        "remediation-retest"
+      ],
+      "execution_role": "reporting",
+      "primary_artifact": "report-section.md",
+      "human_approval_required": false,
       "source": "docs/SKILL_INDEX.json"
     },
     {

@@ -1,3 +1,64 @@
+# 2026-12-29 — SecMind Capability Contract, P0 Defense Skills, and MCP Audit 🛡️
+
+## 新增
+
+- 新增 `src/secmind/capability_contract.py`：
+  - 实现统一能力契约的数据结构与校验
+  - 支持 `status`、`risk_level`、`authorization`、`owner`、`limitations`、`validation`、`dependencies`
+  - 将 148 个导入技能显式标记为 draft / contract-incomplete，避免虚假“已契约化”
+- 新增 4 个 P0 防御技能：
+  - `web-appsec-hardening`
+  - `api-abuse-detection`
+  - `network-detection-engineering`
+  - `identity-governance-hardening`
+  - 每个技能均包含攻防配对、检测、加固、验证、局限性和测试用例
+- 新增 `src/secmind/mcp_security.py`：
+  - 实现只读工具允许列表
+  - 记录调用方标识、授权决策、输入参数、时间、输出哈希和错误原因
+  - 支持可选 JSONL 审计持久化
+
+## 升级
+
+- `src/secmind/capability_registry.py`：
+  - 能力记录增加 `last_reviewed` 与嵌套 `contract`
+  - 清单新增 `by_status`、`by_risk_level`、`contract_compliant`
+- `src/secmind/mcp_server.py`：
+  - 所有工具增加 `outputSchema` 与只读 annotations
+  - 增加参数类型、枚举、边界和未知参数校验
+  - 成功、未找到、参数错误、权限拒绝和未知工具均写入审计
+- `validation/gen-skill-handbook.py`：
+  - 从 SKILL frontmatter 提取 `secmind_contract`
+- `scripts/build_capability_inventory.py`：
+  - 输出契约状态、风险等级和契约完整能力清单
+
+## 文档
+
+- 新增 `docs/product/CAPABILITY-CONTRACT-IMPLEMENTATION.md`
+- 新增 `docs/product/MCP-AUDIT-AND-PERMISSIONS.md`
+- 更新 `README.md`、`docs/product/README.md`
+- 更新 `SEC-MIND-CHARTER.md`、`CAPABILITY-CONTRACT.md`、`DEFENSE-GAP-ANALYSIS.md`
+- 重新生成 `SKILL_INDEX.json`、`SKILL_HANDBOOK.md`、`DOMAIN_MATRIX.md`、`SKILL-PHASE-MATRIX` 和能力清单
+
+## 验证
+
+- SecMind 专项测试：22/22 OK。
+- 非 Web 单元测试：275/275 OK（skipped=13）。
+- 完整单元测试：467/467 OK（含本地回环 Web API 测试）。
+- `python3 validation/skill-lint.py`：152/152，0 errors / 0 warnings。
+- `python3 validation/gen-skill-handbook.py --check`：索引、手册、域矩阵无漂移。
+- `python3 scripts/build_product_skill_matrix.py --date 2026-12-29 --check`：产品阶段矩阵无漂移。
+- `ruff check src/secmind scripts/build_capability_inventory.py tests/test_secmind_capability_registry.py tests/test_secmind_mcp_server.py validation/gen-skill-handbook.py`：通过。
+- 完整测试在允许本地回环端口绑定的环境中执行，Web API 测试通过。
+
+## 状态
+
+- SecMind 当前能力总数：152。
+- Red / Blue / Purple / Governance：96 / 20 / 28 / 8。
+- 契约完整 P0 能力：4。
+- 防御能力仍未达到 Red 的 30%；下一步优先补 `cloud-posture-hardening`。
+
+---
+
 # 2026-12-29 — SecMind Capability Foundation and First MCP Registry 🧠
 
 ## 新增

@@ -8,7 +8,9 @@ boot in a constrained agent runtime.
 from __future__ import annotations
 
 import json
+import os
 import sys
+import uuid
 from typing import Any, Mapping
 
 from .capability_registry import (
@@ -17,11 +19,19 @@ from .capability_registry import (
     get_capability,
     search_capabilities,
 )
+from .mcp_security import (
+    AuditLog,
+    PermissionPolicy,
+    build_audit_record,
+    utc_now,
+)
 
 
 PROTOCOL_VERSION = "2026-01-28"
 SERVER_NAME = "secmind-capability-registry"
-SERVER_VERSION = "0.1.0a1"
+SERVER_VERSION = "0.1.0a2"
+CAPABILITY_ID = "mcp:secmind-capability-registry"
+DEFAULT_CALLER_ID = "local-agent"
 
 
 _TOOLS: list[dict[str, Any]] = [
@@ -29,6 +39,26 @@ _TOOLS: list[dict[str, Any]] = [
         "name": "capability_inventory",
         "description": "Return SecMind capability totals by Red/Blue/Purple/Governance track and domain.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "total": {"type": "integer", "minimum": 0},
+                "by_track": {"type": "object"},
+                "by_domain": {"type": "object"},
+                "by_status": {"type": "object"},
+                "by_risk_level": {"type": "object"},
+                "contract_compliant": {"type": "integer", "minimum": 0},
+            },
+            "required": ["total", "by_track", "by_domain", "contract_compliant"],
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "title": "Capability inventory",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
     },
     {
         "name": "list_skills",
@@ -36,14 +66,22 @@ _TOOLS: list[dict[str, Any]] = [
         "inputSchema": {
             "type": "object",
             "properties": {
-                "track": {
-                    "type": "string",
-                    "enum": list(TRACKS),
-                },
+                "track": {"type": "string", "enum": list(TRACKS)},
                 "domain": {"type": "string"},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 500},
             },
             "additionalProperties": False,
+        },
+        "outputSchema": {
+            "type": "array",
+            "items": {"type": "object"},
+        },
+        "annotations": {
+            "title": "List skills",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
         },
     },
     {
@@ -54,6 +92,25 @@ _TOOLS: list[dict[str, Any]] = [
             "properties": {"name": {"type": "string", "minLength": 1}},
             "required": ["name"],
             "additionalProperties": False,
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string"},
+                "name": {"type": "string"},
+                "layer": {"type": "string"},
+                "track": {"type": "string"},
+                "contract": {"type": "object"},
+            },
+            "required": ["id", "name", "layer", "track", "contract"],
+            "additionalProperties": True,
+        },
+        "annotations": {
+            "title": "Get skill",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
         },
     },
     {
@@ -69,8 +126,19 @@ _TOOLS: list[dict[str, Any]] = [
             },
             "additionalProperties": False,
         },
+        "outputSchema": {"type": "array", "items": {"type": "object"}},
+        "annotations": {
+            "title": "Search skills",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
     },
 ]
+
+_TOOL_NAMES = frozenset(tool["name"] for tool in _TOOLS)
+_AUDIT_LOG = AuditLog()
 
 
 class MCPError(ValueError):
@@ -79,6 +147,19 @@ class MCPError(ValueError):
     def __init__(self, message: str, code: int = -32602):
         super().__init__(message)
         self.code = code
+
+
+class MCPPermissionError(MCPError):
+    """Raised when a tool is not allowed by the MCP permission policy."""
+
+    def __init__(self, message: str):
+        super().__init__(message, code=-32003)
+
+
+def get_audit_log() -> AuditLog:
+    """Return the default in-process audit log."""
+
+    return _AUDIT_LOG
 
 
 def _text_content(payload: Any) -> list[dict[str, str]]:
@@ -98,60 +179,264 @@ def _initialize_result() -> dict[str, Any]:
     }
 
 
-def _call_tool(arguments: Mapping[str, Any] | None) -> dict[str, Any]:
-    args = dict(arguments or {})
-    tool_name = str(args.get("name", ""))
-    if not tool_name:
-        raise MCPError("tools/call requires name")
-    if tool_name not in {tool["name"] for tool in _TOOLS}:
-        raise MCPError(f"unknown tool: {tool_name}", code=-32601)
+def _caller_id() -> str:
+    return os.getenv("SECMIND_CALLER_ID", DEFAULT_CALLER_ID).strip() or DEFAULT_CALLER_ID
 
-    tool_args = args.get("arguments") or {}
-    if not isinstance(tool_args, dict):
-        raise MCPError("tools/call arguments must be an object")
 
+def _request_id(jsonrpc_id: Any) -> str:
+    if isinstance(jsonrpc_id, (str, int)) and not isinstance(jsonrpc_id, bool):
+        return str(jsonrpc_id)
+    return uuid.uuid4().hex
+
+
+def _validate_argument_type(value: Any, schema: Mapping[str, Any], field: str) -> None:
+    expected = schema.get("type")
+    valid = True
+    if expected == "string":
+        valid = isinstance(value, str)
+    elif expected == "integer":
+        valid = isinstance(value, int) and not isinstance(value, bool)
+    elif expected == "number":
+        valid = isinstance(value, (int, float)) and not isinstance(value, bool)
+    elif expected == "boolean":
+        valid = isinstance(value, bool)
+    elif expected == "object":
+        valid = isinstance(value, Mapping)
+    elif expected == "array":
+        valid = isinstance(value, list)
+    if not valid:
+        raise MCPError(f"{field} must be of type {expected}")
+
+
+def _validate_arguments(tool: Mapping[str, Any], arguments: Mapping[str, Any]) -> None:
+    schema = tool["inputSchema"]
+    properties = schema.get("properties", {})
+    required = set(schema.get("required", []))
+    if schema.get("additionalProperties", True) is False:
+        unknown = set(arguments) - set(properties)
+        if unknown:
+            raise MCPError(f"unknown arguments: {', '.join(sorted(unknown))}")
+    for field in required:
+        if field not in arguments:
+            raise MCPError(f"missing required argument: {field}")
+    for field, value in arguments.items():
+        field_schema = properties.get(field)
+        if field_schema is None:
+            continue
+        _validate_argument_type(value, field_schema, field)
+        enum_values = field_schema.get("enum")
+        if enum_values is not None and value not in enum_values:
+            raise MCPError(f"{field} must be one of: {', '.join(map(str, enum_values))}")
+        if isinstance(value, str):
+            minimum_length = field_schema.get("minLength")
+            if minimum_length is not None and len(value) < minimum_length:
+                raise MCPError(f"{field} must have at least {minimum_length} characters")
+        if isinstance(value, int) and not isinstance(value, bool):
+            minimum = field_schema.get("minimum")
+            maximum = field_schema.get("maximum")
+            if minimum is not None and value < minimum:
+                raise MCPError(f"{field} must be >= {minimum}")
+            if maximum is not None and value > maximum:
+                raise MCPError(f"{field} must be <= {maximum}")
+
+
+def _invoke_tool(tool_name: str, arguments: Mapping[str, Any]) -> tuple[Any, str]:
     if tool_name == "capability_inventory":
         inventory = capability_inventory()
-        return {
-            "content": _text_content(
-                {
-                    "total": inventory["total"],
-                    "by_track": inventory["by_track"],
-                    "by_domain": inventory["by_domain"],
-                }
-            ),
-            "isError": False,
+        payload = {
+            "total": inventory["total"],
+            "by_track": inventory["by_track"],
+            "by_domain": inventory["by_domain"],
+            "by_status": inventory["by_status"],
+            "by_risk_level": inventory["by_risk_level"],
+            "contract_compliant": inventory["contract_compliant"],
         }
+        return payload, "ok"
 
     if tool_name == "list_skills":
-        track = tool_args.get("track")
-        domain = tool_args.get("domain")
-        limit = int(tool_args.get("limit", 50))
-        records = search_capabilities(track=track, domain=domain, limit=limit)
-        return {"content": _text_content(records), "isError": False}
+        track = arguments.get("track")
+        domain = arguments.get("domain")
+        limit = int(arguments.get("limit", 50))
+        return search_capabilities(track=track, domain=domain, limit=limit), "ok"
 
     if tool_name == "get_skill":
-        name = str(tool_args.get("name", ""))
+        name = str(arguments.get("name", ""))
         capability = get_capability(name)
         if capability is None:
-            return {
-                "content": _text_content({"error": f"skill not found: {name}"}),
-                "isError": True,
-            }
-        return {"content": _text_content(capability), "isError": False}
+            return {"error": f"skill not found: {name}"}, "not_found"
+        return capability, "ok"
 
-    # search_skills
-    query = str(tool_args.get("query", ""))
-    track = tool_args.get("track")
-    domain = tool_args.get("domain")
-    limit = int(tool_args.get("limit", 50))
-    records = search_capabilities(
-        query=query, track=track, domain=domain, limit=limit
+    query = str(arguments.get("query", ""))
+    track = arguments.get("track")
+    domain = arguments.get("domain")
+    limit = int(arguments.get("limit", 50))
+    return (
+        search_capabilities(query=query, track=track, domain=domain, limit=limit),
+        "ok",
     )
-    return {"content": _text_content(records), "isError": False}
 
 
-def handle_request(request: Mapping[str, Any]) -> dict[str, Any]:
+def _call_tool(
+    arguments: Mapping[str, Any] | None,
+    *,
+    jsonrpc_id: Any = None,
+    audit_log: AuditLog | None = None,
+    permission_policy: PermissionPolicy | None = None,
+) -> dict[str, Any]:
+    args = dict(arguments or {})
+    tool_name = str(args.get("name", ""))
+    started_at = utc_now()
+    request_id = _request_id(jsonrpc_id)
+    try:
+        policy = permission_policy or PermissionPolicy.from_environment(_TOOL_NAMES)
+    except ValueError as exc:
+        error = f"invalid permission policy: {exc}"
+        audit_target = audit_log or _AUDIT_LOG
+        audit_target.append(
+            build_audit_record(
+                request_id=request_id,
+                jsonrpc_id=jsonrpc_id,
+                caller_id=_caller_id(),
+                capability_id=CAPABILITY_ID,
+                capability_version=SERVER_VERSION,
+                tool_name=tool_name,
+                input_arguments={},
+                authorization_decision="deny",
+                authorization_reason="permission policy configuration is invalid",
+                started_at=started_at,
+                ended_at=utc_now(),
+                result_status="error",
+                output={"error": error},
+                error=error,
+            )
+        )
+        raise MCPError(error, code=-32003) from exc
+    decision = policy.authorize(tool_name)
+
+    if not tool_name:
+        error = "tools/call requires name"
+        audit_target = audit_log or _AUDIT_LOG
+        audit_target.append(
+            build_audit_record(
+                request_id=request_id,
+                jsonrpc_id=jsonrpc_id,
+                caller_id=_caller_id(),
+                capability_id=CAPABILITY_ID,
+                capability_version=SERVER_VERSION,
+                tool_name=tool_name,
+                input_arguments={},
+                authorization_decision="deny",
+                authorization_reason=decision.reason,
+                started_at=started_at,
+                ended_at=utc_now(),
+                result_status="error",
+                output={"error": error},
+                error=error,
+            )
+        )
+        raise MCPError(error)
+
+    if tool_name not in _TOOL_NAMES:
+        error = f"unknown tool: {tool_name}"
+        audit_target = audit_log or _AUDIT_LOG
+        audit_target.append(
+            build_audit_record(
+                request_id=request_id,
+                jsonrpc_id=jsonrpc_id,
+                caller_id=_caller_id(),
+                capability_id=CAPABILITY_ID,
+                capability_version=SERVER_VERSION,
+                tool_name=tool_name,
+                input_arguments={},
+                authorization_decision="deny" if not decision.allowed else "allow",
+                authorization_reason=decision.reason,
+                started_at=started_at,
+                ended_at=utc_now(),
+                result_status="error",
+                output={"error": error},
+                error=error,
+            )
+        )
+        raise MCPError(error, code=-32601)
+
+    tool = next(tool for tool in _TOOLS if tool["name"] == tool_name)
+    tool_args = args.get("arguments") or {}
+    if not isinstance(tool_args, dict):
+        error = "tools/call arguments must be an object"
+        audit_target = audit_log or _AUDIT_LOG
+        audit_target.append(
+            build_audit_record(
+                request_id=request_id,
+                jsonrpc_id=jsonrpc_id,
+                caller_id=_caller_id(),
+                capability_id=CAPABILITY_ID,
+                capability_version=SERVER_VERSION,
+                tool_name=tool_name,
+                input_arguments={},
+                authorization_decision="allow" if decision.allowed else "deny",
+                authorization_reason=decision.reason,
+                started_at=started_at,
+                ended_at=utc_now(),
+                result_status="error",
+                output={"error": error},
+                error=error,
+            )
+        )
+        raise MCPError(error)
+
+    try:
+        if not decision.allowed:
+            raise MCPPermissionError(decision.reason)
+        _validate_arguments(tool, tool_args)
+        payload, status = _invoke_tool(tool_name, tool_args)
+        is_error = status != "ok"
+        result = {
+            "content": _text_content(payload),
+            "isError": is_error,
+        }
+        error = None if status == "ok" else str(payload.get("error", status))
+    except MCPError as exc:
+        status = "denied" if isinstance(exc, MCPPermissionError) else "error"
+        payload = {"error": str(exc)}
+        result = {
+            "content": _text_content(payload),
+            "isError": True,
+        }
+        error = str(exc)
+
+    audit_target = audit_log or _AUDIT_LOG
+    audit_target.append(
+        build_audit_record(
+            request_id=request_id,
+            jsonrpc_id=jsonrpc_id,
+            caller_id=_caller_id(),
+            capability_id=CAPABILITY_ID,
+            capability_version=SERVER_VERSION,
+            tool_name=tool_name,
+            input_arguments=tool_args,
+            authorization_decision="allow" if decision.allowed else "deny",
+            authorization_reason=decision.reason,
+            started_at=started_at,
+            ended_at=utc_now(),
+            result_status=status,
+            output=payload,
+            error=error,
+        )
+    )
+
+    if isinstance(error, str) and status == "denied":
+        raise MCPPermissionError(error)
+    if isinstance(error, str) and status == "error":
+        raise MCPError(error)
+    return result
+
+
+def handle_request(
+    request: Mapping[str, Any],
+    *,
+    audit_log: AuditLog | None = None,
+    permission_policy: PermissionPolicy | None = None,
+) -> dict[str, Any]:
     """Handle one decoded JSON-RPC request and return a response object."""
 
     request_id = request.get("id")
@@ -178,7 +463,12 @@ def handle_request(request: Mapping[str, Any]) -> dict[str, Any]:
             return {
                 "jsonrpc": "2.0",
                 "id": request_id,
-                "result": _call_tool(params),
+                "result": _call_tool(
+                    params,
+                    jsonrpc_id=request_id,
+                    audit_log=audit_log,
+                    permission_policy=permission_policy,
+                ),
             }
         raise MCPError(f"unknown method: {method}", code=-32601)
     except MCPError as exc:
@@ -200,6 +490,7 @@ def serve(stream_in: Any = None, stream_out: Any = None) -> None:
 
     reader = stream_in if stream_in is not None else sys.stdin
     writer = stream_out if stream_out is not None else sys.stdout
+    audit_log = AuditLog.from_environment()
     for line in reader:
         if not line.strip():
             continue
@@ -213,7 +504,7 @@ def serve(stream_in: Any = None, stream_out: Any = None) -> None:
                 "error": {"code": -32700, "message": "invalid JSON"},
             }
         else:
-            response = handle_request(request)
+            response = handle_request(request, audit_log=audit_log)
         writer.write(json.dumps(response, ensure_ascii=False, separators=(",", ":")) + "\n")
         writer.flush()
 

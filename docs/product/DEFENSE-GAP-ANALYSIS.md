@@ -4,50 +4,42 @@
 
 ## 1. Current Balance
 
-The imported corpus is heavily red-team weighted:
+After the first P0 defensive batch, the corpus remains red-team weighted but has started to move toward a balanced capability foundation:
 
 | Track | Count | Share |
 |---|---:|---:|
-| Red | 96 | 64.9% |
-| Purple | 28 | 18.9% |
-| Blue | 16 | 10.8% |
-| Governance | 8 | 5.4% |
-| **Total** | **148** | **100%** |
+| Red | 96 | 63.2% |
+| Purple | 28 | 18.4% |
+| Blue | 20 | 13.2% |
+| Governance | 8 | 5.3% |
+| **Total** | **152** | **100%** |
 
-This is useful for offensive research, but it is not enough for a security-agent
-capability foundation. SecMind must become useful to defenders as well as
-attackers.
+The imported corpus is useful for offensive research, but SecMind must continue adding defensive capabilities until blue skills are a practical selection surface for defenders, not a minor appendix.
 
-## 2. Primary Finding
+## 2. P0 Batch Completed
 
-The corpus has strong attack coverage and some defensive anchors, but many
-defensive capabilities are either missing, too shallow, or not paired with the
-corresponding offensive skill.
+The following four blue skills are implemented with complete SecMind contracts:
 
-Existing defensive anchors include:
+1. `web-appsec-hardening`
+2. `api-abuse-detection`
+3. `network-detection-engineering`
+4. `identity-governance-hardening`
 
-- `agentic-attack-forensics`
-- `agentic-offensive-framework-detection`
-- `ai-agent-security`
-- `cloud-security`
-- `container-security`
-- `deception-honeypot`
-- `detection-engineering`
-- `digital-forensics`
-- `logging-monitoring`
-- `threat-hunting`
+Each skill includes:
 
-The next version should add defensive capabilities in pairs with offensive
-skills, rather than creating an unrelated defensive-only list.
+- Paired offensive references
+- Detection methods
+- Hardening methodology
+- Response or validation path
+- Evidence requirements
+- Limitations
+- Test cases
+- Contract metadata
 
-## 3. Gap Matrix
+## 3. Remaining Gap Matrix
 
 | Area | Existing red examples | Existing blue examples | Missing defensive capability | Proposed skill | Priority |
 |---|---|---|---|---|---|
-| Web application | `web-sqli`, `web-xss`, `web-ssrf` | `security-misconfiguration` is currently red-side | Hardening and detection pairing | `web-appsec-hardening` | P0 |
-| API security | `api-security`, `api-auth-signing-bypass` | — | Gateway abuse and signed API anomaly detection | `api-abuse-detection` | P0 |
-| Network | `network-pentest`, `dns-attacks`, `vpn-attack` | — | Network detection and segmentation hardening | `network-detection-engineering` | P0 |
-| Identity | `ad-cs-abuse`, `identity-provider-attack`, `pam-privilege-attack` | — | Identity governance and privileged-access hardening | `identity-governance-hardening` | P0 |
 | Cloud | `cloud-identity-attack`, `sase-sse-attack` | `cloud-security` | Cloud posture and identity governance depth | `cloud-posture-hardening` | P0 |
 | Kubernetes | `kubernetes-attack` | `container-security` | Kubernetes policy and runtime hardening | `kubernetes-hardening` | P1 |
 | Supply chain | `ci-cd-supply-chain-attack`, `ai-agent-supply-chain-attack` | — | Dependency and build integrity governance | `software-supply-chain-governance` | P1 |
@@ -58,19 +50,9 @@ skills, rather than creating an unrelated defensive-only list.
 | Incident response | `post-exploitation` | `digital-forensics`, `agentic-attack-forensics` | Response orchestration and containment | `incident-response-orchestration` | P2 |
 | Governance | — | `eu-ai-act-compliance-redteam` | Security risk and audit governance | `security-risk-governance` | P2 |
 
-## 4. Recommended P0 Batch
+Web, API, network, and identity rows from the previous P0 matrix are now covered by the four implemented skills.
 
-Create these four defensive skills first:
-
-1. `web-appsec-hardening`
-2. `api-abuse-detection`
-3. `network-detection-engineering`
-4. `identity-governance-hardening`
-
-Each should be paired with at least one existing red skill and one purple
-validation path.
-
-## 5. Pairing Rule
+## 4. Pairing Rule
 
 Every new defensive skill should follow this structure:
 
@@ -81,7 +63,7 @@ Every new defensive skill should follow this structure:
 5. **Validation** — how the defensive control is tested
 6. **Limitations** — where the control fails
 
-## 6. Acceptance
+## 5. Acceptance
 
 The defense gap is closed when:
 
@@ -91,3 +73,4 @@ The defense gap is closed when:
 4. Defensive skills include detection, hardening, response, and limitations
 5. The MCP registry exposes both red and blue capabilities for agent selection
 
+Current status: 20 blue skills versus 96 red skills. The 30% target is not yet met; the next P0 target is `cloud-posture-hardening`.

@@ -29,16 +29,34 @@ def render_markdown(inventory: dict[str, Any]) -> str:
     grouped = {track: [] for track in TRACKS}
     for record in inventory["capabilities"]:
         grouped[record["track"]].append(record["name"])
+    total = inventory["total"]
+    status_rows = list(inventory["by_status"].items())
+    compliant = inventory["contract_compliant"]
     lines = [
         "# SecMind Capability Inventory",
         "",
-        "> Generated from `docs/SKILL_INDEX.json`. Classification is deterministic and auditable.",
+        "> Generated from `docs/SKILL_INDEX.json`. Classification and contract derivation are deterministic.",
         "",
         "## Summary",
         "",
-        *_markdown_table(list(inventory["by_track"].items())),
+        "| Track | Count | Share |",
+        "|---|---:|---:|",
+        *[f"| {track} | {count} | {count / total:.1%} |" for track, count in inventory["by_track"].items()],
+        f"| **Total** | **{total}** | **100.0%** |",
         "",
-        f"**Total imported skills**: {inventory['total']}",
+        f"**Contract-complete capabilities**: {compliant} / {total} ({compliant / total:.1%})",
+        "",
+        "## Contract Status",
+        "",
+        "| Status | Count |",
+        "|---|---:|",
+        *[f"| {status} | {count} |" for status, count in status_rows],
+        "",
+        "## Risk Levels",
+        "",
+        "| Risk level | Count |",
+        "|---|---:|",
+        *[f"| {level} | {count} |" for level, count in inventory["by_risk_level"].items()],
         "",
         "## Track Definitions",
         "",
@@ -55,7 +73,20 @@ def render_markdown(inventory: dict[str, Any]) -> str:
     for track in TRACKS:
         names = grouped[track]
         lines.extend([f"### {track.title()} ({len(names)})", "", ", ".join(f"`{name}`" for name in names), ""])
-    lines.extend(["## Machine-Readable Contract", "", "See [CAPABILITY-INVENTORY.json](CAPABILITY-INVENTORY.json).", ""])
+    lines.extend([
+        "## Contract-Complete P0 Capabilities",
+        "",
+        ", ".join(
+            f"`{record['name']}`"
+            for record in inventory["capabilities"]
+            if record["contract"]["contract_compliant"]
+        ),
+        "",
+        "## Machine-Readable Contract",
+        "",
+        "See [CAPABILITY-INVENTORY.json](CAPABILITY-INVENTORY.json).",
+        "",
+    ])
     return "\n".join(lines).rstrip() + "\n"
 
 

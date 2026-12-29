@@ -24,24 +24,67 @@ It focuses on the assets that make a security agent professional:
 3. **Composable** — skills, tools, MCP servers, and knowledge can be combined independently.
 4. **Attack-defense paired** — red, blue, purple, and governance capabilities are developed together.
 
-See [SecMind Product Charter](docs/product/SEC-MIND-CHARTER.md).
+See:
 
-See [SecMind Product Charter](docs/product/SEC-MIND-CHARTER.md), [Capability Contract](docs/product/CAPABILITY-CONTRACT.md), [Capability Inventory](docs/product/CAPABILITY-INVENTORY.md), and [Defense Gap Analysis](docs/product/DEFENSE-GAP-ANALYSIS.md).
+- [SecMind Product Charter](docs/product/SEC-MIND-CHARTER.md)
+- [Capability Contract](docs/product/CAPABILITY-CONTRACT.md)
+- [Capability Contract Implementation](docs/product/CAPABILITY-CONTRACT-IMPLEMENTATION.md)
+- [Capability Inventory](docs/product/CAPABILITY-INVENTORY.md)
+- [Defense Gap Analysis](docs/product/DEFENSE-GAP-ANALYSIS.md)
+- [MCP Audit and Permissions](docs/product/MCP-AUDIT-AND-PERMISSIONS.md)
+
+## Current Capability State
+
+| Metric | Count |
+|---|---:|
+| Total skills | 152 |
+| Red | 96 |
+| Blue | 20 |
+| Purple | 28 |
+| Governance | 8 |
+| Contract-complete P0 skills | 4 |
+
+The four contract-complete P0 defensive skills are:
+
+- `web-appsec-hardening`
+- `api-abuse-detection`
+- `network-detection-engineering`
+- `identity-governance-hardening`
+
+The 148 imported legacy skills are represented as draft capabilities with deterministic derived metadata and an explicit contract-incomplete limitation.
 
 ## First MCP Capability
 
-SecMind now includes a dependency-free stdio MCP server:
+SecMind includes a dependency-free stdio MCP server:
 
 ```bash
 PYTHONPATH=src python3 -m secmind.mcp_server
 ```
 
-It exposes the capability registry through:
+It exposes the read-only capability registry through:
 
 - `capability_inventory`
 - `list_skills`
 - `get_skill`
 - `search_skills`
+
+The server provides:
+
+- JSON input and output schemas
+- Read-only tool annotations
+- Tool allow-list permissions
+- Caller identity recording
+- Audit records for successful and failed calls
+- Optional JSONL audit persistence
+- Contract-aware capability records
+
+Optional environment variables:
+
+```bash
+SECMIND_CALLER_ID=agent-42
+SECMIND_MCP_ALLOWED_TOOLS=get_skill,list_skills
+SECMIND_AUDIT_PATH=/path/to/secmind-mcp-audit.jsonl
+```
 
 ---
 

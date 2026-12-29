@@ -1,6 +1,6 @@
 # kali-claw SKILL 使用手册
 
-> **版本**: 0.5.12a1 | **生成日期**: 2026-12-26 | **SKILL 总数**: 148 / **域数**: 23
+> **版本**: 0.5.12a1 | **生成日期**: 2026-12-29 | **SKILL 总数**: 152 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 ---
@@ -14,7 +14,7 @@
 - [cloud-container](#cloud-container) (11 个 SKILL)
 - [crypto-attack](#crypto-attack) (4 个 SKILL)
 - [data-attack](#data-attack) (4 个 SKILL)
-- [defense-detection](#defense-detection) (5 个 SKILL)
+- [defense-detection](#defense-detection) (9 个 SKILL)
 - [exploit-development](#exploit-development) (6 个 SKILL)
 - [fintech-blockchain](#fintech-blockchain) (4 个 SKILL)
 - [forensics](#forensics) (4 个 SKILL)
@@ -673,6 +673,18 @@
 
 ---
 
+### api-abuse-detection
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1078 Valid Accounts; T1528 Steal Application Access Token; T1110 Brute Force; T1499 Endpoint Denial of Service | reviewed 2026-12-29
+
+> Defensive engineering skill for detecting API authentication abuse, authorization abuse, token replay, credential stuffing, rate-limit evasion, GraphQL complexity abuse, and abnormal service-to-service API traffic using structured logs, identity context, and regression-tested detections.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (4): SKILL.md, guides/detection-priorities.md, payloads.md, test-cases.md
+
+---
+
 ### deception-honeypot
 
 **版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: TA0040-Detection (deception), maps to MITRE Engage framework | reviewed 2026-11-19
@@ -697,6 +709,18 @@
 
 ---
 
+### identity-governance-hardening
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1078 Valid Accounts; T1098 Account Manipulation; T1552 Unsecured Credentials; T1136 Create Account; T1484 Domain Policy Modification | reviewed 2026-12-29
+
+> Defensive engineering skill for hardening identity lifecycle, authentication, privileged access, certificate trust, service accounts, delegation, and identity governance with measurable controls and audit evidence across workforce, cloud, and machine identities.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (4): SKILL.md, guides/identity-control-matrix.md, payloads.md, test-cases.md
+
+---
+
 ### logging-monitoring
 
 **版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1070-Indicator Removal, T1562-Impair Defenses, T1027-Obfuscated Files or Information, T1059-Command and Scripting Interpreter | **OWASP**: A09:2021-Logging Failures | reviewed 2026-12-22
@@ -709,6 +733,18 @@
 
 ---
 
+### network-detection-engineering
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1046 Network Service Discovery; T1021 Remote Services; T1071 Application Layer Protocol; T1090 Proxy; T1133 External Remote Services | reviewed 2026-12-29
+
+> Defensive engineering skill for designing, testing, and operating network detections and segmentation controls using Zeek, Suricata, NetFlow, firewall telemetry, identity context, and purple-team validation across perimeter, east-west, cloud, VPN, and egress boundaries.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (4): SKILL.md, guides/sensor-and-zone-model.md, payloads.md, test-cases.md
+
+---
+
 ### threat-hunting
 
 **版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: TA0040-Detection | reviewed 2026-11-16
@@ -718,6 +754,18 @@
 **Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
 
 **文件** (6): SKILL.md, guides/hunt-hypothesis-playbook.md, guides/sigma-rule-development-playbook.md, guides/usage-and-assessment.md, payloads.md, test-cases.md
+
+---
+
+### web-appsec-hardening
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1190 Exploit Public-Facing Application; T1189 Drive-by Compromise; T1539 Steal Web Session Cookie | reviewed 2026-12-29
+
+> Defensive engineering skill for reducing exploitable web application exposure through control mapping, secure configuration, regression testing, and evidence-based hardening across authentication, authorization, input handling, session management, and deployment boundaries.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (4): SKILL.md, guides/control-matrix.md, payloads.md, test-cases.md
 
 ---
 

@@ -1,4 +1,4 @@
-"""Deterministic capability inventory for the imported security skill corpus.
+"""Deterministic capability inventory for the SecMind skill corpus.
 
 The registry intentionally keeps classification rules local and explicit. It
 does not infer meaning from prose descriptions, because the resulting track
@@ -11,6 +11,8 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable, Mapping
+
+from .capability_contract import CapabilityContract, legacy_contract
 
 
 DEFAULT_SKILL_INDEX = Path(__file__).resolve().parents[2] / "docs" / "SKILL_INDEX.json"
@@ -77,8 +79,10 @@ class Capability:
     category: str
     version: str
     description: str
+    last_reviewed: str
+    contract: CapabilityContract
 
-    def to_dict(self) -> dict[str, str]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "id": self.id,
             "name": self.name,
@@ -88,6 +92,8 @@ class Capability:
             "category": self.category,
             "version": self.version,
             "description": self.description,
+            "last_reviewed": self.last_reviewed,
+            "contract": self.contract.to_dict(),
         }
 
 
@@ -123,6 +129,13 @@ def classify_skill(skill: Mapping[str, Any]) -> str:
     return "purple"
 
 
+def _contract_for_skill(skill: Mapping[str, Any], track: str) -> CapabilityContract:
+    raw_contract = skill.get("secmind_contract")
+    if isinstance(raw_contract, Mapping) and raw_contract:
+        return CapabilityContract.from_mapping(raw_contract)
+    return legacy_contract(track)
+
+
 def build_capabilities(index: Mapping[str, Any] | None = None) -> list[Capability]:
     """Build the deterministic capability list from a skill index."""
 
@@ -130,16 +143,19 @@ def build_capabilities(index: Mapping[str, Any] | None = None) -> list[Capabilit
     skills = source.get("skills", {})
     capabilities: list[Capability] = []
     for name, skill in sorted(skills.items()):
+        track = classify_skill(skill)
         capabilities.append(
             Capability(
                 id=f"skill:{name}",
                 name=name,
                 layer="skill",
-                track=classify_skill(skill),
+                track=track,
                 domain=str(skill.get("domain", "")),
                 category=str(skill.get("category", "")),
                 version=str(skill.get("version", "")),
                 description=str(skill.get("description", "")),
+                last_reviewed=str(skill.get("last_reviewed", "")),
+                contract=_contract_for_skill(skill, track),
             )
         )
     return capabilities
@@ -151,13 +167,27 @@ def capability_inventory(index: Mapping[str, Any] | None = None) -> dict[str, An
     capabilities = build_capabilities(index)
     by_track: dict[str, int] = {track: 0 for track in TRACKS}
     by_domain: dict[str, int] = {}
+    by_status: dict[str, int] = {}
+    by_risk_level: dict[str, int] = {}
+    contract_compliant = 0
     for capability in capabilities:
         by_track[capability.track] += 1
         by_domain[capability.domain] = by_domain.get(capability.domain, 0) + 1
+        by_status[capability.contract.status] = (
+            by_status.get(capability.contract.status, 0) + 1
+        )
+        by_risk_level[capability.contract.risk_level] = (
+            by_risk_level.get(capability.contract.risk_level, 0) + 1
+        )
+        if capability.contract.contract_compliant:
+            contract_compliant += 1
     return {
         "total": len(capabilities),
         "by_track": by_track,
         "by_domain": dict(sorted(by_domain.items())),
+        "by_status": dict(sorted(by_status.items())),
+        "by_risk_level": dict(sorted(by_risk_level.items())),
+        "contract_compliant": contract_compliant,
         "capabilities": [capability.to_dict() for capability in capabilities],
     }
 
@@ -170,7 +200,7 @@ def search_capabilities(
     layer: str = "skill",
     limit: int = 50,
     index: Mapping[str, Any] | None = None,
-) -> list[dict[str, str]]:
+) -> list[dict[str, Any]]:
     """Search capabilities by free text, track, domain, and layer."""
 
     normalized_query = " ".join(query.lower().split())
@@ -199,7 +229,7 @@ def search_capabilities(
     return [capability.to_dict() for capability in selected]
 
 
-def get_capability(name: str, index: Mapping[str, Any] | None = None) -> dict[str, str] | None:
+def get_capability(name: str, index: Mapping[str, Any] | None = None) -> dict[str, Any] | None:
     """Return one capability by skill name."""
 
     normalized = name.strip()

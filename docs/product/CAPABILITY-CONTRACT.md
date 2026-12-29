@@ -1,14 +1,12 @@
 # SecMind Capability Contract
 
-> Status: active | Date: 2026-12-29
+> Status: active, first implementation complete | Date: 2026-12-29
 
 ## 1. Purpose
 
-This contract defines the minimum metadata and validation requirements for
-every SecMind capability.
+This contract defines the minimum metadata and validation requirements for every SecMind capability.
 
-A capability is any reusable asset that a security agent can load, invoke, or
-reference. SecMind currently recognizes four layers:
+A capability is any reusable asset that a security agent can load, invoke, or reference. SecMind currently recognizes four layers:
 
 - **SKILL**
 - **MCP**
@@ -28,13 +26,14 @@ Every capability must provide:
 | `version` | yes | Semantic version |
 | `status` | yes | `draft`, `review`, `stable`, or `deprecated` |
 | `risk_level` | yes | `low`, `medium`, `high`, or `critical` |
-| `authorization` | yes | Required authorization mode and scope boundary |
+| `authorization` | yes | `read-only`, `scope-bound`, or `operator-approval` |
 | `description` | yes | What the capability does and does not do |
 | `limitations` | yes | Known failure modes and unsupported scenarios |
 | `owner` | yes | Maintainer or responsible role |
 | `last_reviewed` | yes | ISO-8601 date |
 | `validation` | yes | Test suite, evidence contract, and expected result |
 | `dependencies` | yes | Required tools, MCP servers, knowledge packs, or skills |
+| `contract_compliant` | yes | Whether the capability satisfies the current contract |
 
 ## 3. Layer Contracts
 
@@ -64,6 +63,8 @@ An MCP capability must include:
 7. Side-effect declaration
 8. Rollback or cleanup behavior
 9. At least one integration test
+
+The first capability registry MCP implements items 1–5 and is read-only. Timeout, retry, and cleanup are not yet needed because the local registry operation is synchronous and has no side effects.
 
 ### 3.3 Tool
 
@@ -118,6 +119,8 @@ Every executable capability must record:
 8. Output hash
 9. Error or refusal reason
 
+The first MCP implementation records these fields for every `tools/call`.
+
 ## 6. Composability Rules
 
 Capabilities may compose only when:
@@ -130,14 +133,31 @@ Capabilities may compose only when:
 
 ## 7. Current Implementation
 
-The first implemented capability is the SecMind capability registry MCP:
+Implemented:
 
-- Module: `src/secmind/capability_registry.py`
-- Server: `src/secmind/mcp_server.py`
+- Module: `src/secmind/capability_contract.py`
+- Registry: `src/secmind/capability_registry.py`
+- MCP server: `src/secmind/mcp_server.py`
+- Permission and audit: `src/secmind/mcp_security.py`
 - Tools:
   - `capability_inventory`
   - `list_skills`
   - `get_skill`
   - `search_skills`
 
-This MCP is read-only, deterministic, and does not execute security tools.
+Current state:
+
+- 152 SKILL records are represented.
+- 4 P0 defensive skills have explicit contract-complete metadata.
+- 148 imported skills are marked as draft and contract-incomplete.
+- The MCP is read-only, deterministic, permission-controlled, and audited.
+
+See [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) and [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md).
+
+## 8. Next Contract Milestones
+
+1. Add contract review for the highest-value legacy skills.
+2. Define the Tools layer contract.
+3. Define the Knowledge layer contract.
+4. Add dependency resolution and compatibility checks.
+5. Add tamper-evident audit persistence.

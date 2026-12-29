@@ -8,8 +8,10 @@
 |---|---|
 | [SEC-MIND-CHARTER.md](SEC-MIND-CHARTER.md) | SecMind 新定位、能力模型、攻防配对与路线图 |
 | [CAPABILITY-CONTRACT.md](CAPABILITY-CONTRACT.md) | SKILL / MCP / Tools / Knowledge 的统一能力契约 |
-| [CAPABILITY-INVENTORY.md](CAPABILITY-INVENTORY.md) | 148 个导入技能的 Red / Blue / Purple / Governance 分类 |
-| [DEFENSE-GAP-ANALYSIS.md](DEFENSE-GAP-ANALYSIS.md) | 防御侧缺口、P0 新增计划与攻防配对规则 |
+| [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) | 能力契约的首个代码实现、当前覆盖与局限 |
+| [CAPABILITY-INVENTORY.md](CAPABILITY-INVENTORY.md) | 152 个能力的 Red / Blue / Purple / Governance、状态与风险分类 |
+| [DEFENSE-GAP-ANALYSIS.md](DEFENSE-GAP-ANALYSIS.md) | 防御侧缺口、P0 完成状态与后续配对计划 |
+| [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md) | 首个 MCP Server 的权限、调用方、审计与验证模型 |
 | [../USER-GUIDE-v0.5.12-alpha.md](../USER-GUIDE-v0.5.12-alpha.md) | v0.5.12-alpha 审批身份绑定、离线验签与只读交付使用手册 |
 | [../QUICKSTART-v0.5.12-alpha.md](../QUICKSTART-v0.5.12-alpha.md) | v0.5.12-alpha 审批身份绑定与只读交付快速开始 |
 | [../releases/RELEASE-v0.5.12-alpha.md](../releases/RELEASE-v0.5.12-alpha.md) | v0.5.12-alpha 发布说明 |
@@ -63,3 +65,21 @@
 > SecMind 是安全智能体的能力底座，提供可验证、可审计、可组合的 SKILL、MCP、Tools 和 Knowledge。它以 PTES 作为国际技术测试流程框架，以等级保护测评作为国内流程与证据框架，把信息收集、资产测绘、威胁建模、漏洞验证、利用验证、后渗透影响验证、证据归档、报告交付和整改复测组织成一个可执行、可审计、可复现的闭环。
 
 CyberGym / PoC 复现能力保留为 **漏洞验证模块**，不再作为产品总定位。
+
+## 当前 SecMind 闭环状态
+
+| 指标 | 当前值 |
+|---|---:|
+| 能力总数 | 152 |
+| Red / Blue / Purple / Governance | 96 / 20 / 28 / 8 |
+| 契约完整的 P0 防御技能 | 4 |
+| 导入但契约未复核的技能 | 148 |
+
+已完成的 P0 防御技能：
+
+- `web-appsec-hardening`
+- `api-abuse-detection`
+- `network-detection-engineering`
+- `identity-governance-hardening`
+
+首个 MCP Registry 已具备输入/输出 Schema、只读工具注解、工具允许列表、调用方标识、审计记录和可选 JSONL 审计持久化。

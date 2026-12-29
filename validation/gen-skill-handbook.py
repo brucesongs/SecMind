@@ -99,6 +99,9 @@ def scan_skills() -> list[dict]:
                 re.search(DEFENSE_TRIPLE_STRICT["Defense Evasion Techniques"], content, re.M)),
         }
 
+        raw_contract = fm.get("secmind_contract") or metadata.get("secmind_contract")
+        contract = raw_contract if isinstance(raw_contract, dict) and raw_contract else {}
+
         skills.append({
             "name": fm.get("name", skill_dir.name),
             "description": (fm.get("description") or "").strip(),
@@ -112,6 +115,8 @@ def scan_skills() -> list[dict]:
             "defense_triple_required": defense_required,
             **triple,
         })
+        if contract:
+            skills[-1]["secmind_contract"] = contract
     return skills
 
 

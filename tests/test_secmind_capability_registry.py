@@ -1,5 +1,10 @@
 import unittest
 
+from secmind.capability_contract import (
+    CapabilityContract,
+    CapabilityContractError,
+    legacy_contract,
+)
 from secmind.capability_registry import (
     TRACKS,
     build_capabilities,
@@ -10,12 +15,22 @@ from secmind.capability_registry import (
 )
 
 
+P0_BLUE_SKILLS = (
+    "api-abuse-detection",
+    "identity-governance-hardening",
+    "network-detection-engineering",
+    "web-appsec-hardening",
+)
+
+
 class CapabilityRegistryTests(unittest.TestCase):
-    def test_inventory_has_all_imported_skills(self):
+    def test_inventory_has_all_imported_and_new_skills(self):
         inventory = capability_inventory()
-        self.assertEqual(inventory["total"], 148)
-        self.assertEqual(sum(inventory["by_track"].values()), 148)
+        self.assertEqual(inventory["total"], 152)
+        self.assertEqual(sum(inventory["by_track"].values()), 152)
         self.assertEqual(set(inventory["by_track"]), set(TRACKS))
+        self.assertEqual(inventory["by_track"]["blue"], 20)
+        self.assertEqual(inventory["contract_compliant"], 4)
 
     def test_classification_is_deterministic_and_covers_all_tracks(self):
         capabilities = build_capabilities()
@@ -30,10 +45,34 @@ class CapabilityRegistryTests(unittest.TestCase):
             "red",
         )
 
+    def test_p0_blue_skills_have_complete_contracts(self):
+        for name in P0_BLUE_SKILLS:
+            capability = get_capability(name)
+            self.assertIsNotNone(capability)
+            assert capability is not None
+            self.assertEqual(capability["track"], "blue")
+            self.assertEqual(capability["layer"], "skill")
+            contract = capability["contract"]
+            self.assertEqual(contract["status"], "review")
+            self.assertEqual(contract["risk_level"], "medium")
+            self.assertEqual(contract["authorization"], "read-only")
+            self.assertTrue(contract["contract_compliant"])
+            self.assertTrue(contract["limitations"])
+            self.assertTrue(contract["validation"])
+
+    def test_legacy_skills_are_marked_contract_incomplete(self):
+        capability = get_capability("web-sqli")
+        self.assertIsNotNone(capability)
+        assert capability is not None
+        self.assertEqual(capability["contract"]["status"], "draft")
+        self.assertFalse(capability["contract"]["contract_compliant"])
+        self.assertIn("full SecMind contract", capability["contract"]["limitations"][0])
+
     def test_search_filters_by_track_domain_and_query(self):
         blue = search_capabilities(track="blue", limit=500)
         self.assertTrue(blue)
         self.assertTrue(all(record["track"] == "blue" for record in blue))
+        self.assertTrue(set(P0_BLUE_SKILLS).issubset({record["name"] for record in blue}))
 
         cloud = search_capabilities(domain="cloud-container", limit=500)
         self.assertTrue(cloud)
@@ -49,6 +88,55 @@ class CapabilityRegistryTests(unittest.TestCase):
         self.assertEqual(capability["track"], "blue")
         self.assertEqual(capability["layer"], "skill")
         self.assertIsNone(get_capability("does-not-exist"))
+
+
+class CapabilityContractTests(unittest.TestCase):
+    def test_contract_from_mapping_validates_required_fields(self):
+        contract = CapabilityContract.from_mapping(
+            {
+                "status": "review",
+                "risk_level": "medium",
+                "authorization": "read-only",
+                "owner": "SecMind Capability Team",
+                "limitations": ["Requires representative test data."],
+                "validation": ["unittest"],
+                "dependencies": ["skill:web-sqli"],
+            }
+        )
+        self.assertTrue(contract.contract_compliant)
+        self.assertEqual(contract.dependencies, ("skill:web-sqli",))
+        self.assertEqual(
+            contract.to_dict(),
+            {
+                "status": "review",
+                "risk_level": "medium",
+                "authorization": "read-only",
+                "owner": "SecMind Capability Team",
+                "limitations": ["Requires representative test data."],
+                "validation": ["unittest"],
+                "dependencies": ["skill:web-sqli"],
+                "contract_compliant": True,
+            },
+        )
+
+    def test_contract_rejects_invalid_status(self):
+        with self.assertRaises(CapabilityContractError):
+            CapabilityContract.from_mapping(
+                {
+                    "status": "unknown",
+                    "risk_level": "medium",
+                    "authorization": "read-only",
+                    "owner": "SecMind Capability Team",
+                    "limitations": ["limitation"],
+                    "validation": ["test"],
+                }
+            )
+
+    def test_legacy_contract_is_explicitly_incomplete(self):
+        contract = legacy_contract("red")
+        self.assertEqual(contract.status, "draft")
+        self.assertEqual(contract.risk_level, "high")
+        self.assertFalse(contract.contract_compliant)
 
 
 if __name__ == "__main__":
