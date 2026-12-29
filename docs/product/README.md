@@ -7,6 +7,9 @@
 | 文档 | 内容 |
 |---|---|
 | [SEC-MIND-CHARTER.md](SEC-MIND-CHARTER.md) | SecMind 新定位、能力模型、攻防配对与路线图 |
+| [CAPABILITY-CONTRACT.md](CAPABILITY-CONTRACT.md) | SKILL / MCP / Tools / Knowledge 的统一能力契约 |
+| [CAPABILITY-INVENTORY.md](CAPABILITY-INVENTORY.md) | 148 个导入技能的 Red / Blue / Purple / Governance 分类 |
+| [DEFENSE-GAP-ANALYSIS.md](DEFENSE-GAP-ANALYSIS.md) | 防御侧缺口、P0 新增计划与攻防配对规则 |
 | [../USER-GUIDE-v0.5.12-alpha.md](../USER-GUIDE-v0.5.12-alpha.md) | v0.5.12-alpha 审批身份绑定、离线验签与只读交付使用手册 |
 | [../QUICKSTART-v0.5.12-alpha.md](../QUICKSTART-v0.5.12-alpha.md) | v0.5.12-alpha 审批身份绑定与只读交付快速开始 |
 | [../releases/RELEASE-v0.5.12-alpha.md](../releases/RELEASE-v0.5.12-alpha.md) | v0.5.12-alpha 发布说明 |

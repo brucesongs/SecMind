@@ -1,0 +1,45 @@
+# SecMind Capability Inventory
+
+> Generated from `docs/SKILL_INDEX.json`. Classification is deterministic and auditable.
+
+## Summary
+
+| Track | Count |
+|---|---:|
+| red | 96 |
+| blue | 16 |
+| purple | 28 |
+| governance | 8 |
+
+**Total imported skills**: 148
+
+## Track Definitions
+
+| Track | Focus |
+|---|---|
+| Red | Authorized offensive testing and attack-path research |
+| Blue | Detection, hardening, response, and defensive engineering |
+| Purple | Validation, regression, evidence, and cross-team testing |
+| Governance | Compliance, risk, audit, knowledge, and product management |
+
+## Capability Lists
+
+### Red (96)
+
+`5g-6g-telecom-attack-advanced`, `5g-telecom-attack`, `ad-cs-abuse`, `ad-ldap-attack`, `agent-memory-context-poisoning`, `agentic-identity-trust-abuse`, `agentic-pentest`, `ai-agent-framework-attack`, `ai-agent-supply-chain-attack`, `ai-safety-redteam-advanced`, `api-auth-signing-bypass`, `api-security`, `automotive-vehicle-security`, `av-edr-evasion`, `binary-reverse`, `blockchain-l2-attack`, `blockchain-web3`, `bluetooth-rfid-nfc`, `ci-cd-supply-chain-attack`, `cloud-identity-attack`, `cms-framework-attack`, `command-injection-advanced`, `concurrency-exploitation`, `confidential-computing-attack`, `cps-attack`, `crypto-attacks`, `cspm-casb-attack`, `data-exfiltration-attack`, `data-loss-prevention-bypass`, `data-platform-attack`, `database-attack`, `dns-attacks`, `edge-computing-attack`, `email-protocol-attack`, `email-security-deep`, `embedded-rtos-security`, `exploit-development`, `file-inclusion`, `firmware-reverse`, `game-anticheat-bypass`, `hardware-security`, `hardware-side-channel-advanced`, `hf-vhf-radio-attack`, `hsm-attack`, `hypervisor-introspection`, `ics-fieldbus-attack`, `identity-provider-attack`, `insecure-design`, `inter-agent-protocol-abuse`, `iot-pentest`, `kubernetes-attack`, `llm-red-team`, `llmjacking-ai-asset-abuse`, `macos-security`, `mainframe-security`, `malware-analysis-advanced`, `mobile-app-instrumentation`, `mobile-security`, `network-pentest`, `network-sniffing-mitm`, `network-tunneling-proxy`, `open-banking-attack`, `pam-privilege-attack`, `password-attack`, `patch-to-poc-pipeline`, `payload-generation`, `payment-security`, `physical-security-testing`, `post-exploitation`, `post-quantum-migration-attack`, `pqc-implementation-attack`, `privilege-escalation`, `protocol-state-exploitation`, `quantum-crypto-attack`, `red-team-infrastructure`, `reverse-engineering-advanced`, `sase-sse-attack`, `satellite-leo-security`, `scada-ics-security`, `sdr-rf-attack`, `secret-management-attack`, `security-misconfiguration`, `social-engineering`, `storage-san-attack`, `supply-chain-security`, `uav-drone-security`, `voip-sip-attack`, `vpn-attack`, `web-access-control`, `web-auth-bypass`, `web-deserialization`, `web-sqli`, `web-ssrf`, `web-xss`, `web-xxe`, `wifi-pentest`
+
+### Blue (16)
+
+`agentic-attack-forensics`, `agentic-offensive-framework-detection`, `ai-agent-security`, `ai-security`, `anti-forensics`, `cloud-security`, `container-security`, `deception-honeypot`, `detection-engineering`, `digital-forensics`, `edge-computing-security`, `gitops-security`, `logging-monitoring`, `mcp-plugin-integrity-audit`, `steganography`, `threat-hunting`
+
+### Purple (28)
+
+`ai-fuzzing`, `autonomous-loops`, `browser-qa`, `cloud-native-vuln-research`, `continuous-learning`, `council`, `darkweb-intel`, `docker-patterns`, `engagement-manager`, `mcp-server-patterns`, `multi-agent-collaboration`, `multi-agent-runtime-engineering`, `osint`, `pentest-reporting`, `recon-osint`, `repo-scan`, `safety-guard`, `search-first`, `security-bounty-hunter`, `security-review`, `social-intelligence`, `terminal-ops`, `threat-intel-platform-attack`, `tool-mastery`, `username-enumeration`, `username-profiling`, `verification-loop`, `vulnerability-assessment`
+
+### Governance (8)
+
+`article-writing`, `chronicle`, `codebase-onboarding`, `data-scraper-agent`, `deep-research`, `eu-ai-act-compliance-redteam`, `exa-search`, `knowledge-ops`
+
+## Machine-Readable Contract
+
+See [CAPABILITY-INVENTORY.json](CAPABILITY-INVENTORY.json).

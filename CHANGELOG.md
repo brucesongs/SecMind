@@ -1,3 +1,38 @@
+# 2026-12-29 — SecMind Capability Foundation and First MCP Registry 🧠
+
+## 新增
+
+- 新增 `src/secmind/capability_registry.py`：
+  - 将 148 个导入技能确定性划分为 Red / Blue / Purple / Governance
+  - 输出能力清单、按域统计、搜索和精确查询
+- 新增 `src/secmind/mcp_server.py`：
+  - 实现无第三方依赖的 stdio MCP server
+  - 暴露 `capability_inventory`、`list_skills`、`get_skill`、`search_skills` 四个工具
+- 新增 `scripts/build_capability_inventory.py`：
+  - 从 `docs/SKILL_INDEX.json` 生成能力清单文档
+- 新增 `tests/test_secmind_capability_registry.py` 和 `tests/test_secmind_mcp_server.py`。
+
+## 文档
+
+- 新增 `docs/product/CAPABILITY-CONTRACT.md`：
+  - 定义 SKILL / MCP / Tools / Knowledge 的统一能力契约
+- 新增 `docs/product/CAPABILITY-INVENTORY.md` 和 `CAPABILITY-INVENTORY.json`：
+  - 148 个技能的攻防轨道分类
+- 新增 `docs/product/DEFENSE-GAP-ANALYSIS.md`：
+  - 识别 Red 96 / Blue 16 的防御缺口
+  - 给出 P0 / P1 / P2 防御能力新增计划
+- 更新 `README.md` 和 `docs/product/README.md`。
+- `pyproject.toml` 项目名切换为 `secmind`，新增 `secmind-mcp` 命令。
+
+## 验证
+
+- `PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry tests.test_secmind_mcp_server`：10/10 OK。
+- 非 Web 单元测试（含 SecMind）：264/264 OK（skipped=13）。
+- `ruff check src/secmind scripts/build_capability_inventory.py tests/test_secmind_capability_registry.py tests/test_secmind_mcp_server.py`：通过。
+- `PYTHONPATH=src python3 scripts/build_capability_inventory.py`：成功生成能力清单。
+
+---
+
 # 2026-12-28 — Agentic AI Evidence Summary and Report Layer 📋
 
 ## 实现

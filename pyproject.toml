@@ -3,15 +3,16 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kali-claw"
-version = "0.5.12a1"
-description = "Standard-driven, full-cycle penetration testing workbench"
+name = "secmind"
+version = "0.1.0a1"
+description = "Security Agent Capability Kit — SKILL, MCP, Tools, and Knowledge"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = []
 
 [project.scripts]
 kali-claw = "kali_claw.cli:main"
+secmind-mcp = "secmind.mcp_server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

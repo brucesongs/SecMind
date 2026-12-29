@@ -26,6 +26,23 @@ It focuses on the assets that make a security agent professional:
 
 See [SecMind Product Charter](docs/product/SEC-MIND-CHARTER.md).
 
+See [SecMind Product Charter](docs/product/SEC-MIND-CHARTER.md), [Capability Contract](docs/product/CAPABILITY-CONTRACT.md), [Capability Inventory](docs/product/CAPABILITY-INVENTORY.md), and [Defense Gap Analysis](docs/product/DEFENSE-GAP-ANALYSIS.md).
+
+## First MCP Capability
+
+SecMind now includes a dependency-free stdio MCP server:
+
+```bash
+PYTHONPATH=src python3 -m secmind.mcp_server
+```
+
+It exposes the capability registry through:
+
+- `capability_inventory`
+- `list_skills`
+- `get_skill`
+- `search_skills`
+
 ---
 
 ## Imported kali-claw Foundation
