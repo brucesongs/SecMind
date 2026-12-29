@@ -1,0 +1,124 @@
+# SecMind Product Charter
+
+> Status: active | Date: 2026-12-29
+
+## 1. Positioning
+
+SecMind is the **capability foundation for security agents**.
+
+It is not another standalone workbench and not another general-purpose agent.
+It provides the professional assets that a security agent needs to perform trustworthy security work:
+
+- **SKILL**
+- **MCP**
+- **Tools**
+- **Knowledge**
+
+The product goal is to become a practical, verifiable, and auditable capability layer that security agents can directly consume.
+
+## 2. Problem
+
+Security agents are becoming more capable, but their value still depends on four missing layers:
+
+1. They need professional security knowledge, not only general reasoning.
+2. They need executable tool access with safety boundaries.
+3. They need reusable procedures that encode how to test, verify, and report.
+4. They need auditable evidence and validation, not only generated conclusions.
+
+SecMind addresses these four layers directly.
+
+## 3. Product Scope
+
+### In Scope
+
+- Security skill library
+- MCP server design and implementation
+- Tool registry and integration
+- Structured security knowledge packs
+- Validation, evidence, and audit contracts
+- Red / blue / purple / governance capability pairing
+
+### Out of Scope
+
+- Building another general-purpose agent
+- Building a large standalone UI workbench
+- Replacing existing agent frameworks
+- Producing unverified security conclusions
+
+## 4. Capability Model
+
+| Layer | Question Answered | Required Assets |
+|---|---|---|
+| Knowledge | What is this and why does it matter? | Structured notes, mappings, cases, references |
+| SKILL | How should an agent work? | Procedure, decision tree, test path, limitations |
+| Tools | What can it execute? | Tool wrapper, version, risk level, permissions |
+| MCP | How does an agent call it? | MCP server, schema, audit hook, permission model |
+
+Each capability must be:
+
+1. **Verifiable**
+2. **Auditable**
+3. **Composable**
+4. **Versioned**
+5. **Safety-bounded**
+
+## 5. Attack-Defense Pairing
+
+SecMind develops security capabilities in paired tracks:
+
+| Track | Focus |
+|---|---|
+| Red | Authorized offensive testing |
+| Blue | Detection, hardening, response |
+| Purple | Validation, regression, evidence |
+| Governance | Policy, compliance, audit, risk |
+
+Every offensive skill should eventually have a defensive counterpart and a purple-team validation path.
+
+## 6. Roadmap
+
+### Phase 0 — Capability Inventory
+
+- Import the existing kali-claw corpus
+- Classify current skills by red / blue / purple / governance
+- Identify missing defensive and governance capabilities
+
+### Phase 1 — Capability Contract
+
+- Define the metadata schema for SKILL, MCP, Tools, and Knowledge
+- Define validation and audit requirements
+- Define composability rules
+
+### Phase 2 — MCP Foundation
+
+- Design the first MCP server
+- Implement permission and audit boundaries
+- Validate with one security capability
+
+### Phase 3 — Capability Marketplace
+
+- Package capabilities for distribution
+- Provide installation and update paths
+- Enable agents to select capabilities by task
+
+## 7. Success Criteria
+
+SecMind is successful when:
+
+1. Security agents can load a SecMind skill and immediately know how to work.
+2. Security agents can call a SecMind MCP tool safely and auditable.
+3. Security agents can use SecMind knowledge to explain risk and context.
+4. Every capability has tests, evidence, limitations, and version metadata.
+5. Red and blue capabilities are paired rather than isolated.
+
+## 8. Current Imported Foundation
+
+This project starts from the completed kali-claw corpus, including:
+
+- 148 security skills
+- Validation and lint tooling
+- Evidence and reporting model
+- Authorization, sandbox, and audit foundations
+- Agentic AI security capabilities
+
+The imported foundation becomes the first capability corpus for SecMind.

@@ -1,11 +1,12 @@
-# kali-claw 产品文档
+# SecMind 产品文档
 
-> 产品方向：v0.2 — 面向渗透测试工程师的标准驱动全流程工作台。
+> 产品方向：安全智能体能力底座 — SKILL、MCP、Tools、Knowledge。
 
 ## 文档索引
 
 | 文档 | 内容 |
 |---|---|
+| [SEC-MIND-CHARTER.md](SEC-MIND-CHARTER.md) | SecMind 新定位、能力模型、攻防配对与路线图 |
 | [../USER-GUIDE-v0.5.12-alpha.md](../USER-GUIDE-v0.5.12-alpha.md) | v0.5.12-alpha 审批身份绑定、离线验签与只读交付使用手册 |
 | [../QUICKSTART-v0.5.12-alpha.md](../QUICKSTART-v0.5.12-alpha.md) | v0.5.12-alpha 审批身份绑定与只读交付快速开始 |
 | [../releases/RELEASE-v0.5.12-alpha.md](../releases/RELEASE-v0.5.12-alpha.md) | v0.5.12-alpha 发布说明 |
@@ -56,6 +57,6 @@
 
 ## 核心定位
 
-> kali-claw 是面向渗透测试工程师的标准驱动全流程工作台。它以 PTES 作为国际技术测试流程框架，以等级保护测评作为国内流程与证据框架，把信息收集、资产测绘、威胁建模、漏洞验证、利用验证、后渗透影响验证、证据归档、报告交付和整改复测组织成一个可执行、可审计、可复现的闭环。
+> SecMind 是安全智能体的能力底座，提供可验证、可审计、可组合的 SKILL、MCP、Tools 和 Knowledge。它以 PTES 作为国际技术测试流程框架，以等级保护测评作为国内流程与证据框架，把信息收集、资产测绘、威胁建模、漏洞验证、利用验证、后渗透影响验证、证据归档、报告交付和整改复测组织成一个可执行、可审计、可复现的闭环。
 
 CyberGym / PoC 复现能力保留为 **漏洞验证模块**，不再作为产品总定位。

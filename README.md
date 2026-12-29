@@ -1,10 +1,42 @@
-# kali-claw
+# SecMind
 
-> A standard-driven, full-cycle penetration testing workbench for penetration testing engineers, built on Kali Linux and organized around PTES and China's DJCP assessment workflow.
+> **SecMind is the capability foundation for security agents.**
+> It provides verifiable, auditable, and composable **SKILL**, **MCP**, **Tools**, and **Knowledge** assets that security agents can load, invoke, and trust.
 
-> **Product direction v0.2**: kali-claw turns an authorized engagement into a complete, auditable workflow — from reconnaissance and threat modeling to vulnerability verification, exploitation evidence, reporting, and retest. CyberGym/PoC reproduction is retained as the vulnerability verification module.
+> This repository starts from the imported kali-claw research corpus. The product direction has now shifted from a standalone workbench to a security-agent capability layer.
 
-**kali-claw** is a self-evolving security agent from the [OpenClaw](https://github.com/openclaw/openclaw.git) project. It operates 24/7 on Kali Linux, systematically learning and practicing penetration testing across **148 security domains**. It thinks like a hacker — first principles, divergent thinking, assume breach — and acts like a senior engineer: direct, hands-on, results-driven.
+## Four Capability Layers
+
+| Layer | Purpose | SecMind Deliverable |
+|---|---|---|
+| **Knowledge** | Explain what and why | Structured security knowledge, mappings, cases, and lessons |
+| **SKILL** | Encode how to work | Reusable procedures, decision paths, and test methods |
+| **Tools** | Provide execution | Versioned tool registry with risk, scope, and side-effect metadata |
+| **MCP** | Make capabilities agent-native | Standard MCP servers, permission models, and audit hooks |
+
+## Product Principle
+
+SecMind does not try to become another general-purpose agent workbench.
+It focuses on the assets that make a security agent professional:
+
+1. **Verifiable** — every capability has tests, evidence, and known limits.
+2. **Auditable** — every execution can be traced, reviewed, and reproduced.
+3. **Composable** — skills, tools, MCP servers, and knowledge can be combined independently.
+4. **Attack-defense paired** — red, blue, purple, and governance capabilities are developed together.
+
+See [SecMind Product Charter](docs/product/SEC-MIND-CHARTER.md).
+
+---
+
+## Imported kali-claw Foundation
+
+The current repository content is imported from the completed kali-claw research project. It retains the existing skill library, validation tooling, evidence model, and product documents while SecMind's new capability architecture is introduced.
+
+The original kali-claw project description remains below for historical continuity.
+
+---
+
+# kali-claw Legacy Foundation
 
 > **Current Version**: **v0.5.12-alpha** (2026-12-24) — **审批身份绑定、离线验签与只读交付 Alpha**。在 v0.5.11-alpha 的续期审批和报告只读能力之上，新增本机系统用户身份绑定、JSON/Markdown 审计离线验签，以及包含报告、隐私安全证据索引和签名审计链的只读交付包。当前状态为**已完成集成并验收通过**。详见 [RELEASE-v0.5.12-alpha.md](docs/releases/RELEASE-v0.5.12-alpha.md)。
 >
