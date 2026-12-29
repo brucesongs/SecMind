@@ -82,7 +82,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Classify current skills by red / blue / purple / governance
 - Identify missing defensive and governance capabilities
 
-**Status: complete.** 152 skills are classified.
+**Status: complete.** 153 skills are classified.
 
 ### Phase 1 — Capability Contract
 
@@ -90,7 +90,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Define validation and audit requirements
 - Define composability rules
 
-**Status: first implementation complete.** Four P0 skills have contract-complete metadata; legacy imports are explicitly marked draft and incomplete.
+**Status: first implementation complete.** Nine skills now have explicit contract-complete metadata, including the P0 cloud posture skill and four reviewed high-value imports; the remaining imports are explicitly marked draft and incomplete.
 
 ### Phase 2 — MCP Foundation
 
@@ -98,7 +98,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Implement permission and audit boundaries
 - Validate with one security capability
 
-**Status: first implementation complete.** The read-only capability registry MCP exposes input/output schemas, permission decisions, and audit records.
+**Status: first implementation complete.** The read-only capability registry MCP exposes input/output schemas, permission decisions, audit records, and dependency compatibility checks.
 
 ### Phase 3 — Capability Marketplace
 
@@ -122,17 +122,17 @@ SecMind is successful when:
 
 This project starts from the completed legacy skill corpus, including:
 
-- 148 imported security skills
+- 144 imported security skills
 - Validation and lint tooling
 - Evidence and reporting model
 - Authorization, sandbox, and audit foundations
 - Agentic AI security capabilities
 
-The imported foundation is now augmented with four SecMind P0 defensive skills.
+The imported foundation is now augmented with five SecMind P0 defensive skills and four reviewed high-value legacy capabilities.
 
 ## 9. Next Priority
 
-1. Add `cloud-posture-hardening`
-2. Review high-value legacy skills against the contract
-3. Define the Tools layer contract
-4. Add dependency resolution and compatibility checking
+1. Define the Knowledge layer contract
+2. Continue reviewing high-value imported skills in bounded batches
+3. Add the first side-effect-free Tool wrapper beyond contract validation
+4. Add per-capability authorization and tamper-evident audit persistence

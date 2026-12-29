@@ -3,7 +3,7 @@ name: identity-governance-hardening
 description: Defensive engineering skill for hardening identity lifecycle, authentication, privileged access, certificate trust, service accounts, delegation, and identity governance with measurable controls and audit evidence across workforce, cloud, and machine identities.
 origin: secmind-p0-defense-2026
 version: "0.2.0.2"
-compatibility: ">=0.1.30"
+compatibility: ">=0.1.0a2"
 allowed-tools:
   - Read
   - Grep

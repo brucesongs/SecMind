@@ -21,6 +21,29 @@ metadata:
   guide_count: 5
   mitre: "TA0008-Lateral Movement"
   last_reviewed: "2026-11-30"
+secmind_contract:
+  layer: "skill"
+  track: "blue"
+  status: "review"
+  risk_level: "medium"
+  authorization: "read-only"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Container isolation does not replace kernel hardening; shared-kernel escape paths remain relevant."
+    - "Image scanning identifies vulnerable packages but does not prove exploitability or runtime reachability."
+    - "Kubernetes policy must be enforced by admission and network controls; documentation alone is not a control."
+    - "Registry, runtime, and orchestrator controls must be tested in the deployed environment."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill container-security"
+    - "python3 validation/validate-payloads.py --skill container-security"
+    - "python3 validation/validate-testcases.py --skill container-security"
+  dependencies:
+    - "skill:kubernetes-attack"
+    - "skill:ci-cd-supply-chain-attack"
+    - "skill:repo-scan"
+    - "skill:cloud-native-vuln-research"
+  contract_compliant: true
 ---
 
 

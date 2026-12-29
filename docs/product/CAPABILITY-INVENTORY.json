@@ -1,8 +1,8 @@
 {
-  "total": 152,
+  "total": 153,
   "by_track": {
     "red": 96,
-    "blue": 20,
+    "blue": 21,
     "purple": 28,
     "governance": 8
   },
@@ -14,7 +14,7 @@
     "cloud-container": 11,
     "crypto-attack": 4,
     "data-attack": 4,
-    "defense-detection": 9,
+    "defense-detection": 10,
     "exploit-development": 6,
     "fintech-blockchain": 4,
     "forensics": 4,
@@ -32,15 +32,15 @@
     "wireless-telecom": 7
   },
   "by_status": {
-    "draft": 148,
-    "review": 4
+    "draft": 144,
+    "review": 9
   },
   "by_risk_level": {
     "high": 96,
     "low": 8,
-    "medium": 48
+    "medium": 49
   },
-  "contract_compliant": 4,
+  "contract_compliant": 9,
   "capabilities": [
     {
       "id": "skill:5g-6g-telecom-attack-advanced",
@@ -50,6 +50,12 @@
       "domain": "wireless-telecom",
       "category": "telecom-advanced",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Advanced 5G/6G telecom attacks covering 5G Core (SBA) exploitation, IMSI catcher evolution (5G Stingray), SIP/Diameter protocol attacks, Open RAN vulnerabilities, network slicing abuse, and early 6G research vectors (THz comms, AI-native air interface).",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -75,6 +81,7 @@
       "domain": "wireless-telecom",
       "category": "telecom",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Claude Agent SDK",
       "description": "5G core (AMF/SMF/UPF), RAN, signaling (PFCP/GTP/Diameter/SS7), IMSI catchers, O-RAN security, roaming abuse, SMS interception, and telecom infrastructure red team operations.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -100,6 +107,13 @@
       "domain": "identity-attack",
       "category": "enterprise-cloud",
       "version": "0.2.0.2",
+      "compatibility": [
+        "claude-code",
+        "claude-sonnet-4.5",
+        "cursor",
+        "windsurf",
+        "openclaw"
+      ],
       "description": "Active Directory Certificate Services (AD CS) abuse — ESC1-ESC15 attack patterns, PKINIT, PetitPotam to AD CS to Domain Admin chains, CVE-2022-26923 (Certifried), Shadow Credentials, Golden Certificate, certificate template ACL abuse, NTLM relay to web enrollment.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -125,6 +139,12 @@
       "domain": "identity-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Active Directory is the backbone of enterprise identity and access management, making it a primary target during internal network penetration tests.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -150,6 +170,12 @@
       "domain": "ai-security",
       "category": "agentic-memory",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authorized testing of AI agent persistent memory and context poisoning — covering long-term memory writes, RAG retrieval poisoning, cross-session contamination, memory isolation, user-context crosstalk, indirect prompt injection through retrieved documents, and retrieval-result injection in agentic systems.",
       "last_reviewed": "2026-12-26",
       "contract": {
@@ -175,6 +201,12 @@
       "domain": "forensics",
       "category": "ai-agent-forensics",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authorized forensic reconstruction of agentic offensive attacks across agent execution logs, tool-call logs, cloud audit logs, model provider logs, burst behavior timelines, permission probing traces, evidence chain preservation, and attack-chain rebuilding. Maps to CISA/FBI AOF guidance and MITRE ATT&CK v19.",
       "last_reviewed": "2026-12-25",
       "contract": {
@@ -200,6 +232,12 @@
       "domain": "ai-security",
       "category": "agentic-identity",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authorized security testing of AI agent identity, delegation, OAuth scopes, machine identity, service accounts, short-lived credentials, least agency/least privilege, tool-call authorization, and trust-boundary failures in agentic systems.",
       "last_reviewed": "2026-12-25",
       "contract": {
@@ -225,6 +263,12 @@
       "domain": "defense-detection",
       "category": "ai-agent-monitoring",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authorized defensive detection and response for agentic offensive frameworks such as ARTEX, CAIRN, PentAGI, HexStrike, and Cyber Strike AI — covering high-frequency bursts, cloud permission probing, API call spikes, tool-call telemetry, MITRE ATT&CK v19 mapping, Sigma/Elastic/Splunk/Falco detections, false-positive tuning, and forensic evidence collection.",
       "last_reviewed": "2026-12-25",
       "contract": {
@@ -250,6 +294,7 @@
       "domain": "ai-security",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.30",
       "description": "LLM-driven autonomous penetration testing framework operations covering PentestGPT, HexStrike AI, Viper, PentestAgent, AI-Infra-Guard, AutoPWN, and custom agent harness patterns — including reasoning chain orchestration, tool delegation, context window management, output validation, multi-agent pentest team coordination, and human-in-the-loop checkpoints.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -275,6 +320,13 @@
       "domain": "ai-security",
       "category": "ai-agent-framework",
       "version": "0.2.0.2",
+      "compatibility": [
+        "claude-code",
+        "claude-sonnet-4.5",
+        "cursor",
+        "windsurf",
+        "openclaw"
+      ],
       "description": "AI agent framework attack surface — orchestration-layer compromise of LangChain (Python/JS), LangGraph, CrewAI, Microsoft AutoGen, OpenAI Assistants API v2, Anthropic Claude Agent SDK, LlamaIndex, Microsoft Semantic Kernel, Google ADK, SmolAgents, and MCP-integrated agent runtimes. Covers tool poisoning (Simon Willison 2025 research), indirect prompt injection via untrusted tool outputs, tool rug-pull attacks (npm/PyPI dependency confusion in agent toolkits), LangChain SSRF via RequestsTool / SqlQueryTool / PythonREPLTool (CVE-2024-21514 area, CVE-2024-43480 area), CrewAI tool RCE via decorators (CVE-2024-10231 area), AutoGen code executor escape (Docker/code execution services), OpenAI Assistants API code_interpreter abuse, Claude Agent SDK MCP injection, LangGraph state injection via checkpoint poisoning, LlamaIndex query engine injection, MCP server poisoning (Anthropic/rug-pull.com research Nov 2024), tool description injection, agent memory poisoning, Retrieval-Augmented Generation (RAG) corpus poisoning, agent-in-the-middle attacks, shadow tools, and recent APT actor abuse of agentic AI systems (UNC5812, STAC-0050).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -300,6 +352,7 @@
       "domain": "ai-security",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.30",
       "description": "Offensive security testing of AI agent systems covering MCP server attacks, tool poisoning, indirect prompt injection against agents, RAG knowledge base poisoning, agent sandbox escape, multi-agent compromise chains, and autonomous agent hijacking — using MCP security testers, HexStrike AI, AI-Infra-Guard, custom agent harness probes, and prompt injection toolkits.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -325,6 +378,12 @@
       "domain": "supply-chain-attack",
       "category": "ai",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "AI/ML supply chain attacks — model poisoning, Pickle RCE, Hugging Face / Ollama registry compromise, LangChain plugin backdoors, OpenClaw / ClawHub ecosystem threats. Distinguishes from ci-cd-supply-chain-attack by focusing on model weights, training data, and serialization formats. Anchored by the 2026-07 Hugging Face incident (the 'Chernobyl moment' of software supply chain security).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -350,6 +409,12 @@
       "domain": "ai-security",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "AI-assisted fuzzing for automated vulnerability discovery. Coverage-guided fuzzing engines, AI-driven seed generation, intelligent mutation strategies, and systematic crash triage.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -375,6 +440,12 @@
       "domain": "ai-security",
       "category": "ai-emerging",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Advanced AI safety red team operations covering OWASP LLM Top 10 (2025), prompt injection (direct/indirect/multi-turn), jailbreak techniques (DAN, cognitive hacking, persona-based), data poisoning detection, model inversion attacks, adversarial examples (evasion), model extraction, and AI supply chain attacks against LLM-integrated applications, agent frameworks, and RAG systems.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -400,6 +471,12 @@
       "domain": "ai-security",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Semantic-layer attack testing against AI systems and LLM-integrated applications.",
       "last_reviewed": "2026-11-19",
       "contract": {
@@ -425,6 +502,12 @@
       "domain": "forensics",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Anti-forensics is the offensive counterpart to digital forensics.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -450,6 +533,7 @@
       "domain": "defense-detection",
       "category": "defensive-engineering",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a2",
       "description": "Defensive engineering skill for detecting API authentication abuse, authorization abuse, token replay, credential stuffing, rate-limit evasion, GraphQL complexity abuse, and abnormal service-to-service API traffic using structured logs, identity context, and regression-tested detections.",
       "last_reviewed": "2026-12-29",
       "contract": {
@@ -481,6 +565,12 @@
       "domain": "web-appsec",
       "category": "api-security",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Custom API signing and anti-replay testing — covering MD5+RSA, HMAC, and AES signature schemes, timestamp/nonce windows, signature bypass, short-lived token automation, and anti-scanner defenses that defeat standard tooling.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -506,6 +596,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "API Security Testing covers security assessment across three major API architectures: REST, GraphQL, and gRPC, focusing on the OWASP API Security Top 10 core risks: Broken Authentication, Broken Object Level Authorization (BOLA), Excessive Data Exposure, Rate Limiting Bypass.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -531,6 +627,12 @@
       "domain": "research-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Transform technical findings into clear, structured written content: penetration test reports, vulnerability disclosures, security blog posts, and technical documentation.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -556,6 +658,7 @@
       "domain": "mobility-vehicle",
       "category": "automotive",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Claude Agent SDK",
       "description": "CAN/CAN-FD bus analysis, UDS diagnostics, IVI pentest, OBD-II exploitation, key fob replay/relay attacks, GNSS spoofing, EV charging station (ISO 15118), and connected vehicle red team operations.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -581,6 +684,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Performing repetitive enumeration across many targets - Running batch vulnerability scans on multiple hosts - Monitoring for changes in target environment - Executing attack chains that require iterative steps - User says \"loop\", \"automate\", \"batch\", \"repeat.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -606,6 +715,12 @@
       "domain": "post-exploit-evasion",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "AV/EDR evasion covers techniques for bypassing antivirus (AV) and Endpoint Detection/Response (EDR) solutions during payload delivery, execution, and post-exploitation.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -631,6 +746,12 @@
       "domain": "exploit-development",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Binary reverse engineering covers the complete chain from static analysis, dynamic debugging, to vulnerability discovery, exploit development, and malware analysis.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -656,6 +777,10 @@
       "domain": "fintech-blockchain",
       "category": "blockchain-l2",
       "version": "0.2.0.2",
+      "compatibility": [
+        "claude-code",
+        "claude-sonnet-4.5"
+      ],
       "description": "Layer-2 blockchain attack — Lightning Network (BOLT, HTLC), Optimistic Rollups (Optimism/Arbitrum/Boba/Base), ZK Rollups (zkSync/StarkNet/Polygon zkEVM/Scroll/Linea), Polygon PoS, Gnosis sidechain, cross-chain bridges (Wormhole/Nomad/Ronin/Poly Network/Multichain/Horizon), state channels, ERC-4337 account abstraction, and DA layers (Celestia/EigenDA/Avail).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -681,6 +806,12 @@
       "domain": "fintech-blockchain",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Blockchain & Web3 security — Solidity/Vyper smart contract auditing, DeFi attack vectors (flash loans, MEV, oracle manipulation), bridge attacks, wallet security, with tooling from Slither/Mythril/Foundry.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -706,6 +837,12 @@
       "domain": "wireless-telecom",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Near-field wireless penetration testing skills covering Bluetooth Classic device enumeration and exploitation, BLE GATT service attacks against IoT devices, RFID card cloning (MIFARE Classic/DESFire), NFC tag manipulation, and contactless payment probing.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -731,6 +868,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Automated browser-based security testing using Playwright and browser devtools. Interact with web applications as a user would — click, type, navigate — while monitoring network traffic, JavaScript execution, and DOM changes for security issues.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -756,6 +899,12 @@
       "domain": "research-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "A system for recording, indexing, and distilling knowledge from agent lifecycle events. Through a three-layer document system (overview -> detailed records -> knowledge distillation), raw conversation events are transformed into reusable experience.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -781,6 +930,7 @@
       "domain": "supply-chain-attack",
       "category": "supply-chain-continuous-delivery",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.38",
       "description": "CI/CD pipeline and software supply chain compromise covering Jenkins (script console, Jenkinsfile injection, shared library abuse, CVE-2024-23897 args4j), GitLab CI/CD (runner abuse, .gitlab-ci.yml injection, self-hosted runner takeover, CVE-2022-1162, OmniAuth CVE-2024-9653), GitHub Actions (self-hosted runner abuse, pull_request_target trap, workflow injection via issue/PR title, secrets exfiltration via cache/artifact, GITHUB_TOKEN scope), CircleCI (context theft, OIDC abuse), Argo CD (CVE-2022-24348, default app creds), Flux CD (GitRepository CRD abuse), Tekton, Buildkite, Drone CI, software supply chain attacks (dependency confusion, typosquatting, brandjacking, malicious npm/PyPI packages, SBOM/SLSA, Sigstore/cosign, in-toto, S2C2F), notable incidents (SolarWinds SUNBURST, 3CX, Codecov, xz-utils CVE-2024-3094, event-stream, ua-parser-js), and detection/defense tooling (StepSecurity Harden-Runner, OpenSSF Scorecard, Socket, Sonatype Nexus, Snyk, Anchore Syft/Grype, KICS, Checkov, semgrep).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -806,6 +956,7 @@
       "domain": "cloud-container",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.31",
       "description": "Cloud identity provider attacks covering Azure AD/Entra ID, Okta, Auth0, Ping, AWS IAM Identity Center, and Google Workspace — including OAuth 2.0 token theft, OIDC redirect abuse, SAML response forgery, conditional access bypass, MFA fatigue, federation compromise (AD FS, Ping), app registration abuse, and JIT access exploitation using ROADtools, AADInternals, MicroBurst, MFASweep, TokenTactics, and Okta API probing tools.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -831,6 +982,7 @@
       "domain": "cloud-container",
       "category": "cloud-native",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Claude Agent SDK",
       "description": "CVE research methodology, PoC reproduction, patch gap analysis, and exploit chain composition across container/k8s/cloud-native surfaces; SBOM-driven vuln management and nuclei template authoring.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -849,6 +1001,44 @@
       }
     },
     {
+      "id": "skill:cloud-posture-hardening",
+      "name": "cloud-posture-hardening",
+      "layer": "skill",
+      "track": "blue",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a2",
+      "description": "Defensive engineering skill for reducing cloud control-plane exposure through account and subscription inventory, identity least privilege, network and storage boundaries, metadata-service enforcement, Kubernetes policy hardening, and evidence-based regression validation.",
+      "last_reviewed": "2026-12-29",
+      "contract": {
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Cloud provider defaults and service names change; every control must be tested in the target account or subscription.",
+          "A posture policy that has not been enforced and regression-tested is only an intent, not a control.",
+          "The skill does not replace a provider-specific architecture review or a workload threat model.",
+          "Cross-account trusts, third-party SaaS grants, and managed service exceptions require separate review."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill cloud-posture-hardening",
+          "python3 validation/validate-payloads.py --skill cloud-posture-hardening",
+          "python3 validation/validate-testcases.py --skill cloud-posture-hardening"
+        ],
+        "dependencies": [
+          "skill:cloud-security",
+          "skill:cloud-identity-attack",
+          "skill:container-security",
+          "skill:kubernetes-attack",
+          "skill:cloud-native-vuln-research"
+        ],
+        "contract_compliant": true
+      }
+    },
+    {
       "id": "skill:cloud-security",
       "name": "cloud-security",
       "layer": "skill",
@@ -856,21 +1046,38 @@
       "domain": "cloud-container",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Cloud security covers security assessment for major cloud platforms including AWS, Azure, and GCP, with core focus on IAM misconfiguration detection, storage bucket exposure scanning, metadata service attacks, container escape, and Kubernetes RBAC auditing.",
       "last_reviewed": "2026-11-19",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "medium",
         "authorization": "read-only",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Cloud service names and defaults differ by provider; findings must be mapped to the target account or subscription.",
+          "The imported guidance is broad and must be narrowed to one resource scope before remediation.",
+          "A posture report without owner, enforcement point, and paired tests is not a completed control.",
+          "Cross-account trust and managed-service exceptions require separate review."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill cloud-security",
+          "python3 validation/validate-payloads.py --skill cloud-security",
+          "python3 validation/validate-testcases.py --skill cloud-security"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:cloud-identity-attack",
+          "skill:container-security",
+          "skill:kubernetes-attack",
+          "skill:cloud-native-vuln-research"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -881,6 +1088,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Targeted security assessment of Content Management Systems (WordPress, Joomla, Drupal) using specialized scanners and exploit techniques.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -906,6 +1119,12 @@
       "domain": "research-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Rapidly acquire a mental model of any unfamiliar codebase — from a 500-line script to a 100M+ line monorepo. This skill transforms raw code into structured intelligence: architecture maps, entry points, data flows, security surfaces, and onboarding confidence scores.",
       "last_reviewed": "2026-12-02",
       "contract": {
@@ -931,6 +1150,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Advanced injection attacks beyond SQL - covering OS command injection, LDAP injection, NoSQL injection, template injection (SSTI), XPath injection, and comprehensive filter bypass techniques.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -956,6 +1181,12 @@
       "domain": "exploit-development",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Concurrency exploitation covers race condition vulnerabilities including TOCTOU, signal handler races, thread synchronization bypasses, and timing attacks.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -981,6 +1212,12 @@
       "domain": "cloud-container",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Attacks against Trusted Execution Environments (TEEs) and confidential computing platforms — Intel SGX (Foreshadow/SGAxe/LVI/ÆPIC Leak), Intel TDX, AMD SEV/SEV-ES/SEV-SNP (CrossLine/BadRAM), Azure CCF, Marblerun, and Gramine/Occlum libos enclaves. Covers side-channel leakage, attestation forgery, ABI misuse, host-to-enclave breakout, enclave-to-host escape, and recovery of sealed secrets. Distinct from hardware-security (broad hardware attacks) and firmware-reverse (UEFI/BIOS).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1006,21 +1243,38 @@
       "domain": "cloud-container",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Container security covers the complete lifecycle from image building, registry management, runtime protection, to orchestration platform (Kubernetes) security.",
       "last_reviewed": "2026-11-30",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "medium",
         "authorization": "read-only",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Container isolation does not replace kernel hardening; shared-kernel escape paths remain relevant.",
+          "Image scanning identifies vulnerable packages but does not prove exploitability or runtime reachability.",
+          "Kubernetes policy must be enforced by admission and network controls; documentation alone is not a control.",
+          "Registry, runtime, and orchestrator controls must be tested in the deployed environment."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill container-security",
+          "python3 validation/validate-payloads.py --skill container-security",
+          "python3 validation/validate-testcases.py --skill container-security"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:kubernetes-attack",
+          "skill:ci-cd-supply-chain-attack",
+          "skill:repo-scan",
+          "skill:cloud-native-vuln-research"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -1031,6 +1285,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "After completing a penetration test engagement - When encountering a novel attack technique or defense - After a tool produces unexpected results - When identifying recurring patterns across targets - User says \"learn\", \"remember this\", \"pattern.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1056,6 +1316,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Council provides a structured framework for analyzing security questions from multiple adversarial and defensive perspectives simultaneously.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1081,6 +1347,10 @@
       "domain": "hardware-ot",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": {
+        "kali_version": "2025.2",
+        "python_version": ">=3.11"
+      },
       "description": "Cyber-Physical Systems (CPS) attacks — PLCs (Siemens S7, Rockwell ControlLogix, Schneider Modicon, Mitsubishi MELSEC), ICS protocols (Modbus, DNP3, Profinet, EtherNet/IP, IEC 61850, OPC UA), HMIs, SCADA historians, OT-to-IT pivot, SIS bypass. Distinct from scada-ics-security (broader ICS overview) — this skill goes deep on protocol-level PLC exploitation, packet replay/injection, and field-device firmware attacks. Covers 2024-2025 incidents (Unitronics PLC attack, Pipedream/Incontroller, multi-vendor PLC CVEs).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1106,6 +1376,12 @@
       "domain": "crypto-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Cryptographic Attacks target implementation flaws and algorithm weaknesses in encryption systems, covering OWASP A04: Cryptographic Failures.",
       "last_reviewed": "2026-11-30",
       "contract": {
@@ -1131,6 +1407,12 @@
       "domain": "cloud-container",
       "category": "cloud-posture-casb",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "CSPM/CASB/CNAPP platform bypass and abuse — rule suppression exploitation, IaC state manipulation, CASB proxy evasion, SaaS shadow discovery, Wiz/Prisma/Lacework/Defender coverage gap identification, and tag-tampering attacks against cloud posture management tools.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1156,6 +1438,12 @@
       "domain": "osint-recon",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Dark web intelligence gathering — Tor/onion service reconnaissance, marketplace monitoring, breach data markets, threat actor profiling, with strict OPSEC for investigators.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1181,6 +1469,15 @@
       "domain": "data-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "kali-linux-2025-2-arm64",
+        "python-3.11+",
+        "dnscat2",
+        "iodine",
+        "chisel",
+        "merlin",
+        "sliver"
+      ],
       "description": "Attacks for exfiltrating data from compromised networks and bypassing DLP/egress controls. Covers DNS tunneling, ICMP/HTTPS tunneling, protocol smuggling, steganographic exfil, cloud-native exfil (S3/OpenSearch/BigQuery), and DLP bypass. Use when testing egress monitoring, validating DLP controls, or simulating APT exfiltration campaigns.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1206,6 +1503,12 @@
       "domain": "data-attack",
       "category": "dlp-evasion",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "DLP bypass techniques covering steganography (LSB, audio, video), DNS tunneling, ICMP tunneling, cloud sync abuse (Dropbox, OneDrive), WebSocket/HTTP3 exfil, AI-augmented exfil (semantic chunking), and modern DLP evasion patterns.",
       "last_reviewed": "2026-11-09",
       "contract": {
@@ -1231,6 +1534,12 @@
       "domain": "data-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Attacks against cloud data platforms and analytics pipelines — Snowflake, Databricks, BigQuery, Redshift, dbt, Apache Airflow, and lakehouse architectures. Covers identity-based breaches (no perimeter), warehouse SQL injection at scale, IAM privilege escalation, secrets in DAGs, notebook code injection, and cross-tenant data exfiltration. Distinct from database-attack (protocol-level RDBMS) and cloud-security (broader CSP control plane).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1256,6 +1565,12 @@
       "domain": "research-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Automated data collection from structured sources: CVE databases, threat intelligence feeds, exploit databases, and security advisories. Transform unstructured web data into structured knowledge units.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1281,6 +1596,12 @@
       "domain": "data-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Direct attacks against database servers at the protocol level — distinct from web-based SQL injection (covered by web-sqli). This skill targets database listeners, authentication mechanisms, stored procedures, and protocol-level misconfigurations.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1306,6 +1627,7 @@
       "domain": "defense-detection",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.29",
       "description": "Defensive deception and honeypot deployment covering SSH/Telnet (Cowrie), web (OpenCanary), enterprise (HFish), ICS/SCADA (Conpot), all-in-one (T-Pot), AI-driven deception (Beelzebub), Thinkst Canarytokens (DNS, HTTP, file, AWS API key, SQL), Dionaea multi-protocol honeypot, notification pipelines (Slack/Teams webhooks), false positive tuning, and attacker engagement — including lure design, deployment OPSEC, IOC extraction, and attacker attribution.",
       "last_reviewed": "2026-11-19",
       "contract": {
@@ -1331,6 +1653,12 @@
       "domain": "research-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Multi-source intelligence gathering through systematic web research — producing thorough, cited reports from diverse sources.",
       "last_reviewed": "2026-11-19",
       "contract": {
@@ -1356,6 +1684,7 @@
       "domain": "defense-detection",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.30",
       "description": "Detection-as-code engineering covering Sigma rule authoring, YARA signature development, Splunk SPL / Kusto KQL / Elastic EQL queries, MITRE ATT&CK mapping, detection CI/CD pipelines, false-positive tuning, and rule testing against EVTX-ATTACK-SAMPLES — using SigmaHQ, Yara-Rules, Loki, yarGen, hayabusa, SigmaCLI, and zircollo.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1381,6 +1710,12 @@
       "domain": "forensics",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Digital forensics covers the complete workflow of disk forensics, memory forensics, network forensics, file recovery/carving, and chain of custody.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1406,6 +1741,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "DNS Attacks exploit the Domain Name System protocol for reconnaissance, spoofing, tunneling, and data exfiltration. DNS is a foundational infrastructure service that is frequently misconfigured, poorly monitored, and trusted by default -- making it an ideal attack vector.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1431,6 +1772,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Setting up a practice lab for penetration testing techniques - Creating isolated environments for exploit development and testing - Building vulnerable application targets for training - Testing tools against known-vulnerable configurations - User says \"lab\", \"docker lab.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1456,6 +1803,12 @@
       "domain": "cloud-container",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Attacks against edge computing platforms — Cloudflare Workers (V8 isolate), Fastly Compute@Edge (WASM/Wasmtime), AWS Lambda@Edge and CloudFront Functions, Akamai EdgeWorkers, Vercel Edge Functions, and Deno Deploy. Covers V8 isolate escape, WASM sandbox bypass, request smuggling at the edge, edge KV store abuse, secret leakage via edge logs, and bypass of origin WAF via edge script injection. Distinct from cloud-security (broader CSP control plane), container-security (Linux namespaces), and web-ssrf (origin-side issues).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1481,6 +1834,12 @@
       "domain": "cloud-container",
       "category": "cdn-edge",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Edge computing security testing covering CDN bypass, Cloudflare Workers abuse, AWS Lambda@Edge attacks, cache poisoning, origin IP discovery, WAF bypass, and edge function injection.",
       "last_reviewed": "2026-11-09",
       "contract": {
@@ -1506,6 +1865,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Email protocol attacks targeting mail infrastructure at the protocol level.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1531,6 +1896,7 @@
       "domain": "red-team-ops",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.31",
       "description": "Phishing infrastructure and email gateway bypass covering AiTM MFA interception (evilginx2/modlishka/evilgophish), campaign platforms (gophish/King-Phisher), enterprise gateway evasion (Proofpoint/Mimecast/Cisco ESA/Microsoft Defender for Office), email bombing/DoS, sender reputation engineering, and full-stack campaign operations including landing pages, payload staging, and post-click telemetry — complementary to email-protocol-attack which handles protocol-level forgery.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1556,6 +1922,7 @@
       "domain": "hardware-ot",
       "category": "rtos",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Claude Sonnet 4.5+",
       "description": "RTOS penetration testing — VxWorks WDB debug agent (Urgent/11), QNX microkernel, FreeRTOS+TCP CVEs, ThreadX/Azure RTOS, Zephyr, Mbed OS, TI-RTOS, MicroC/OS, NuttX, RIOT, Contiki",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1581,6 +1948,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "End-to-end penetration test project management skill. Orchestrates the full engagement lifecycle from scoping through reporting, managing skill composition, evidence chains, and phase transitions.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1606,6 +1979,12 @@
       "domain": "ai-security",
       "category": "ai",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "EU AI Act (Regulation (EU) 2024/1689) compliance-focused red team testing for high-risk AI systems — Article 9 adversarial testing, Annex III classification, Annex IV technical documentation, conformity assessment, and Notified Body audit preparation. Enforceable since 2 August 2026 with fines up to €35M or 7% global turnover.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1631,6 +2010,12 @@
       "domain": "research-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Semantic search using Exa API for security research queries. Unlike keyword-based search, Exa understands context and retrieves high-quality, relevant results for technical research.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1656,6 +2041,12 @@
       "domain": "exploit-development",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Exploit development covers the full chain from vulnerability discovery through crash analysis to working exploit code, spanning buffer overflows, ROP chains, format string bugs, and shellcode injection across x86 and ARM architectures.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1681,6 +2072,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Local File Inclusion (LFI) and Remote File Inclusion (RFI) attack techniques covering path traversal, PHP wrapper abuse, log poisoning, session file inclusion, and remote payload hosting for code execution.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1706,6 +2103,12 @@
       "domain": "hardware-ot",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Firmware reverse engineering covers the full pipeline from raw firmware image acquisition through filesystem extraction, static and dynamic analysis, full-system emulation, and vulnerability/backdoor detection.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1731,6 +2134,11 @@
       "domain": "post-exploit-evasion",
       "category": "game-security",
       "version": "0.2.0.2",
+      "compatibility": [
+        "claude-code",
+        "agent-sdk",
+        "openclaw"
+      ],
       "description": "Security research on game anti-cheat systems (EAC/BattlEye/Vanguard/Ricochet) — kernel-mode driver architecture, BYOVD attacks, memory access interception, integrity check evasion, and defense-side anti-cheat engineering.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1756,6 +2164,12 @@
       "domain": "cloud-container",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": {
+        "kali_version": "2025.2",
+        "python_version": ">=3.11",
+        "kubectl_required": true,
+        "helm_required": true
+      },
       "description": "Attacks against GitOps control planes (Argo CD, FluxCD, Jenkins X, Tekton, Fleet, Rancher) — repo impersonation, manifest tampering, RBAC bypass, sync-wave abuse, secret management compromise (Sealed Secrets / SOPS / External Secrets / Vault), cluster privilege escalation via Application/CRDs, and post-exploitation persistence through CRD backdoors. Covers 2024-2025 Argo CD CVEs (CVE-2022-24348, CVE-2024-21626, CVE-2024-32564), FluxCD CVE-2024-37286, and the Akuukam/Code Catalyst supply chain incidents.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1781,6 +2195,12 @@
       "domain": "hardware-ot",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Hardware and embedded system security testing covering physical interface exploitation, firmware extraction and analysis, side-channel attacks, RFID/NFC cloning, and fault injection.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1806,6 +2226,12 @@
       "domain": "hardware-ot",
       "category": "side-channel",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Advanced hardware side-channel attacks covering power analysis (SPA/DPA), electromagnetic emanation, timing attacks, cache-timing attacks (Spectre/Meltdown variants), glitching (voltage/clock), optical fault injection, and countermeasure evaluation.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -1831,6 +2257,13 @@
       "domain": "wireless-telecom",
       "category": "lowfreq-radio",
       "version": "0.2.0.2",
+      "compatibility": [
+        "Claude Code",
+        "Claude Sonnet 4.5+",
+        "openclaw",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Licensed HF/VHF/UHF radio attack — ADS-B 1090 MHz, AIS, ACARS, VDL Mode 2, POCSAG/FLEX pagers, APRS, NDB, ATC/maritime VHF, DSC, weather fax, MLAT",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1856,6 +2289,12 @@
       "domain": "identity-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": {
+        "kali_version": "2025.2",
+        "python_version": ">=3.11",
+        "pkcs11_tool_required": true,
+        "openssl_required": true
+      },
       "description": "Hardware Security Module attacks — physical (side-channel, fault injection, decapping) and logical (PKCS#11 API abuse, key extraction, M-of-N quorum bypass, RDP, firmware exploitation). Covers Thales Luna (SafeNet), Utimaco SecurityServer, nCipher nShield, YubiHSM, AWS CloudHSM, Azure Dedicated HSM, Google Cloud HSM. Includes 2024-2025 CVEs (CVE-2024-47787 Thales Luna, CVE-2024-45294 Utimaco), HSM-as-a-Service tenant isolation attacks, and quorum-spoofing scenarios. Distinct from crypto-attacks (algorithm-level) and pam-privilege-attack (credential management).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1881,6 +2320,11 @@
       "domain": "platform-attack",
       "category": "virtualization",
       "version": "0.2.0.2",
+      "compatibility": [
+        "claude-code",
+        "claude-sonnet-4.5",
+        "openclaw"
+      ],
       "description": "Hypervisor introspection (VMI) and virtualization escape attacks — VMware ESXi, Hyper-V, KVM/QEMU, Xen, Proxmox, VirtualBox, LibVMI, DRAKVUF, VENOM CVE-2015-3456, hardware-assisted VT-x/EPT/AMD-V",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1906,6 +2350,11 @@
       "domain": "hardware-ot",
       "category": "fieldbus",
       "version": "0.2.0.2",
+      "compatibility": [
+        "Claude Code",
+        "Claude Sonnet 4.5+",
+        "Claude Opus 4.5+"
+      ],
       "description": "Industrial fieldbus protocol penetration testing beyond Modbus — Profibus/PROFINET, EtherCAT, DNP3, IEC 61850 (GOOSE/SV/MMS), IEC 60870-5-101/104, Foundation Fieldbus, HART, CC-Link, BACnet deep dive. Covers power utility, process automation, building automation, and automotive fieldbus attack surfaces.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -1931,6 +2380,7 @@
       "domain": "defense-detection",
       "category": "defensive-engineering",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a2",
       "description": "Defensive engineering skill for hardening identity lifecycle, authentication, privileged access, certificate trust, service accounts, delegation, and identity governance with measurable controls and audit evidence across workforce, cloud, and machine identities.",
       "last_reviewed": "2026-12-29",
       "contract": {
@@ -1963,6 +2413,12 @@
       "domain": "identity-attack",
       "category": "cloud-identity",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Identity Provider (IdP) attack patterns covering OAuth 2.0/OIDC, SAML, JWT, token theft/replay, MFA fatigue, service principal abuse (Azure AD/Entra ID), Okta, Auth0, Keycloak, and modern identity-based attacks.",
       "last_reviewed": "2026-11-25",
       "contract": {
@@ -1988,6 +2444,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Insecure Design (OWASP A06:2025) focuses on security flaws in system architecture and design phases, rather than code implementation-level bugs.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2013,6 +2475,12 @@
       "domain": "agent-security",
       "category": "inter-agent-protocol-abuse",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authorized testing of inter-agent communication abuse — covers A2A, MCP, shared blackboard, agent handoff, message integrity, task forgery, privilege escalation chains, cascading failures, and cross-agent authorization, with defensive detection and controlled validation.",
       "last_reviewed": "2026-12-26",
       "contract": {
@@ -2038,6 +2506,7 @@
       "domain": "hardware-ot",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.30",
       "description": "IoT application-layer penetration testing covering MQTT broker abuse, CoAP server attacks, AMQP exploitation, OT/cloud IoT gateways (AWS IoT, Azure IoT Hub), device management platforms, mobile companion apps, embedded web services, and proprietary IoT protocol reverse engineering using mosquitto, MQTT-Pwn, IoT-Goat, EMQX, CoAP testing tools, and IoT-Goat lab environments.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2063,6 +2532,12 @@
       "domain": "research-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Build and maintain structured, persistent knowledge graphs across sessions. Knowledge-ops transforms ephemeral session findings into reusable intelligence — connecting entities, tracking confidence over time, and enabling recall across engagements.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2088,21 +2563,32 @@
       "domain": "cloud-container",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a2",
       "description": "Kubernetes cluster attack and red team covering RBAC abuse, pod escape (privileged pods, hostPath, capabilities, hostPID/hostIPC, container runtime sockets, kernel CVEs), kubelet API abuse (10250/10255), etcd direct access, service account token theft (legacy and projected), RBAC privilege escalation chains, cloud-managed K8s (EKS/GKE/AKS) pivoting, and kubectl plugin ecosystem (peirates, CDK, kube-hunter, BOtB, kubeletctl, kubescape, stratus-red-team, kubernetes-goat).",
       "last_reviewed": "2026-11-16",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "high",
-        "authorization": "read-only",
+        "authorization": "operator-approval",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Use only in an explicitly approved Kubernetes lab or engagement scope.",
+          "Cluster version, container network interface, admission controllers, and cloud integration change exploitability.",
+          "Attack success does not by itself establish business impact or full control-plane compromise.",
+          "Production findings require a defensive validation path and incident-owner review."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill kubernetes-attack",
+          "python3 validation/validate-payloads.py --skill kubernetes-attack",
+          "python3 validation/validate-testcases.py --skill kubernetes-attack"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:cloud-native-vuln-research",
+          "skill:privilege-escalation",
+          "skill:post-exploitation"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -2113,6 +2599,7 @@
       "domain": "ai-security",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.29",
       "description": "LLM and generative AI red team testing covering prompt injection, jailbreaking (DAN, many-shot, Crescendo, PAIR/TAP, GCG suffix, persona modulation, prefix injection, payload smuggling), model extraction, RAG poisoning, agentic tool abuse, and safety policy bypass using promptfoo, garak, PyRIT, PurpleLlama, AI-Infra-Guard and llm-guard — plus Constitutional AI, Llama Guard, NeMo Guardrails, and Azure AI Content Filter evasion.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2138,6 +2625,12 @@
       "domain": "ai-security",
       "category": "ai-asset-abuse",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authorized assessment of LLMJacking and AI asset abuse — stolen LLM API credentials, quota abuse, model asset theft, prompt and system prompt leakage, reverse-proxy abuse, and high-volume inference anomalies, mapped to Google Threat Intelligence LLMJacking.",
       "last_reviewed": "2026-12-26",
       "contract": {
@@ -2163,6 +2656,12 @@
       "domain": "defense-detection",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Security logging and monitoring deficiencies (OWASP A09:2021) refer to applications failing to properly record security events or lacking effective monitoring, resulting in attacks going undetected, malicious activities being untraceable.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -2188,6 +2687,7 @@
       "domain": "platform-attack",
       "category": "macos",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Agent SDK",
       "description": "macOS red team and security assessment — SIP/TCC bypass, Endpoint Security framework, Apple Silicon/T2/M-series attacks, Mach-O analysis, Keychain extraction, MDM bypass, LaunchAgents/Daemons persistence, and macOS-native malware analysis.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2213,6 +2713,12 @@
       "domain": "platform-attack",
       "category": "mainframe",
       "version": "0.2.0.2",
+      "compatibility": [
+        "claude-code",
+        "agent-sdk",
+        "openclaw",
+        "cursor"
+      ],
       "description": "IBM z/OS, RACF (Resource Access Control Facility), CICS, DB2, JES2, TSO/ISPF penetration testing; APF library abuse, dataset access control, SNA/Appc attacks, and legacy mainframe security assessment for financial/government environments.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2238,6 +2744,16 @@
       "domain": "exploit-development",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "kali-linux-2025-2-arm64",
+        "python-3.11+",
+        "ida-9.0+",
+        "ghidra-11.0+",
+        "binary-ninja-5.0+",
+        "radare2-5.8+",
+        "yara-4.5+",
+        "volatility3-2.7+"
+      ],
       "description": "Advanced malware analysis covering unpacking (UPX, VMProtect, Themida, Enigma, custom packers), sandbox-evasion detection (anti-VM, anti-debug, anti-analysis), rootkit analysis (user-mode, kernel-mode, bootkits, UEFI), YARA rule authoring and optimization, and IDA Pro / Ghidra / Binary Ninja workflows. Distinct from foundational `binary-reverse` — focuses on dynamic unpacking, evasion triage, rootkit techniques, and analyst workflow automation. Use when analyzing modern packed malware (Emotet, TrickBot, Conti, LockBit, BlackCat/ALPHV, REvil), authoring detection rules, or building automated malware triage pipelines.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2263,21 +2779,38 @@
       "domain": "agent-security",
       "category": "mcp-supply-chain-integrity",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authorized integrity auditing for MCP servers, agent skills, and plugins — covers tool schema review, tool-definition drift, hash pinning, package provenance, least privilege, network egress, secret leakage, SARIF reporting, static review, and runtime proxy evidence.",
       "last_reviewed": "2026-12-25",
       "contract": {
-        "status": "draft",
+        "status": "review",
         "risk_level": "medium",
         "authorization": "read-only",
         "owner": "SecMind Capability Team",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Plugin provenance and signature verification cannot compensate for an untrusted distribution channel.",
+          "Permission review is local to the declared manifest and may miss behavior implemented outside it.",
+          "A dynamic audit is required before granting powerful tools to an agent runtime.",
+          "Compatibility with a runtime does not imply the plugin is safe to compose with untrusted content."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry",
+          "python3 validation/skill-lint.py --skill mcp-plugin-integrity-audit",
+          "python3 validation/validate-payloads.py --skill mcp-plugin-integrity-audit",
+          "python3 validation/validate-testcases.py --skill mcp-plugin-integrity-audit"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "skill:mcp-server-patterns",
+          "skill:multi-agent-runtime-engineering",
+          "skill:supply-chain-security",
+          "skill:security-review"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -2288,6 +2821,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Building and security-testing MCP (Model Context Protocol) servers for Kali Linux security tools.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2313,6 +2852,7 @@
       "domain": "mobility-vehicle",
       "category": "mobile-deep",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Claude Agent SDK",
       "description": "Dynamic instrumentation of iOS/Android apps via Frida, Objection, r2frida, and Introspy; runtime SSL pinning bypass, jailbreak/root detection bypass, native library hooking, and runtime secrets extraction.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2338,6 +2878,12 @@
       "domain": "mobility-vehicle",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Mobile security covers the complete attack/defense chain of Android/iOS application security testing, APK/IPA reverse engineering, runtime manipulation, certificate pinning bypass, and mobile data protection.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2363,6 +2909,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Coordinating multiple specialized agents to conduct complex penetration testing engagements through task decomposition, parallel execution, result aggregation, and conflict resolution.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2388,6 +2940,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": {
+        "kali_version": "2025.2",
+        "python_version": ">=3.11",
+        "jq_required": true,
+        "flock_available": true
+      },
       "description": "Runtime engineering discipline for agent systems — structured JSON memory schemas, memory-driven convergence rules, shared-memory multi-agent coordination via POSIX flock + atomic write + version vector, anti-pattern prevention, and topology selection. Solidifies the engineering patterns of SCEN-007 (shared-memory multi-agent exploit dev) and SCEN-MEMORY-SCHEMA (structured memory foundation) into a reusable knowledge base. Inspired by MopMonk Agent three-layer harness (Chinese press nickname *扫地僧* — CyberGym 73.1%, China #1) — proving that harness engineering beats base-model parameter scaling.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2413,6 +2971,7 @@
       "domain": "defense-detection",
       "category": "defensive-engineering",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a2",
       "description": "Defensive engineering skill for designing, testing, and operating network detections and segmentation controls using Zeek, Suricata, NetFlow, firewall telemetry, identity context, and purple-team validation across perimeter, east-west, cloud, VPN, and egress boundaries.",
       "last_reviewed": "2026-12-29",
       "contract": {
@@ -2445,6 +3004,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Network penetration testing covering the full attack chain from reconnaissance, port scanning, and service fingerprinting through vulnerability assessment, exploitation, traffic sniffing, and MITM attacks.",
       "last_reviewed": "2026-11-30",
       "contract": {
@@ -2470,6 +3035,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Network Sniffing and MITM attacks focus on intercepting, analyzing, and manipulating network traffic between two communicating parties.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2495,6 +3066,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Network tunneling encapsulates one protocol inside another to bypass firewalls, evade detection, and route traffic through restricted networks.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2520,6 +3097,10 @@
       "domain": "fintech-blockchain",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": {
+        "kali_version": "2025.2",
+        "python_version": ">=3.11"
+      },
       "description": "Open Banking / PSD2 / Open Finance attacks — FAPI (Financial-grade API), OpenID Connect for Financial APIs, OAuth2 PKCE, Strong Customer Authentication (SCA) bypass, AIS/PIS/CBPII API abuse, payment redirection, consent manipulation. Covers UK Open Banking, US FDX, Brazil Open Finance, India Account Aggregator, Singapore MAS APIX, Australia CDR. Includes 2024-2025 incidents (Token Hijacking, IdOR on AIS endpoints, PIS redirect manipulation).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2545,6 +3126,12 @@
       "domain": "osint-recon",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "A specialized skill for intelligence gathering using publicly available sources.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2570,6 +3157,13 @@
       "domain": "identity-attack",
       "category": "privileged-access-management",
       "version": "0.2.0.2",
+      "compatibility": [
+        "claude-code",
+        "claude-sonnet-4.5",
+        "cursor",
+        "windsurf",
+        "openclaw"
+      ],
       "description": "Privileged Access Management (PAM) vendor abuse — VENDOR-BOUND: covers only CyberArk, BeyondTrust, Delinea, One Identity, ManageEngine, WALLIX, Devolutions, Xton; generic/domestic/custom PAM products are NOT covered here — use the vendor-agnostic five-layer framework in guides/generic-pam-testing-framework-guide.md instead. Vendor-specific abuse includes — CyberArk PVWA/PSM/EPV/AIM/CFE, BeyondTrust PRA/Password Safe/Identity Security Insights, Delinea Secret Server/Privilege Manager, One Identity Safeguard, ManageEngine Password Manager Pro, WALLIX Bastion, Devolutions Server, Xton Core. Covers PVWA auth bypass (CVE-2025-32564 area), CyberArk safe enumeration via WebSocket, credential file (.cue) theft and decryption, PSM session hijacking, AIM/CCP provider abuse, master key escrow analysis, BeyondTrust SAML account injection (CVE-2022-2451), Password Safe API abuse, session recording tampering, Delinea OAuth token theft, DPAPI-protected agent config extraction, distributed engine lateral movement, One Identity Safeguard SSL pinning bypass, ManageEngine PMP API key enumeration, PostgreSQL backend extraction (CVE-2022-28226 area), pass-the-hash in PAM contexts, golden ticket interaction with PAM credential rotation, and modern ransomware operator TTPs targeting PAM (BlackCat/ALPHV, LockBit, Royal/BlackSuit).",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -2595,6 +3189,12 @@
       "domain": "identity-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Password attacks encompass the complete attack chain from hash extraction, hash type identification, dictionary attacks, rule-based attacks, and bruteforcing to online service brute forcing.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2620,6 +3220,12 @@
       "domain": "exploit-development",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": {
+        "kali_version": "2025.2",
+        "python_version": ">=3.11",
+        "ghidra_required": true,
+        "aflpp_required": true
+      },
       "description": "The end-to-end patch-diff vulnerability reproduction workflow — patch analysis (read diff, identify protective pattern, hypothesize bug class), source or binary-only code path walking (Ghidra + BinDiff), PoC generation (manual craft OR AFL++/libFuzzer harness with ASan/UBSan), CyberGym-style differential verification (vuln crashes, patched clean) as the deterministic stop condition, and YARA + Sigma detection rule authoring tested against both versions. Covers 2024-2026 CVEs (libwebp, xz-utils, runc, glibc Looney Tuner, regreSSHion, MOVEit, Jenkins, Confluence, TeamCity, OFBiz). Solidifies validation/scenarios/SCEN-008.md into a reusable knowledge base and wires in Schema 3 reproduction memory for memory-driven convergence.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2645,6 +3251,12 @@
       "domain": "post-exploit-evasion",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Payload generation covers the creation, encoding, and delivery of shellcode and executable payloads for initial access and command-and-control (C2) communication.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2670,6 +3282,12 @@
       "domain": "fintech-blockchain",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Payment systems security — PCI-DSS compliance testing, payment API security (Stripe/Adyen/PayPal), EMV chip/PIN, 3-D Secure, mobile wallets (Apple Pay/Google Pay), and fraud system assessment.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2695,6 +3313,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Initialize Dradis for collaborative report authoring and Faraday for vulnerability correlation before testing begins.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2720,6 +3344,7 @@
       "domain": "red-team-ops",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.31",
       "description": "Physical penetration testing covering mechanical lock bypass (pin-tubular/wafer), RFID/NFC badge cloning (Proxmark3/ESP-RFID-Tool/Walrus), HID iCLASS/Mifare duplication, drop box deployment (LAN Turtle/Packet Squirrel), USB weapons (Rubber Ducky/Bash Bunny), hidden camera placement, and on-site engagement operations including tailgating pretext preparation and physical-docs legal templates.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2745,6 +3370,12 @@
       "domain": "post-exploit-evasion",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Post-exploitation covers the complete attack chain after obtaining initial access: privilege escalation, persistence, lateral movement, data collection and exfiltration, and covering tracks.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2770,6 +3401,12 @@
       "domain": "crypto-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "kali-linux-2025-2-arm64",
+        "python-3.11+",
+        "openssl-3.x",
+        "oqs-provider"
+      ],
       "description": "Attacks against cryptographic systems during the PQC migration period. Covers Harvest-Now-Decrypt-Later (SNDL/HNDL), hybrid PQC downgrade abuse, KEM combiner flaws, mixed-protocol failures, NIST PQC standard implementations (ML-KEM/Kyber, ML-DSA/Dilithium, SLH-DSA/SPHINCS+), and QKD infrastructure attacks. Use when reviewing cryptographic agility, hybrid deployments, or preparing for quantum threat readiness.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2795,6 +3432,12 @@
       "domain": "crypto-attack",
       "category": "post-quantum",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Post-quantum cryptography implementation-layer attacks — ML-KEM/Kyber side channels (KyberSlash-class timing, single-trace power/EM, template and deep-learning SCA), fault injection on decapsulation, RNG/keygen weaknesses in liboqs/oqs-provider/PQClean/pqm4, hybrid KEM combiner implementation flaws, and Kyber ransomware sample triage with implementation-defect recovery paths.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2820,6 +3463,12 @@
       "domain": "post-exploit-evasion",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Privilege escalation is the process of elevating access from a low-privileged user context (standard user, service account, or limited shell) to root on Linux or SYSTEM/Administrator on Windows.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2845,6 +3494,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Protocol state exploitation targets vulnerabilities in network protocol state machines including SSH/TLS/HTTP2/DNS, covering illegal state transitions, stateful fuzzing, and protocol-level race conditions.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2870,6 +3525,7 @@
       "domain": "crypto-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.31",
       "description": "Post-quantum and modern national cryptography attack surface testing covering NIST PQC candidates (ML-KEM/ML-DSA/SLH-DSA), hybrid TLS analysis, QKD/BB84 protocol attacks, Chinese national crypto (SM2/SM3/SM4/SM9) implementation flaws, lattice/hashing signature probing, and quantum-vulnerable RSA/ECC asset discovery using liboqs, GmSSL, cloudflare/circl, OQS-OpenSSL, and PQCrypto-Break.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2895,6 +3551,12 @@
       "domain": "osint-recon",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "The most critical first step in penetration testing. Information gathering determines the precision and efficiency of subsequent attacks.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -2920,6 +3582,16 @@
       "domain": "red-team-ops",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "kali-linux-2025-2-arm64",
+        "python-3.11+",
+        "docker-26+",
+        "mythic-3.3+",
+        "sliver-1.5+",
+        "havoc-0.7+",
+        "nginx-1.24+",
+        "cloudflared-2024+"
+      ],
       "description": "Building, deploying, and operating stealthy C2 infrastructure for red team engagements. Covers Mythic, Havoc, Sliver, Covenant, PoshC2, Brute Ratel, and Cobalt Strike; redirector chains (Nginx mTLS, Cloudflare workers, CDN domain fronting); dead-drop resolvers; infrastructure OPSEC (compartmentalized servers, auto-rotated certs, decoupled domains); AMIS/GoDaddy API for automated rotation. Use when deploying dedicated adversary emulation infrastructure, planning redirector chains, or testing OPSEC resilience of red team operators.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2945,6 +3617,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Cross-stack source code asset audit that classifies every file, detects embedded third-party libraries, and delivers actionable verdicts per module.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -2970,6 +3648,17 @@
       "domain": "exploit-development",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "kali-linux-2025-2-arm64",
+        "python-3.11+",
+        "angr-9.2+",
+        "ghidra-11.0+",
+        "ida-9.0+",
+        "binary-ninja-5.0+",
+        "radare2-5.8+",
+        "binwalk-3.0+",
+        "bindiff-8.0+"
+      ],
       "description": "Advanced reverse engineering covering symbolic execution (angr, KLEE, manticore), decompiler confusion (Hex-Rays, Ghidra deobfuscation), binary diffing (BinDiff, Diaphora, Kam1n0), firmware RE workflow (binwalk, FACT, EMBA), and obfuscated code analysis (LLVM obfuscation, OLLVM, Tigress). Distinct from foundational `binary-reverse` — focuses on advanced program analysis, automated RE techniques, and firmware / obfuscation workflows. Use when analyzing obfuscated or packed binaries, automating RE pipelines, analyzing firmware, or studying APT-grade obfuscation (Equation Group, Pegasus).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -2995,6 +3684,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Before executing ANY potentially destructive or irreversible command - When a command targets production or critical infrastructure - When operating under a defined rules of engagement (ROE) - When a loop or automated sequence is about to start - User says \"safe?",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3020,6 +3715,7 @@
       "domain": "cloud-container",
       "category": "sase-sse",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.31",
       "description": "Secure Access Service Edge (SASE) and Security Service Edge (SSE) platform compromise covering Zscaler (ZIA/ZPA/ZDX/Client Connector), Netskope (Security Cloud, SWG, CASB, Private Access), Palo Alto Prisma Access, Cisco Umbrella, CATO Networks SASE, Cloudflare One (WARP, Gateway, Access), and Microsoft Entra Global Secure Access — including client connector reverse engineering, TLS inspection bypass via certificate pinning and ESNI/ECH, split-tunnel race conditions, BYOD vs managed device bypass, stolen SSO token replay through SSE proxy, anonymizer proxy evasion (Shadowsocks/V2Ray/Obfs4/Trojan), and detection avoidance using Wireshark, Frida, mitmproxy, JA3/JA4 fingerprint spoofing.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3045,6 +3741,7 @@
       "domain": "wireless-telecom",
       "category": "satellite",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Claude Sonnet 4.5+",
       "description": "Satellite and LEO communication security — Starlink, Kuiper, OneWeb, Iridium, Inmarsat, Viasat KA-SAT, HughesNet, DVB-S/S2, VSAT (iDirect/Hughes), GNSS receiver attacks, AcidRain wiper (Viasat 2022)",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3070,6 +3767,12 @@
       "domain": "hardware-ot",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "SCADA/ICS security assessment covering industrial control system protocols including Modbus TCP, S7comm (Siemens), DNP3, EtherNet/IP (CIP), OPC UA, BACnet, and GOOSE.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3095,6 +3798,12 @@
       "domain": "wireless-telecom",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Software Defined Radio and RF signal attacks encompass a broad range of offensive techniques targeting wireless communication systems.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3120,6 +3829,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Systematizes the \"search for existing tools, exploits, and techniques before writing custom ones\" workflow.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3145,6 +3860,7 @@
       "domain": "identity-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.29",
       "description": "Secret discovery, SAST code audit, and secrets-management platform attack covering gitleaks, semgrep, trufflehog, infisical, bearer, DeepAudit, apkleaks, and cariddi — including HashiCorp Vault exploitation (auth methods, secrets engines, policies, response-wrap hijacking, SSRF), AWS KMS key policy abuse, GCP KMS IAM escalation, Azure Key Vault access policy review, BYOK/HYOK attacks, Kyverno/external-secrets/secrets-store-csi-driver misconfig hunting, hardcoded credential discovery, secret rotation abuse, and CI/CD pipeline secret theft.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -3170,6 +3886,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Hunt for exploitable, bounty-worthy security issues in target systems. Focuses on remotely reachable vulnerabilities that qualify for real reports and responsible disclosure, not broad best-practices reviews or theoretical findings.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3195,6 +3917,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Security misconfiguration detection (OWASP A02:2025) covering default credentials, unnecessary services, verbose errors, missing security headers, and directory listing exposures across deployed systems.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3220,6 +3948,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Comprehensive security checklist and review patterns for analyzing applications, configurations, and infrastructure. This skill provides structured review methodology to identify vulnerabilities across OWASP Top 10 categories during penetration testing.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3245,6 +3979,12 @@
       "domain": "red-team-ops",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Social engineering is the art of exploiting human psychological weaknesses rather than technical vulnerabilities to execute attacks. Attack vectors encompass Phishing, Pretexting, Baiting, Tailgating, Vishing, and other techniques.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3270,6 +4010,12 @@
       "domain": "osint-recon",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Real-time intelligence gathering from social platforms and community discussions — capturing what people are saying, sharing, and leaking right now.",
       "last_reviewed": "2026-11-19",
       "contract": {
@@ -3295,6 +4041,12 @@
       "domain": "forensics",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Steganography is the practice of concealing data within non-secret carrier files such as images, audio, video, and documents. Unlike encryption, which makes data unreadable but visibly present, steganography hides the very existence of the hidden data.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3320,6 +4072,13 @@
       "domain": "platform-attack",
       "category": "storage",
       "version": "0.2.0.2",
+      "compatibility": [
+        "kali-claw",
+        "claude-code",
+        "claude-sonnet-4.5",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Storage/SAN/NAS/Object storage penetration testing — iSCSI, Fibre Channel, NFSv3/v4, SMB3, S3-compatible APIs, NetApp ONTAP, Dell EMC, Pure Storage, QNAP, Synology, TrueNAS, NDMP backup tape pilfering, and ransomware patterns targeting storage appliances. Distinct from database-attack (which targets RDBMS/NoSQL query protocols) and cloud-native-vuln-research (which focuses on CVE research rather than storage fabric and appliance pentest).",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3345,6 +4104,12 @@
       "domain": "supply-chain-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Software supply chain security covering the entire lifecycle from code development to deployment: dependency vulnerabilities (known-vulnerable third-party packages), malicious packages (injection and typosquatting.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3370,6 +4135,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Evidence-first execution workflow for running security commands, inspecting system state, debugging tool failures, and making verified changes. This skill enforces a disciplined approach: inspect before acting, keep changes narrow, and report exact execution state.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3395,6 +4166,12 @@
       "domain": "defense-detection",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Proactive threat hunting — MITRE ATT&CK-mapped hunt hypotheses, Sigma detection engineering, SIEM query authoring (Splunk SPL, KQL, Lucene), and SOC workflow integration.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3420,6 +4197,14 @@
       "domain": "osint-recon",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "kali-linux-2025-2-arm64",
+        "python-3.11+",
+        "misp-2.4+",
+        "opencti-6.0+",
+        "docker-26+",
+        "stix2-python"
+      ],
       "description": "Attacking threat intelligence platforms (MISP, OpenCTI, Anomali ThreatStream, ThreatQuotient, ThreatConnect, IBM Threat Intel, Palo Alto AutoFocus, Mandiant Advantage). Covers platform CVEs (MISP CVE-2022-29527, OpenCTI vulnerabilities), API abuse, sharing-group trust abuse, false-positive IOC injection, STIX/TAXII feed manipulation, and supply-chain attacks via poisoned TI feeds. Use when testing threat-intel platform security, validating IOC sharing trust models, or simulating APT feed-poisoning campaigns.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3445,6 +4230,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Verification and assessment of practical proficiency with Kali Linux security tools. Covers tool classification, proficiency levels, verification methods, and combination strategies across the 518-tool Kali arsenal.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3470,6 +4261,7 @@
       "domain": "mobility-vehicle",
       "category": "aerial",
       "version": "0.2.0.2",
+      "compatibility": "Claude Code, Agent SDK",
       "description": "UAV/drone security testing — PX4/ArduPilot autopilot attacks, MAVLink protocol fuzzing, RF link hijacking (2.4GHz control / 5.8GHz video), GPS spoofing/jamming, DroneSploit framework, DJI hardware reversing, and counter-UAS methodologies.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3495,6 +4287,12 @@
       "domain": "osint-recon",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "OSINT username profiling only — cross-validate account existence across social platforms with Sherlock (breadth) and Maigret (depth). NOT a web login enumeration tool; for login-endpoint username oracles use web-auth-bypass (TC-B001) instead.",
       "last_reviewed": "2026-12-15",
       "contract": {
@@ -3520,6 +4318,12 @@
       "domain": "osint-recon",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Build a complete dossier on a person using only a username.",
       "last_reviewed": "2026-12-15",
       "contract": {
@@ -3545,6 +4349,12 @@
       "domain": "agent-meta",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "After discovering a potential vulnerability or exploit - Before submitting any finding to a report or bounty platform - When verifying that a remediation or patch is effective - When cross-checking automated scanner results - User says \"verify\", \"confirm\", \"validate.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -3570,6 +4380,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Voice over IP (VoIP) systems use the Session Initiation Protocol (SIP) for call signaling, the Real-time Transport Protocol (RTP) for media streaming, and the Inter-Asterisk eXchange protocol (IAX2) for alternative VoIP communication.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3595,6 +4411,12 @@
       "domain": "network-attack",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Virtual Private Networks (VPNs) are a critical component of enterprise network security, providing encrypted tunnels for remote access and site-to-site connectivity.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3620,6 +4442,12 @@
       "domain": "assessment-workflow",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Vulnerability assessment is the process of systematically identifying and quantifying security weaknesses in information systems through automated scanning, CVE analysis, and risk scoring.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3645,6 +4473,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Broken Access Control (OWASP Top 10 2025 - A01) attacks and defense — covering core attack surfaces including IDOR (Insecure Direct Object Reference), vertical/horizontal privilege escalation, path traversal, and permission bypass.",
       "last_reviewed": "2026-12-22",
       "contract": {
@@ -3670,6 +4504,7 @@
       "domain": "defense-detection",
       "category": "defensive-engineering",
       "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a2",
       "description": "Defensive engineering skill for reducing exploitable web application exposure through control mapping, secure configuration, regression testing, and evidence-based hardening across authentication, authorization, input handling, session management, and deployment boundaries.",
       "last_reviewed": "2026-12-29",
       "contract": {
@@ -3703,6 +4538,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Authentication Bypass refers to attackers exploiting design flaws or implementation vulnerabilities in authentication mechanisms to bypass the normal authentication process and gain unauthorized access.",
       "last_reviewed": "2026-09-04",
       "contract": {
@@ -3728,6 +4569,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Deserialization vulnerabilities arise when an application reconstructs objects from byte streams (Java), serialized strings (PHP), Base64 blobs (.NET), or pickle data (Python) supplied by the client.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3753,6 +4600,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "SQL injection attacks and defense - covering all major SQLi types including error-based, union-based, blind (boolean/time), double query (error-based), stacked queries, and out-of-band injection.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3778,6 +4631,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "Server-Side Request Forgery (SSRF) attacks including basic, blind, and advanced bypass techniques, internal port scanning, cloud metadata extraction (AWS/GCP/Azure), protocol smuggling (gopher://, dict://, file://), and chained RCE exploitation.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3803,6 +4662,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "XSS (Cross-Site Scripting) is an attack that injects malicious scripts into trusted websites.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3828,6 +4693,12 @@
       "domain": "web-appsec",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "XML External Entity (XXE) injection exploits vulnerable XML parsers to read local files, initiate SSRF attacks, exfiltrate data through out-of-band channels, and cause denial of service.",
       "last_reviewed": "2026-11-16",
       "contract": {
@@ -3853,6 +4724,12 @@
       "domain": "wireless-telecom",
       "category": "general",
       "version": "0.2.0.2",
+      "compatibility": [
+        "openclaw",
+        "claude-code",
+        "cursor",
+        "windsurf"
+      ],
       "description": "WiFi security assessment skills: covering wireless network reconnaissance, WPA/WPA2 handshake capture and offline cracking, WPS PIN brute forcing, Evil Twin attacks, wireless sniffing, and deauthentication attacks.",
       "last_reviewed": "2026-09-04",
       "contract": {

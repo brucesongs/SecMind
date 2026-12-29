@@ -78,6 +78,7 @@ class Capability:
     domain: str
     category: str
     version: str
+    compatibility: Any
     description: str
     last_reviewed: str
     contract: CapabilityContract
@@ -91,6 +92,7 @@ class Capability:
             "domain": self.domain,
             "category": self.category,
             "version": self.version,
+            "compatibility": self.compatibility,
             "description": self.description,
             "last_reviewed": self.last_reviewed,
             "contract": self.contract.to_dict(),
@@ -153,6 +155,7 @@ def build_capabilities(index: Mapping[str, Any] | None = None) -> list[Capabilit
                 domain=str(skill.get("domain", "")),
                 category=str(skill.get("category", "")),
                 version=str(skill.get("version", "")),
+                compatibility=skill.get("compatibility", ""),
                 description=str(skill.get("description", "")),
                 last_reviewed=str(skill.get("last_reviewed", "")),
                 contract=_contract_for_skill(skill, track),

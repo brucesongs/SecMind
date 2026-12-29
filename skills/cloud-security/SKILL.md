@@ -21,6 +21,29 @@ metadata:
   guide_count: 8
   mitre: "TA0008-Lateral Movement"
   last_reviewed: "2026-11-19"
+secmind_contract:
+  layer: "skill"
+  track: "blue"
+  status: "review"
+  risk_level: "medium"
+  authorization: "read-only"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Cloud service names and defaults differ by provider; findings must be mapped to the target account or subscription."
+    - "The imported guidance is broad and must be narrowed to one resource scope before remediation."
+    - "A posture report without owner, enforcement point, and paired tests is not a completed control."
+    - "Cross-account trust and managed-service exceptions require separate review."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill cloud-security"
+    - "python3 validation/validate-payloads.py --skill cloud-security"
+    - "python3 validation/validate-testcases.py --skill cloud-security"
+  dependencies:
+    - "skill:cloud-identity-attack"
+    - "skill:container-security"
+    - "skill:kubernetes-attack"
+    - "skill:cloud-native-vuln-research"
+  contract_compliant: true
 ---
 
 

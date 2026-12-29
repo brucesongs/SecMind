@@ -22,12 +22,18 @@ class SecMindMCPServerTests(unittest.TestCase):
         self.assertEqual(result["serverInfo"]["version"], SERVER_VERSION)
         self.assertIn("tools", result["capabilities"])
 
-    def test_tools_list_exposes_four_read_only_registry_tools(self):
+    def test_tools_list_exposes_five_read_only_registry_tools(self):
         response = handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         tools = response["result"]["tools"]
         self.assertEqual(
             {tool["name"] for tool in tools},
-            {"capability_inventory", "list_skills", "get_skill", "search_skills"},
+            {
+                "capability_inventory",
+                "list_skills",
+                "get_skill",
+                "search_skills",
+                "dependency_check",
+            },
         )
         for tool in tools:
             self.assertIn("inputSchema", tool)
@@ -47,10 +53,29 @@ class SecMindMCPServerTests(unittest.TestCase):
         result = response["result"]
         self.assertFalse(result["isError"])
         payload = json.loads(result["content"][0]["text"])
-        self.assertEqual(payload["total"], 152)
-        self.assertEqual(payload["by_track"]["blue"], 20)
-        self.assertEqual(payload["contract_compliant"], 4)
+        self.assertEqual(payload["total"], 153)
+        self.assertEqual(payload["by_track"]["blue"], 21)
+        self.assertEqual(payload["contract_compliant"], 9)
         self.assertEqual(set(payload["by_track"]), {"red", "blue", "purple", "governance"})
+
+    def test_dependency_check_tool_call(self):
+        response = handle_request(
+            {
+                "jsonrpc": "2.0",
+                "id": 30,
+                "method": "tools/call",
+                "params": {"name": "dependency_check", "arguments": {}},
+            }
+        )
+        result = response["result"]
+        self.assertFalse(result["isError"])
+        payload = json.loads(result["content"][0]["text"])
+        self.assertEqual(payload["total_capabilities"], 155)
+        self.assertEqual(payload["total_dependencies"], 32)
+        self.assertTrue(payload["ok"])
+        self.assertIn("skill:cloud-posture-hardening", payload["resolved_order"])
+        self.assertIn("tool:skill-lint", payload["resolved_order"])
+        self.assertIn("mcp:secmind-capability-registry", payload["resolved_order"])
 
     def test_get_skill_tool_call_includes_contract(self):
         response = handle_request(

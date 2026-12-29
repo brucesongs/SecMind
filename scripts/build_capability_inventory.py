@@ -74,7 +74,7 @@ def render_markdown(inventory: dict[str, Any]) -> str:
         names = grouped[track]
         lines.extend([f"### {track.title()} ({len(names)})", "", ", ".join(f"`{name}`" for name in names), ""])
     lines.extend([
-        "## Contract-Complete P0 Capabilities",
+        "## Contract-Complete Capabilities",
         "",
         ", ".join(
             f"`{record['name']}`"

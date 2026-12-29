@@ -7,7 +7,7 @@ on:
 
 jobs:
   quality:
-    name: Tests, lint, and skill validation
+    name: Tests, lint, and capability validation
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,9 +15,9 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install dependencies
-        run: python3 -m pip install ruff
+        run: python3 -m pip install ruff pyyaml
       - name: Python lint
-        run: ruff check src/secmind scripts/build_capability_inventory.py tests validation/gen-skill-handbook.py validation/skill-lint.py validation/validate-payloads.py validation/validate-testcases.py
+        run: ruff check src/secmind scripts/build_capability_inventory.py tests validation/gen-skill-handbook.py validation/skill-lint.py validation/validate-payloads.py validation/validate-testcases.py validation/validate-contracts.py
       - name: Unit tests
         run: PYTHONPATH=src python3 -m unittest discover -s tests
       - name: Skill lint
@@ -26,5 +26,7 @@ jobs:
         run: python3 validation/validate-payloads.py
       - name: Test-case validation
         run: python3 validation/validate-testcases.py
+      - name: Tool and dependency contract validation
+        run: PYTHONPATH=src python3 validation/validate-contracts.py
       - name: Generated-document drift check
         run: python3 validation/gen-skill-handbook.py --check

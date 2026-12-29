@@ -3,7 +3,7 @@ name: network-detection-engineering
 description: Defensive engineering skill for designing, testing, and operating network detections and segmentation controls using Zeek, Suricata, NetFlow, firewall telemetry, identity context, and purple-team validation across perimeter, east-west, cloud, VPN, and egress boundaries.
 origin: secmind-p0-defense-2026
 version: "0.2.0.2"
-compatibility: ">=0.1.30"
+compatibility: ">=0.1.0a2"
 allowed-tools:
   - Read
   - Grep

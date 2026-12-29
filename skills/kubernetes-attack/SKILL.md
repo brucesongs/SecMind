@@ -3,7 +3,7 @@ name: kubernetes-attack
 description: Kubernetes cluster attack and red team covering RBAC abuse, pod escape (privileged pods, hostPath, capabilities, hostPID/hostIPC, container runtime sockets, kernel CVEs), kubelet API abuse (10250/10255), etcd direct access, service account token theft (legacy and projected), RBAC privilege escalation chains, cloud-managed K8s (EKS/GKE/AKS) pivoting, and kubectl plugin ecosystem (peirates, CDK, kube-hunter, BOtB, kubeletctl, kubescape, stratus-red-team, kubernetes-goat).
 origin: github-trending-2026
 version: "0.2.0.2"
-compatibility: ">=0.1.29"
+compatibility: ">=0.1.0a2"
 allowed-tools:
   - Bash
   - Read
@@ -18,6 +18,28 @@ metadata:
   guide_count: 2
   mitre: "TA0008-Lateral Movement (containers), maps to MITRE ATT&CK for Containers"
   last_reviewed: "2026-11-16"
+secmind_contract:
+  layer: "skill"
+  track: "red"
+  status: "review"
+  risk_level: "high"
+  authorization: "operator-approval"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Use only in an explicitly approved Kubernetes lab or engagement scope."
+    - "Cluster version, container network interface, admission controllers, and cloud integration change exploitability."
+    - "Attack success does not by itself establish business impact or full control-plane compromise."
+    - "Production findings require a defensive validation path and incident-owner review."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill kubernetes-attack"
+    - "python3 validation/validate-payloads.py --skill kubernetes-attack"
+    - "python3 validation/validate-testcases.py --skill kubernetes-attack"
+  dependencies:
+    - "skill:cloud-native-vuln-research"
+    - "skill:privilege-escalation"
+    - "skill:post-exploitation"
+  contract_compliant: true
 ---
 
 

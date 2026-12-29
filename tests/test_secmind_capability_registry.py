@@ -17,20 +17,33 @@ from secmind.capability_registry import (
 
 P0_BLUE_SKILLS = (
     "api-abuse-detection",
+    "cloud-posture-hardening",
     "identity-governance-hardening",
     "network-detection-engineering",
     "web-appsec-hardening",
+)
+
+CONTRACT_COMPLETE_BLUE_SKILLS = (
+    *P0_BLUE_SKILLS,
+    "cloud-security",
+    "container-security",
+    "mcp-plugin-integrity-audit",
+)
+
+CONTRACT_COMPLETE_SKILLS = (
+    *CONTRACT_COMPLETE_BLUE_SKILLS,
+    "kubernetes-attack",
 )
 
 
 class CapabilityRegistryTests(unittest.TestCase):
     def test_inventory_has_all_imported_and_new_skills(self):
         inventory = capability_inventory()
-        self.assertEqual(inventory["total"], 152)
-        self.assertEqual(sum(inventory["by_track"].values()), 152)
+        self.assertEqual(inventory["total"], 153)
+        self.assertEqual(sum(inventory["by_track"].values()), 153)
         self.assertEqual(set(inventory["by_track"]), set(TRACKS))
-        self.assertEqual(inventory["by_track"]["blue"], 20)
-        self.assertEqual(inventory["contract_compliant"], 4)
+        self.assertEqual(inventory["by_track"]["blue"], 21)
+        self.assertEqual(inventory["contract_compliant"], 9)
 
     def test_classification_is_deterministic_and_covers_all_tracks(self):
         capabilities = build_capabilities()
@@ -72,7 +85,11 @@ class CapabilityRegistryTests(unittest.TestCase):
         blue = search_capabilities(track="blue", limit=500)
         self.assertTrue(blue)
         self.assertTrue(all(record["track"] == "blue" for record in blue))
-        self.assertTrue(set(P0_BLUE_SKILLS).issubset({record["name"] for record in blue}))
+        self.assertTrue(
+            set(CONTRACT_COMPLETE_BLUE_SKILLS).issubset(
+                {record["name"] for record in blue}
+            )
+        )
 
         cloud = search_capabilities(domain="cloud-container", limit=500)
         self.assertTrue(cloud)
@@ -80,6 +97,17 @@ class CapabilityRegistryTests(unittest.TestCase):
 
         memory = search_capabilities(query="memory", limit=10)
         self.assertIn("agent-memory-context-poisoning", {record["name"] for record in memory})
+
+    def test_contract_complete_skills_expose_reviewed_dependencies(self):
+        for name in CONTRACT_COMPLETE_SKILLS:
+            capability = get_capability(name)
+            self.assertIsNotNone(capability)
+            assert capability is not None
+            contract = capability["contract"]
+            self.assertTrue(contract["contract_compliant"])
+            self.assertTrue(contract["dependencies"])
+            self.assertIn("compatibility", capability)
+            self.assertTrue(str(capability["compatibility"]).strip())
 
     def test_get_capability_returns_exact_match(self):
         capability = get_capability("mcp-plugin-integrity-audit")

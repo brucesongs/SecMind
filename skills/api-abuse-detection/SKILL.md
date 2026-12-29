@@ -3,7 +3,7 @@ name: api-abuse-detection
 description: Defensive engineering skill for detecting API authentication abuse, authorization abuse, token replay, credential stuffing, rate-limit evasion, GraphQL complexity abuse, and abnormal service-to-service API traffic using structured logs, identity context, and regression-tested detections.
 origin: secmind-p0-defense-2026
 version: "0.2.0.2"
-compatibility: ">=0.1.30"
+compatibility: ">=0.1.0a2"
 allowed-tools:
   - Read
   - Grep

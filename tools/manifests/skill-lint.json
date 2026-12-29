@@ -1,0 +1,120 @@
+{
+  "id": "tool:skill-lint",
+  "name": "SecMind Skill Lint",
+  "layer": "tool",
+  "track": "governance",
+  "version": "0.1.0a3",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Run the deterministic SecMind SKILL.md structure and quality lint over the repository skill corpus.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-29",
+  "executable": {
+    "name": "skill-lint",
+    "command": "python3 validation/skill-lint.py",
+    "working_directory": "repository root",
+    "argument_contract": {
+      "type": "object",
+      "properties": {
+        "skill": {
+          "type": "string",
+          "description": "Optional exact skill directory name",
+          "minLength": 1
+        },
+        "json": {
+          "type": "boolean",
+          "description": "Emit machine-readable report"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "environment": {
+    "runtime": "Python",
+    "runtime_version": ">=3.11,<4",
+    "package": "secmind 0.1.0a3",
+    "variables": [
+      {
+        "name": "PYTHONPATH",
+        "required": false,
+        "secret": false,
+        "example": "src"
+      }
+    ]
+  },
+  "scope": {
+    "allowed": [
+      "Read SKILL.md, payloads.md, and test-cases.md under skills/",
+      "Return lint findings"
+    ],
+    "denied": [
+      "Modify skill files",
+      "Execute external security tools",
+      "Access network resources"
+    ]
+  },
+  "execution": {
+    "timeout_seconds": 120,
+    "retry_policy": "no-retry",
+    "side_effects": false
+  },
+  "output": {
+    "format": "human-readable text or JSON",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "total_skills": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_errors": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_warnings": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "total_skills",
+        "total_errors",
+        "total_warnings"
+      ]
+    },
+    "success_condition": "exit code 0 and total_errors equals 0"
+  },
+  "failure": {
+    "modes": [
+      "invalid skill frontmatter",
+      "missing skill directory",
+      "unreadable skill file",
+      "timeout"
+    ],
+    "exit_code_behavior": "non-zero when lint errors exist or execution fails",
+    "diagnostics": "stderr and report findings",
+    "partial_output": false
+  },
+  "safety": {
+    "authorization_boundary": "local repository read-only operation",
+    "rollback": "not required because the operation has no side effects",
+    "cleanup": "not required because no temporary state is created"
+  },
+  "compatibility": {
+    "secmind": ">=0.1.0a3",
+    "runtime": ">=3.11,<4"
+  },
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_secmind_tools_contract",
+    "PYTHONPATH=src python3 -m secmind.tools_contract --manifest tools/manifests/skill-lint.json"
+  ],
+  "limitations": [
+    "The linter checks structure and required sections, not semantic correctness of every security claim.",
+    "Warnings do not fail the command, so review output is still required.",
+    "The manifest does not grant access to skill evidence directories."
+  ],
+  "contract_compliant": true
+}

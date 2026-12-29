@@ -23,7 +23,8 @@ Every capability must provide:
 | `name` | yes | Human-readable capability name |
 | `layer` | yes | `skill`, `mcp`, `tool`, or `knowledge` |
 | `track` | yes | `red`, `blue`, `purple`, or `governance` |
-| `version` | yes | Semantic version |
+| `version` | yes | Semantic or PEP 440-style version |
+| `compatibility` | yes | Runtime or SecMind version constraint |
 | `status` | yes | `draft`, `review`, `stable`, or `deprecated` |
 | `risk_level` | yes | `low`, `medium`, `high`, or `critical` |
 | `authorization` | yes | `read-only`, `scope-bound`, or `operator-approval` |
@@ -75,10 +76,14 @@ A tool capability must include:
 3. Environment requirements
 4. Risk classification
 5. Scope restriction
-6. Output format
+6. Output format and success condition
 7. Failure behavior
 8. Safety boundary
-9. Version compatibility
+9. Timeout, retry, and side-effect declaration
+10. Rollback or cleanup behavior
+11. Version compatibility
+
+First implementation: `src/secmind/tools_contract.py` and `tools/manifests/skill-lint.json`. See [TOOLS-LAYER-CONTRACT.md](TOOLS-LAYER-CONTRACT.md).
 
 ### 3.4 Knowledge
 
@@ -144,20 +149,22 @@ Implemented:
   - `list_skills`
   - `get_skill`
   - `search_skills`
+  - `dependency_check`
 
 Current state:
 
-- 152 SKILL records are represented.
-- 4 P0 defensive skills have explicit contract-complete metadata.
-- 148 imported skills are marked as draft and contract-incomplete.
-- The MCP is read-only, deterministic, permission-controlled, and audited.
+- 153 SKILL records are represented.
+- 9 skills have explicit contract-complete metadata.
+- 144 imported skills are marked as draft and contract-incomplete.
+- 1 Tool manifest is represented.
+- The MCP is read-only, deterministic, permission-controlled, audited, and exposes dependency checks.
 
 See [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) and [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md).
 
 ## 8. Next Contract Milestones
 
-1. Add contract review for the highest-value legacy skills.
-2. Define the Tools layer contract.
-3. Define the Knowledge layer contract.
-4. Add dependency resolution and compatibility checks.
-5. Add tamper-evident audit persistence.
+1. Define the Knowledge layer contract.
+2. Continue contract review for high-value imported skills.
+3. Add the first executable Tool wrapper beyond manifest validation.
+4. Add per-capability authorization and tamper-evident audit persistence.
+5. Extend dependency resolution to runtime installability and artifact provenance.

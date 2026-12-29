@@ -106,6 +106,7 @@ def scan_skills() -> list[dict]:
             "name": fm.get("name", skill_dir.name),
             "description": (fm.get("description") or "").strip(),
             "version": str(fm.get("version", "")),
+            "compatibility": fm.get("compatibility", ""),
             "domain": metadata.get("domain") or "uncategorized",
             "category": metadata.get("category") or "general",
             "mitre": metadata.get("mitre") or "N/A",

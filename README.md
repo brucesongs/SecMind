@@ -16,11 +16,13 @@ SecMind is not another general-purpose agent or standalone security workbench. I
 
 ## Current State
 
-| Metric | Count |
+| Metric | Value |
 |---|---:|
-| Skills | 152 |
-| Red / Blue / Purple / Governance | 96 / 20 / 28 / 8 |
-| Contract-complete P0 skills | 4 |
+| Project version | 0.1.0a3 |
+| Skills | 153 |
+| Red / Blue / Purple / Governance | 96 / 21 / 28 / 8 |
+| Contract-complete skills | 9 |
+| Validated Tool manifests | 1 |
 
 Contract-complete defensive skills:
 
@@ -28,6 +30,14 @@ Contract-complete defensive skills:
 - `api-abuse-detection`
 - `network-detection-engineering`
 - `identity-governance-hardening`
+- `cloud-posture-hardening`
+
+Reviewed high-value imports:
+
+- `cloud-security`
+- `container-security`
+- `mcp-plugin-integrity-audit`
+- `kubernetes-attack`
 
 The remaining imported skills are intentionally marked `draft` and contract-incomplete until they receive individual review.
 
@@ -36,8 +46,9 @@ The remaining imported skills are intentionally marked `draft` and contract-inco
 ```text
 docs/product/   SecMind product and capability contracts
 docs/skills/    Generated skill index, handbook, and domain matrix
-skills/         152 security skills
-src/secmind/    Capability registry, contract, and MCP server
+skills/         153 security skills
+src/secmind/    Capability contract, registry, dependency resolver, and MCP server
+tools/          Machine-readable Tool layer manifests
 tests/          SecMind unit tests
 validation/     Skill and generated-document validation
 scripts/        Capability inventory generator
@@ -55,6 +66,7 @@ Exposed tools:
 - `list_skills`
 - `get_skill`
 - `search_skills`
+- `dependency_check`
 
 Optional environment variables:
 
@@ -73,8 +85,9 @@ PYTHONPATH=src python3 -m unittest discover -s tests
 python3 validation/skill-lint.py
 python3 validation/validate-payloads.py
 python3 validation/validate-testcases.py
+PYTHONPATH=src python3 validation/validate-contracts.py
 python3 validation/gen-skill-handbook.py --check
-ruff check src/secmind scripts/build_capability_inventory.py tests validation/gen-skill-handbook.py validation/skill-lint.py validation/validate-payloads.py validation/validate-testcases.py
+ruff check src/secmind scripts/build_capability_inventory.py tests validation/gen-skill-handbook.py validation/skill-lint.py validation/validate-payloads.py validation/validate-testcases.py validation/validate-contracts.py
 ```
 
 ## Documentation
@@ -82,17 +95,17 @@ ruff check src/secmind scripts/build_capability_inventory.py tests validation/ge
 - [Product Charter](docs/product/SEC-MIND-CHARTER.md)
 - [Capability Contract](docs/product/CAPABILITY-CONTRACT.md)
 - [Capability Contract Implementation](docs/product/CAPABILITY-CONTRACT-IMPLEMENTATION.md)
+- [Tools Layer Contract](docs/product/TOOLS-LAYER-CONTRACT.md)
 - [Capability Inventory](docs/product/CAPABILITY-INVENTORY.md)
 - [Defense Gap Analysis](docs/product/DEFENSE-GAP-ANALYSIS.md)
 - [MCP Audit and Permissions](docs/product/MCP-AUDIT-AND-PERMISSIONS.md)
 
 ## Next Priorities
 
-1. Add `cloud-posture-hardening`
-2. Review high-value imported skills against the capability contract
-3. Define the Tools layer contract
-4. Add dependency resolution and compatibility checks
-5. Define the Knowledge layer contract
+1. Define the Knowledge layer contract
+2. Continue reviewing high-value imported skills against the capability contract
+3. Add the first executable Tool wrapper beyond manifest validation
+4. Add per-capability authorization and tamper-evident audit persistence
 
 ## License
 

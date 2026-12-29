@@ -19,6 +19,7 @@ from .capability_registry import (
     get_capability,
     search_capabilities,
 )
+from .dependency_resolution import dependency_report
 from .mcp_security import (
     AuditLog,
     PermissionPolicy,
@@ -29,7 +30,7 @@ from .mcp_security import (
 
 PROTOCOL_VERSION = "2026-01-28"
 SERVER_NAME = "secmind-capability-registry"
-SERVER_VERSION = "0.1.0a2"
+SERVER_VERSION = "0.1.0a3"
 CAPABILITY_ID = "mcp:secmind-capability-registry"
 DEFAULT_CALLER_ID = "local-agent"
 
@@ -135,6 +136,54 @@ _TOOLS: list[dict[str, Any]] = [
             "openWorldHint": False,
         },
     },
+    {
+        "name": "dependency_check",
+        "description": "Resolve SecMind capability dependencies and return deterministic compatibility findings.",
+        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "total_capabilities": {"type": "integer", "minimum": 0},
+                "total_dependencies": {"type": "integer", "minimum": 0},
+                "resolved_order": {"type": "array", "items": {"type": "string"}},
+                "issue_count": {"type": "integer", "minimum": 0},
+                "by_severity": {"type": "object"},
+                "ok": {"type": "boolean"},
+                "issues": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "capability_id": {"type": "string"},
+                            "dependency": {"type": "string"},
+                            "code": {"type": "string"},
+                            "severity": {"type": "string"},
+                            "message": {"type": "string"},
+                        },
+                        "required": ["capability_id", "dependency", "code", "severity", "message"],
+                        "additionalProperties": False,
+                    },
+                },
+            },
+            "required": [
+                "total_capabilities",
+                "total_dependencies",
+                "resolved_order",
+                "issue_count",
+                "by_severity",
+                "ok",
+                "issues",
+            ],
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "title": "Dependency check",
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    }
 ]
 
 _TOOL_NAMES = frozenset(tool["name"] for tool in _TOOLS)
@@ -265,6 +314,9 @@ def _invoke_tool(tool_name: str, arguments: Mapping[str, Any]) -> tuple[Any, str
         if capability is None:
             return {"error": f"skill not found: {name}"}, "not_found"
         return capability, "ok"
+
+    if tool_name == "dependency_check":
+        return dependency_report().to_dict(), "ok"
 
     query = str(arguments.get("query", ""))
     track = arguments.get("track")

@@ -36,6 +36,29 @@ metadata:
     - secret leakage
     - SARIF
     - runtime proxy
+secmind_contract:
+  layer: "skill"
+  track: "blue"
+  status: "review"
+  risk_level: "medium"
+  authorization: "read-only"
+  owner: "SecMind Capability Team"
+  limitations:
+    - "Plugin provenance and signature verification cannot compensate for an untrusted distribution channel."
+    - "Permission review is local to the declared manifest and may miss behavior implemented outside it."
+    - "A dynamic audit is required before granting powerful tools to an agent runtime."
+    - "Compatibility with a runtime does not imply the plugin is safe to compose with untrusted content."
+  validation:
+    - "PYTHONPATH=src python3 -m unittest tests.test_secmind_capability_registry"
+    - "python3 validation/skill-lint.py --skill mcp-plugin-integrity-audit"
+    - "python3 validation/validate-payloads.py --skill mcp-plugin-integrity-audit"
+    - "python3 validation/validate-testcases.py --skill mcp-plugin-integrity-audit"
+  dependencies:
+    - "skill:mcp-server-patterns"
+    - "skill:multi-agent-runtime-engineering"
+    - "skill:supply-chain-security"
+    - "skill:security-review"
+  contract_compliant: true
 ---
 
 # Skill: MCP Plugin Integrity Audit

@@ -1,6 +1,6 @@
 # SecMind SKILL 使用手册
 
-> **版本**: 0.1.0a2 | **生成日期**: 2026-12-29 | **SKILL 总数**: 152 / **域数**: 23
+> **版本**: 0.1.0a3 | **生成日期**: 2026-12-29 | **SKILL 总数**: 153 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 ---
@@ -14,7 +14,7 @@
 - [cloud-container](#cloud-container) (11 个 SKILL)
 - [crypto-attack](#crypto-attack) (4 个 SKILL)
 - [data-attack](#data-attack) (4 个 SKILL)
-- [defense-detection](#defense-detection) (9 个 SKILL)
+- [defense-detection](#defense-detection) (10 个 SKILL)
 - [exploit-development](#exploit-development) (6 个 SKILL)
 - [fintech-blockchain](#fintech-blockchain) (4 个 SKILL)
 - [forensics](#forensics) (4 个 SKILL)
@@ -682,6 +682,18 @@
 **Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
 
 **文件** (4): SKILL.md, guides/detection-priorities.md, payloads.md, test-cases.md
+
+---
+
+### cloud-posture-hardening
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1078 Valid Accounts; T1580 Cloud Infrastructure Discovery; T1552 Unsecured Credentials; T1610 Deploy Container; T1613 Container and Resource Discovery | reviewed 2026-12-29
+
+> Defensive engineering skill for reducing cloud control-plane exposure through account and subscription inventory, identity least privilege, network and storage boundaries, metadata-service enforcement, Kubernetes policy hardening, and evidence-based regression validation.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (4): SKILL.md, guides/control-matrix.md, payloads.md, test-cases.md
 
 ---
 

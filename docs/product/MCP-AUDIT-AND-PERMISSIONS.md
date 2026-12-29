@@ -20,6 +20,7 @@ The MCP capability uses an explicit read-only allow-list:
 - `list_skills`
 - `get_skill`
 - `search_skills`
+- `dependency_check`
 
 All tools are enabled by default. An operator can restrict the exposed subset with:
 
@@ -85,7 +86,7 @@ Invalid requests return a JSON-RPC error and remain auditable.
 
 1. The current audit identity is environment-supplied, not cryptographically authenticated.
 2. Audit persistence is optional and is not tamper-evident by itself.
-3. The current server exposes only read-only registry tools.
+3. The current server exposes only read-only registry and dependency-analysis tools.
 4. Permission is a tool allow-list, not a per-capability authorization policy.
 5. No remote network transport is provided; only stdio is implemented.
 
@@ -93,5 +94,6 @@ Invalid requests return a JSON-RPC error and remain auditable.
 
 ```bash
 PYTHONPATH=src python3 -m unittest tests.test_secmind_mcp_server
+PYTHONPATH=src python3 validation/validate-contracts.py
 ruff check src/secmind tests/test_secmind_mcp_server.py
 ```

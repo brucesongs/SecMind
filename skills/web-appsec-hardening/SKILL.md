@@ -3,7 +3,7 @@ name: web-appsec-hardening
 description: Defensive engineering skill for reducing exploitable web application exposure through control mapping, secure configuration, regression testing, and evidence-based hardening across authentication, authorization, input handling, session management, and deployment boundaries.
 origin: secmind-p0-defense-2026
 version: "0.2.0.2"
-compatibility: ">=0.1.30"
+compatibility: ">=0.1.0a2"
 allowed-tools:
   - Read
   - Grep

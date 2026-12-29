@@ -2,6 +2,45 @@
 
 Older kali-claw and pre-reposition history remains available in Git history. This file now records SecMind product releases only.
 
+## 2026-12-29 — Cloud Posture, Tools Contract, and Dependency Resolution
+
+> Version: `0.1.0a3`
+
+### Added
+
+- `cloud-posture-hardening` P0 defensive skill with control matrix, paired validation, drift evidence, exceptions, and 11 test cases.
+- Reviewed contracts for four high-value imported skills:
+  - `cloud-security`
+  - `container-security`
+  - `mcp-plugin-integrity-audit`
+  - `kubernetes-attack`
+- Tools layer contract and typed manifest validation.
+- First read-only Tool manifest: `tool:skill-lint`.
+- Capability dependency resolver with missing-reference, cycle, deprecated-dependency, contract-state, authorization-boundary, risk-composition, and version-compatibility checks.
+- MCP `dependency_check` read-only tool.
+- Contract validation gate for Tool manifests and the capability graph.
+
+### Changed
+
+- Skill index now carries the declared compatibility value.
+- Capability records expose compatibility metadata.
+- MCP tool allow-list includes `dependency_check`.
+- Product documentation and CI now reflect the Tools layer and dependency-resolution state.
+
+### Validation
+
+- Current SecMind unit tests: 37/37 OK.
+- Skill corpus: 153 skills; skill lint passes with 0 errors and 0 warnings.
+- Contract-complete skills: 9.
+- Capability graph: 155 records including skills, one Tool manifest, and one MCP capability; 32 dependency edges; 0 dependency errors.
+- Contract validation reports 69 warnings for imported contract-incomplete dependencies and unreviewed compatibility hints.
+
+### Known Limitations
+
+- The Tools layer validates manifests but does not yet execute or sandbox declared commands.
+- Dependency resolution does not install packages or verify artifact provenance.
+- Blue skills remain below 30% of Red skills.
+
 ## 2026-12-29 — Capability Contract, P0 Defense Skills, and MCP Audit
 
 ### Added
