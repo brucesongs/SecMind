@@ -103,6 +103,15 @@ class AuditChainTests(unittest.TestCase):
             self.assertTrue(verification.valid)
             self.assertEqual(verification.record_count, 1)
 
+            audit_log.append(record("2", "skill:web-xss"))
+            retry_verification = audit_log.verify()
+            self.assertTrue(retry_verification.valid)
+            self.assertEqual(retry_verification.record_count, 2)
+            self.assertEqual(
+                audit_log.records[1].previous_record_hash,
+                audit_log.records[0].record_hash,
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
