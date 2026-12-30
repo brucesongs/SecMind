@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from secmind.mcp_security import (
     GENESIS_RECORD_HASH,
@@ -78,6 +79,29 @@ class AuditChainTests(unittest.TestCase):
         self.assertNotEqual(
             audit_log.records[0].record_hash, audit_log.records[1].record_hash
         )
+
+    def test_failed_persistence_does_not_advance_in_memory_chain(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "audit.jsonl"
+            audit_log = AuditLog(path=path)
+            audit_log.append(record("1", "skill:web-sqli"))
+            original_open = Path.open
+
+            def fail_append(target, mode="r", *args, **kwargs):
+                if target == path and mode == "a":
+                    raise PermissionError("simulated read-only audit destination")
+                return original_open(target, mode, *args, **kwargs)
+
+            with patch.object(Path, "open", fail_append):
+                with self.assertRaisesRegex(
+                    AuditChainError, "could not persist audit record"
+                ):
+                    audit_log.append(record("2", "skill:web-xss"))
+
+            self.assertEqual(len(audit_log.records), 1)
+            verification = audit_log.verify()
+            self.assertTrue(verification.valid)
+            self.assertEqual(verification.record_count, 1)
 
 
 if __name__ == "__main__":

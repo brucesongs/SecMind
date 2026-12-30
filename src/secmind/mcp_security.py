@@ -248,14 +248,18 @@ class AuditLog:
             previous_record_hash=previous,
             record_hash=record_hash,
         )
-        self._records.append(chained)
         line = canonical_json(record_dict) + "\n"
+        if self._path is not None:
+            try:
+                with self._path.open("a", encoding="utf-8") as handle:
+                    handle.write(line)
+                    handle.flush()
+            except OSError as exc:
+                raise AuditChainError(f"could not persist audit record: {exc}") from exc
+        self._records.append(chained)
         if self._sink is not None:
             self._sink.write(line)
             self._sink.flush()
-        if self._path is not None:
-            with self._path.open("a", encoding="utf-8") as handle:
-                handle.write(line)
 
     def verify(self) -> AuditChainVerification:
         """Verify the active persisted chain, or the in-memory chain."""
