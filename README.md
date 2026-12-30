@@ -23,9 +23,9 @@ SecMind is not another general-purpose agent or standalone security workbench. I
 | Red / Blue / Purple / Governance | 96 / 21 / 28 / 8 |
 | Contract-complete skills | 19 |
 | Imported skills still needing contract review | 134 |
-| Knowledge packs | 1 |
+| Knowledge packs | 2 |
 | Validated Tool manifests | 1 |
-| Capability-graph records | 156 |
+| Capability-graph records | 157 |
 | MCP tools | 10 |
 
 Contract-complete defensive skills:
@@ -103,6 +103,14 @@ Listing operations authorize `layer:skill` or `layer:knowledge`; include those I
 
 See [MCP Audit and Permissions](docs/product/MCP-AUDIT-AND-PERMISSIONS.md).
 
+## Review the scope of a read-only tool
+
+Use `search_knowledge` with `{"query":"readOnlyHint","track":"blue"}`, then
+`get_knowledge` with `{"id":"knowledge:mcp-read-scope"}`. Discovery requires
+`layer:knowledge`; reading facts requires the pack ID when using an explicit
+allow-list. The pack distinguishes metadata from effective access and includes
+review questions, sources, and examples. It does not inspect a live service.
+
 ## Controlled Tool Runner
 
 ```bash
@@ -139,7 +147,7 @@ ruff check src/secmind scripts/build_capability_inventory.py tests validation/ge
 
 ## Next Priorities
 
-1. Add the first external-source Knowledge pack with explicit confidence and freshness review.
+1. Extend external defensive knowledge with source-level review and bounded examples.
 2. Continue high-value imported-skill contract review in bounded batches.
 3. Extend the read-only Tool wrapper beyond the repository linter without claiming OS sandbox isolation.
 4. Add operator-facing audit-chain verification and retention policy.

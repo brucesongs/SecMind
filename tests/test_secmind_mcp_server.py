@@ -64,6 +64,42 @@ class SecMindMCPServerTests(unittest.TestCase):
         self.assertEqual(payload["contract_compliant"], 19)
         self.assertEqual(set(payload["by_track"]), {"red", "blue", "purple", "governance"})
 
+    def test_read_scope_search_and_authorized_lookup(self):
+        pack_id = "knowledge:mcp-read-scope"
+        policy = CapabilityAuthorizationPolicy({"layer:knowledge", pack_id})
+        audit = AuditLog()
+        search = handle_request(
+            {
+                "jsonrpc": "2.0", "id": 31, "method": "tools/call",
+                "params": {"name": "search_knowledge", "arguments": {
+                    "query": "readOnlyHint", "track": "blue",
+                }},
+            },
+            capability_policy=policy, audit_log=audit,
+        )
+        hits = json.loads(search["result"]["content"][0]["text"])
+        self.assertIn(pack_id, {hit["id"] for hit in hits})
+        request = {
+            "jsonrpc": "2.0", "id": 32, "method": "tools/call",
+            "params": {"name": "get_knowledge", "arguments": {"id": pack_id}},
+        }
+        response = handle_request(request, capability_policy=policy, audit_log=audit)
+        pack = json.loads(response["result"]["content"][0]["text"])
+        self.assertEqual(pack["id"], pack_id)
+        self.assertEqual(pack["facts"]["annotation_semantics"]["value"]["field"], "readOnlyHint")
+        self.assertEqual(audit.records[-1].target_capability_ids, (pack_id,))
+        self.assertEqual(audit.records[-1].authorization_decision, "allow")
+
+        denied = handle_request(
+            {**request, "id": 33},
+            capability_policy=CapabilityAuthorizationPolicy({"layer:knowledge"}),
+            audit_log=audit,
+        )
+        self.assertEqual(denied["error"]["code"], -32003)
+        self.assertNotIn("result", denied)
+        self.assertEqual(audit.records[-1].target_capability_ids, (pack_id,))
+        self.assertEqual(audit.records[-1].authorization_decision, "deny")
+
     def test_dependency_check_tool_call(self):
         response = handle_request(
             {
@@ -76,7 +112,7 @@ class SecMindMCPServerTests(unittest.TestCase):
         result = response["result"]
         self.assertFalse(result["isError"])
         payload = json.loads(result["content"][0]["text"])
-        self.assertEqual(payload["total_capabilities"], 156)
+        self.assertEqual(payload["total_capabilities"], 157)
         self.assertEqual(payload["total_dependencies"], 42)
         self.assertTrue(payload["ok"])
         self.assertIn("skill:cloud-posture-hardening", payload["resolved_order"])

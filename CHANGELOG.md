@@ -2,6 +2,11 @@
 
 Older kali-claw and pre-reposition history remains available in Git history. This file now records SecMind product releases only.
 
+## Unreleased
+
+- Add `knowledge:mcp-read-scope`, a blue-team Knowledge pack on the difference between read-only annotations and effective data access. Includes scoped MCP and OWASP references, review questions and examples for missing evidence.
+- Cover discovery, authorized retrieval, denial and audit attribution through the existing MCP registry.
+
 ## 2026-12-29 — Knowledge Layer, Capability Authorization, Tool Runner, and Audit Chain
 
 > Version: `0.1.0a4`

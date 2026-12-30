@@ -25,8 +25,7 @@ SEED_MANIFEST = (
 class KnowledgeContractTests(unittest.TestCase):
     def test_seed_pack_satisfies_the_knowledge_layer_contract(self):
         manifests = load_knowledge_manifests()
-        self.assertEqual(len(manifests), 1)
-        manifest = manifests[0]
+        manifest = next(m for m in manifests if m.id == "knowledge:capability-contract")
         self.assertEqual(manifest.id, "knowledge:capability-contract")
         self.assertEqual(manifest.layer, "knowledge")
         self.assertEqual(manifest.track, "governance")
@@ -44,9 +43,9 @@ class KnowledgeContractTests(unittest.TestCase):
 
     def test_inventory_and_exact_lookup(self):
         inventory = knowledge_inventory()
-        self.assertEqual(inventory["total"], 1)
+        self.assertEqual(inventory["total"], 2)
         self.assertEqual(inventory["by_track"]["governance"], 1)
-        self.assertEqual(inventory["contract_compliant"], 1)
+        self.assertEqual(inventory["contract_compliant"], 2)
         record = get_knowledge("knowledge:capability-contract")
         self.assertIsNotNone(record)
         assert record is not None
@@ -57,6 +56,25 @@ class KnowledgeContractTests(unittest.TestCase):
         records = search_knowledge(query="capability metadata", limit=10)
         self.assertIn(
             "knowledge:capability-contract", {record["id"] for record in records}
+        )
+
+    def test_read_scope_facts_are_traceable_to_reviewed_sources(self):
+        pack = next(m for m in load_knowledge_manifests() if m.id == "knowledge:mcp-read-scope")
+        self.assertEqual(pack.track, "blue")
+        self.assertEqual(pack.authorization, "read-only")
+        self.assertEqual(pack.status, "review")
+        sources = {citation.path_or_url for citation in pack.source_citations}
+        self.assertEqual(len(sources), 2)
+        self.assertTrue(all(url.startswith("https://") for url in sources))
+        facts = load_knowledge_facts(pack)
+        self.assertEqual({fact["source"] for fact in facts.values()}, sources)
+        for fact in facts.values():
+            self.assertTrue(fact["applicability"])
+            self.assertTrue(fact["review_question"])
+        self.assertIs(facts["annotation_semantics"]["value"]["default"], False)
+        examples = facts["caller_scope"]["secmind_review_examples"]
+        self.assertEqual(
+            {case["expected"] for case in examples}, {"allow", "deny", "insufficient_evidence"}
         )
 
     def test_layer_must_be_knowledge(self):

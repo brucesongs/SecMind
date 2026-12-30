@@ -47,11 +47,12 @@ class VersionCompatibilityTests(unittest.TestCase):
 class DependencyResolutionTests(unittest.TestCase):
     def test_repository_graph_resolves_without_errors(self):
         report = dependency_report()
-        self.assertEqual(report.total_capabilities, 156)
+        self.assertEqual(report.total_capabilities, 157)
         self.assertEqual(report.total_dependencies, 42)
         self.assertTrue(report.ok)
         self.assertIn("skill:cloud-posture-hardening", report.resolved_order)
         self.assertIn("tool:skill-lint", report.resolved_order)
+        self.assertIn("knowledge:mcp-read-scope", report.resolved_order)
         self.assertIn("mcp:secmind-capability-registry", report.resolved_order)
 
     def test_missing_dependency_is_an_error(self):

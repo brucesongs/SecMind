@@ -167,15 +167,15 @@ Current state:
 - 19 skills have explicit contract-complete metadata.
 - 134 imported skills are marked as draft and contract-incomplete.
 - 1 Tool manifest is represented and executable through the read-only runner.
-- 1 Knowledge pack is represented.
-- The capability graph has 156 records and 42 dependency edges, with 0 errors and 78 review warnings.
+- 2 Knowledge packs are represented: internal capability rules and external read-scope guidance.
+- The capability graph has 157 records and 42 dependency edges, with 0 errors and 78 review warnings.
 - The MCP is read-only, deterministic, protected by tool and capability authorization, audited with a hash chain, and exposes dependency checks.
 
 See [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) and [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md).
 
 ## 8. Next Contract Milestones
 
-1. Add the first external-source Knowledge pack.
+1. Expand the external Knowledge coverage and recheck citations on source changes.
 2. Continue contract review for high-value imported skills.
 3. Extend the read-only Tool wrapper beyond the repository linter.
 4. Add operator-facing audit-chain verification and retention policy.

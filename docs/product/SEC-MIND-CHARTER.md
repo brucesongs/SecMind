@@ -132,7 +132,9 @@ The imported foundation is now augmented with five SecMind P0 defensive skills. 
 
 ## 9. Next Priority
 
-1. Add the first external-source Knowledge pack with confidence and freshness review
+The first external pack, `knowledge:mcp-read-scope`, is available for review via the registry.
+
+1. Extend external Knowledge coverage and revisit confidence and freshness when sources change
 2. Continue reviewing high-value imported skills in bounded batches
 3. Extend the read-only Tool wrapper without claiming OS sandbox isolation
 4. Add operator-facing audit-chain verification and retention policy

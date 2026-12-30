@@ -50,9 +50,9 @@ The capability record also carries the common base metadata:
 | Explicit contract-complete skills | 19 |
 | Legacy imported skills with derived draft contracts | 134 |
 | Validated Tool manifests | 1 |
-| Knowledge packs | 1 |
+| Knowledge packs | 2 |
 | MCP capabilities | 1 |
-| Total capability-graph records | 156 |
+| Total capability-graph records | 157 |
 
 The contract-complete skills are:
 
@@ -102,10 +102,10 @@ The MCP registry now returns contract metadata through `get_skill`, inventory st
 
 - 153 SKILL records
 - 1 validated Tool manifest
-- 1 Knowledge pack
+- 2 Knowledge packs
 - 1 built-in MCP capability
 
-The current graph has 156 records and 42 dependency edges. It has 0 errors and 78 review warnings; the warnings identify incomplete imported dependencies, approval-boundary composition, higher-risk dependencies, and unreviewed compatibility hints.
+The current graph has 157 records and 42 dependency edges. It has 0 errors and 78 review warnings; the warnings identify incomplete imported dependencies, approval-boundary composition, higher-risk dependencies, and unreviewed compatibility hints.
 
 It resolves dependency references into a deterministic load order and reports:
 

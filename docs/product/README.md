@@ -24,13 +24,13 @@
 | Red / Blue / Purple / Governance | 96 / 21 / 28 / 8 |
 | 契约完整技能 | 19 |
 | 导入但契约未复核技能 | 134 |
-| Knowledge 知识包 | 1 |
+| Knowledge 知识包 | 2 |
 | Tool 清单 | 1 |
-| 能力图节点 | 156 |
+| 能力图节点 | 157 |
 | MCP 工具 | 10 |
 
 首个 MCP Registry 已具备输入 / 输出 Schema、只读工具注解、MCP 工具允许列表、能力级允许列表、调用方标识、审计记录、JSONL 前向哈希链持久化和能力图兼容性检查。
 
-Knowledge 层当前提供 `knowledge:capability-contract`，内容为内部规范型结构化事实，不是外部研究证据。
+Knowledge 层提供内部规范包 `knowledge:capability-contract`，以及基于 MCP 规范和 OWASP 指南的防御知识包 `knowledge:mcp-read-scope`。后者帮助区分只读提示与实际可访问的数据范围，不代替部署环境的权限验证。
 
 Tools 层首个可执行工具为 `tool:skill-lint`。执行器只接受声明过的只读清单，进行参数校验并应用超时；它不提供操作系统级沙箱。

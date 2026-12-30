@@ -1,0 +1,49 @@
+{
+  "id": "knowledge:mcp-read-scope",
+  "name": "MCP read-only tools and data access scope",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.1.0a4",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Defensive guidance for distinguishing readOnlyHint from resource authorization and least privilege. No live permission checks.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "MCP Schema Reference 2025-11-25: ToolAnnotations",
+      "source_type": "external-specification",
+      "path_or_url": "https://modelcontextprotocol.io/specification/2025-11-25/schema#toolannotations",
+      "citation_strength": "strong"
+    },
+    {
+      "title": "OWASP LLM06:2025 Excessive Agency: Prevention and Mitigation Strategies",
+      "source_type": "external-guidance",
+      "path_or_url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/2_0_vulns/LLM06_ExcessiveAgency.html",
+      "citation_strength": "strong"
+    }
+  ],
+  "facts_file": "knowledge/packs/mcp-read-scope/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "MCP tool annotation reviews using the 2025-11-25 schema",
+    "Agent integrations reading scoped resources on behalf of users"
+  ],
+  "counterexamples": [
+    "A read-only account may still see records outside the intended project.",
+    "An omitted readOnlyHint is not evidence that a tool performs writes.",
+    "A denied request alone does not demonstrate that approved access still works."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/mcp-read-scope.json",
+    "PYTHONPATH=src python3 -m unittest tests.test_secmind_knowledge_contract tests.test_secmind_mcp_server"
+  ],
+  "limitations": [
+    "High confidence applies to the cited versions, not the configuration of any deployment. Recheck on source or protocol changes.",
+    "The review examples are SecMind guidance, not protocol requirements. This pack neither enforces permissions nor proves isolation."
+  ],
+  "contract_compliant": true
+}

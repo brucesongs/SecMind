@@ -97,20 +97,30 @@ A knowledge pack is publishable only when:
 6. Validation commands have been run.
 7. No secret values or local absolute paths are present.
 
-## 8. Current Seed Pack
+## 8. Current Packs
 
 - `knowledge:capability-contract`
 
 This pack encodes the SecMind capability layers, common metadata, status values, authorization modes, risk levels, composability rules, audit fields, and validation requirements. It is an internal normative knowledge pack, not external research.
 
 
+### External defensive guidance: `knowledge:mcp-read-scope`
+
+The pack associates each fact with a cited URL and an applicability boundary.
+It distinguishes MCP 2025-11-25 annotation semantics from OWASP LLM06:2025
+permission guidance. Its review questions and examples are SecMind interpretations,
+not certification criteria. The review date is the source access date, not a
+claim that these editions are the newest. Recheck when either source changes.
+
 ## 9. Current Implementation
 
 | Asset | Value |
 |---|---|
 | Typed contract | `src/secmind/knowledge_contract.py` |
-| Manifest | `knowledge/manifests/capability-contract.json` |
-| Facts | `knowledge/packs/capability-contract/facts.json` |
+| Internal manifest | `knowledge/manifests/capability-contract.json` |
+| Internal facts | `knowledge/packs/capability-contract/facts.json` |
+| External manifest | `knowledge/manifests/mcp-read-scope.json` |
+| External facts | `knowledge/packs/mcp-read-scope/facts.json` |
 | MCP tools | `knowledge_inventory`, `list_knowledge`, `get_knowledge`, `search_knowledge` |
 
 The seed pack is internal normative knowledge: it describes SecMind's own contract and therefore has high confidence only inside this repository. It is not evidence for external vulnerability, threat, or compliance claims.
