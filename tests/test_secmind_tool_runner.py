@@ -7,7 +7,7 @@ from secmind.tool_runner import (
     _build_command,
     _validate_arguments,
 )
-from secmind.tools_contract import load_tool_manifests
+from secmind.tools_contract import get_tool_manifest
 
 
 class ToolRunnerTests(unittest.TestCase):
@@ -28,12 +28,12 @@ class ToolRunnerTests(unittest.TestCase):
             ToolRunner().run("tool:not-present")
 
     def test_unknown_argument_is_rejected(self):
-        manifest = load_tool_manifests()[0]
+        manifest = get_tool_manifest("tool:skill-lint")
         with self.assertRaisesRegex(ToolRunnerError, "unknown arguments"):
             _validate_arguments(manifest, {"unexpected": True})
 
     def test_boolean_argument_does_not_take_a_value(self):
-        manifest = load_tool_manifests()[0]
+        manifest = get_tool_manifest("tool:skill-lint")
         command = _build_command(manifest, {"skill": "web-sqli", "json": True})
         self.assertIn("--skill", command)
         self.assertIn("web-sqli", command)
@@ -41,7 +41,7 @@ class ToolRunnerTests(unittest.TestCase):
         self.assertNotIn("True", command)
 
     def test_enumerated_argument_is_validated(self):
-        schema = dict(load_tool_manifests()[0].argument_contract)
+        schema = dict(get_tool_manifest("tool:skill-lint").argument_contract)
         schema["properties"] = dict(schema["properties"])
         schema["properties"]["skill"] = {
             **schema["properties"]["skill"],
@@ -67,7 +67,7 @@ class ToolRunnerTests(unittest.TestCase):
             _validate_arguments(manifest, {"limit": 11})
 
     def test_argument_type_is_validated(self):
-        manifest = load_tool_manifests()[0]
+        manifest = get_tool_manifest("tool:skill-lint")
         with self.assertRaisesRegex(ToolRunnerError, "skill must be a string"):
             _validate_arguments(manifest, {"skill": 12})
 

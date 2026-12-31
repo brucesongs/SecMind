@@ -1,0 +1,223 @@
+{
+  "id": "tool:mcp-permission-check",
+  "name": "SecMind MCP permission snapshot comparison",
+  "layer": "tool",
+  "track": "blue",
+  "version": "0.1.0a4",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Compare two sanitized pairs of exact SecMind MCP tool and capability allow-lists. No network, file or runtime inspection.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "executable": {
+    "name": "mcp-permission-check",
+    "command": "python3 -m secmind.permission_check",
+    "working_directory": "repository root",
+    "argument_contract": {
+      "type": "object",
+      "properties": {
+        "approved": {
+          "type": "object",
+          "properties": {
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(?:skill|tool|knowledge|mcp|layer):[a-z0-9][a-z0-9._-]{0,95}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "tools",
+            "capabilities"
+          ],
+          "additionalProperties": false
+        },
+        "configured": {
+          "type": "object",
+          "properties": {
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(?:skill|tool|knowledge|mcp|layer):[a-z0-9][a-z0-9._-]{0,95}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "tools",
+            "capabilities"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "approved",
+        "configured"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "environment": {
+    "runtime": "Python",
+    "runtime_version": ">=3.11,<4",
+    "package": "secmind 0.1.0a4",
+    "variables": [
+      {
+        "name": "PYTHONPATH",
+        "required": true,
+        "secret": false,
+        "example": "src"
+      }
+    ]
+  },
+  "scope": {
+    "allowed": [
+      "Compare two explicit snapshots in memory, using standard input or check_mcp_permissions"
+    ],
+    "denied": [
+      "No file paths, environment discovery, network calls, policy changes or wildcard expansion"
+    ]
+  },
+  "execution": {
+    "timeout_seconds": 5,
+    "retry_policy": "no-retry",
+    "side_effects": false
+  },
+  "output": {
+    "format": "JSON",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "match",
+            "mismatch",
+            "insufficient_evidence"
+          ]
+        },
+        "extra": {
+          "type": "object",
+          "properties": {
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(?:skill|tool|knowledge|mcp|layer):[a-z0-9][a-z0-9._-]{0,95}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "tools",
+            "capabilities"
+          ],
+          "additionalProperties": false
+        },
+        "missing": {
+          "type": "object",
+          "properties": {
+            "tools": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,63}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            },
+            "capabilities": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^(?:skill|tool|knowledge|mcp|layer):[a-z0-9][a-z0-9._-]{0,95}$"
+              },
+              "maxItems": 128,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "tools",
+            "capabilities"
+          ],
+          "additionalProperties": false
+        },
+        "scope": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "extra",
+        "missing",
+        "scope"
+      ],
+      "additionalProperties": false
+    },
+    "success_condition": "Exit 0 for a nonempty exact match; MCP returns a structured comparison verdict."
+  },
+  "failure": {
+    "modes": [
+      "invalid snapshot",
+      "mismatch",
+      "insufficient evidence"
+    ],
+    "exit_code_behavior": "0 match, 1 mismatch or insufficient evidence, 2 invalid input",
+    "diagnostics": "stdout for comparison; stderr for invalid input",
+    "partial_output": false
+  },
+  "safety": {
+    "authorization_boundary": "Explicit local stdin or MCP check_mcp_permissions with tool:mcp-permission-check. Not a run_tool subprocess.",
+    "rollback": "not required because the operation has no side effects",
+    "cleanup": "not required because no temporary state is created"
+  },
+  "compatibility": {
+    "secmind": ">=0.1.0a4",
+    "runtime": ">=3.11,<4"
+  },
+  "dependencies": [
+    "knowledge:mcp-read-scope"
+  ],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_permission_check",
+    "PYTHONPATH=src python3 -m secmind.tools_contract --manifest tools/manifests/mcp-permission-check.json"
+  ],
+  "limitations": [
+    "Use only exact allow-list snapshots from an approved, sanitized export. No glob patterns or default policy inference.",
+    "Set equality does not prove the baseline is correct, permissions are enforced or underlying records are isolated."
+  ],
+  "contract_compliant": true
+}

@@ -1,0 +1,20 @@
+{
+  "subject": {
+    "value": "Evaluate the artifact digest against the subject of verified provenance.",
+    "applicability": "Build provenance",
+    "source": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+    "review_question": "Was this exact candidate verified?"
+  },
+  "issuer": {
+    "value": "Check the signer and builder combination against an independently approved trust policy.",
+    "applicability": "Verifier trust configuration",
+    "source": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+    "review_question": "Was this builder approved for this package?"
+  },
+  "inputs": {
+    "value": "Compare the expected source, build type and external parameters with the verified statement.",
+    "applicability": "Package-specific expectations",
+    "source": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+    "review_question": "Which release policy covered the actual inputs?"
+  }
+}

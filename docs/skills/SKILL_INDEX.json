@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "generated_at": "2026-12-29T03:47:08+00:00",
+    "generated_at": "2026-12-31T01:05:28+00:00",
     "secmind_version": "0.1.0a4",
-    "total_skills": 153,
+    "total_skills": 157,
     "total_domains": 23,
     "skill_version": "0.2.0.2",
     "source": "regenerated from skills/ frontmatter by validation/gen-skill-handbook.py"
@@ -74,6 +74,8 @@
       "database-attack"
     ],
     "defense-detection": [
+      "agent-identity-isolation",
+      "agent-memory-isolation",
       "agentic-offensive-framework-detection",
       "api-abuse-detection",
       "cloud-posture-hardening",
@@ -81,7 +83,9 @@
       "detection-engineering",
       "identity-governance-hardening",
       "logging-monitoring",
+      "mcp-tool-access-review",
       "network-detection-engineering",
+      "software-supply-chain-governance",
       "threat-hunting",
       "web-appsec-hardening"
     ],
@@ -334,6 +338,50 @@
       "has_detection": true,
       "has_evasion": true
     },
+    "agent-identity-isolation": {
+      "name": "agent-identity-isolation",
+      "description": "Review user delegation, workload identity boundaries and privilege lifetime for a scoped agent task.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a4",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "This profile is for user-delegated work. Unattended service identities need their own policy. Display names do not authenticate a caller.",
+          "Requires sanitized reports from the approved scope; this is not a live assessment."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill agent-identity-isolation",
+          "python3 validation/validate-payloads.py --skill agent-identity-isolation",
+          "python3 validation/validate-testcases.py --skill agent-identity-isolation",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:mcp-read-scope"
+        ],
+        "contract_compliant": true
+      }
+    },
     "agent-memory-context-poisoning": {
       "name": "agent-memory-context-poisoning",
       "description": "Authorized testing of AI agent persistent memory and context poisoning — covering long-term memory writes, RAG retrieval poisoning, cross-session contamination, memory isolation, user-context crosstalk, indirect prompt injection through retrieved documents, and retrieval-result injection in agentic systems.",
@@ -362,6 +410,50 @@
       "has_defense_perspective": true,
       "has_detection": true,
       "has_evasion": true
+    },
+    "agent-memory-isolation": {
+      "name": "agent-memory-isolation",
+      "description": "Review user, tenant and session separation across memory stores, retrieval, summaries, caches and final context.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a4",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Scoped to private memory, not intentionally shared corpora. A clean answer alone cannot establish that retrieved context was clean.",
+          "Requires sanitized reports from the approved scope; this is not a live assessment."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill agent-memory-isolation",
+          "python3 validation/validate-payloads.py --skill agent-memory-isolation",
+          "python3 validation/validate-testcases.py --skill agent-memory-isolation",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:agent-memory-boundaries"
+        ],
+        "contract_compliant": true
+      }
     },
     "agentic-attack-forensics": {
       "name": "agentic-attack-forensics",
@@ -3067,6 +3159,50 @@
       "has_detection": false,
       "has_evasion": false
     },
+    "mcp-tool-access-review": {
+      "name": "mcp-tool-access-review",
+      "description": "Check whether an MCP document reader is restricted to the approved operations and project data, independently of readOnlyHint.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a4",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "A read-only annotation alone says nothing about which records are visible. This review cannot inspect the remote service.",
+          "Requires sanitized reports from the approved scope; this is not a live assessment."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill mcp-tool-access-review",
+          "python3 validation/validate-payloads.py --skill mcp-tool-access-review",
+          "python3 validation/validate-testcases.py --skill mcp-tool-access-review",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:mcp-read-scope"
+        ],
+        "contract_compliant": true
+      }
+    },
     "mobile-app-instrumentation": {
       "name": "mobile-app-instrumentation",
       "description": "Dynamic instrumentation of iOS/Android apps via Frida, Objection, r2frida, and Introspy; runtime SSL pinning bypass, jailbreak/root detection bypass, native library hooking, and runtime secrets extraction.",
@@ -4319,6 +4455,50 @@
       "has_defense_perspective": true,
       "has_detection": true,
       "has_evasion": true
+    },
+    "software-supply-chain-governance": {
+      "name": "software-supply-chain-governance",
+      "description": "Review a release candidate against an approved component inventory, independent provenance verification and promotion policy.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.1.0a4",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Review existing trusted verifier reports only. This does not validate signatures itself, certify SLSA levels or establish software safety.",
+          "Requires sanitized reports from the approved scope; this is not a live assessment."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill software-supply-chain-governance",
+          "python3 validation/validate-payloads.py --skill software-supply-chain-governance",
+          "python3 validation/validate-testcases.py --skill software-supply-chain-governance",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:release-provenance"
+        ],
+        "contract_compliant": true
+      }
     },
     "steganography": {
       "name": "steganography",

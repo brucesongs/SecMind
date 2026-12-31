@@ -6,7 +6,7 @@ import argparse
 import json
 import re
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
@@ -114,8 +114,34 @@ class SourceCitation:
     path_or_url: str
     citation_strength: str
 
-    def to_dict(self) -> dict[str, str]:
+    reviewed_on: str | None = None
+    review_days: int | None = None
+
+    def __post_init__(self) -> None:
+        if self.reviewed_on is None and self.review_days is None:
+            return  # legacy source: explicitly reported as untracked
+        if not isinstance(self.reviewed_on, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}", self.reviewed_on
+        ):
+            raise KnowledgeContractError("source reviewed_on must be YYYY-MM-DD")
+        _validate_date(self.reviewed_on, "source reviewed_on")
+        if type(self.review_days) is not int or not 1 <= self.review_days <= 365:
+            raise KnowledgeContractError(
+                "source review_days must be an integer from 1 to 365"
+            )
+        if date.fromisoformat(self.reviewed_on) > date.max - timedelta(
+            days=self.review_days
+        ):
+            raise KnowledgeContractError("source review date overflow")
+
+    def to_dict(self) -> dict[str, Any]:
+        schedule = (
+            {}
+            if self.reviewed_on is None
+            else {"reviewed_on": self.reviewed_on, "review_days": self.review_days}
+        )
         return {
+            **schedule,
             "title": self.title,
             "source_type": self.source_type,
             "path_or_url": self.path_or_url,
@@ -202,6 +228,8 @@ class KnowledgeContract:
             _validate_source_path(path_or_url)
             citations.append(
                 SourceCitation(
+                    reviewed_on=item.get("reviewed_on"),
+                    review_days=item.get("review_days"),
                     title=_require_text(item.get("title"), "source citation title"),
                     source_type=_require_text(
                         item.get("source_type"), "source citation source_type"
@@ -401,6 +429,45 @@ def get_knowledge(
         if manifest.id == normalized:
             return manifest.to_dict()
     return None
+
+
+def source_freshness(
+    manifest: KnowledgeContract, *, today: date | None = None
+) -> dict[str, Any]:
+    """Calculate independent review deadlines. No remote fetch or automatic renewal."""
+    day = today or datetime.now(timezone.utc).date()
+    rows = []
+    for source in manifest.source_citations:
+        due = None
+        status = "untracked"
+        if source.reviewed_on is not None and source.review_days is not None:
+            reviewed = date.fromisoformat(source.reviewed_on)
+            due = reviewed + timedelta(days=source.review_days)
+            if reviewed > day:
+                status = "future_review"
+            elif day >= due:
+                status = "review_due"
+            else:
+                status = "within_window"
+        rows.append(
+            {
+                "source": source.path_or_url,
+                "reviewed_on": source.reviewed_on,
+                "review_days": source.review_days,
+                "due_on": due.isoformat() if due else None,
+                "status": status,
+            }
+        )
+    return {
+        "id": manifest.id,
+        "as_of_utc": day.isoformat(),
+        "owner": manifest.owner,
+        "next_review_on": min(
+            (row["due_on"] for row in rows if row["due_on"]), default=None
+        ),
+        "needs_review": any(row["status"] != "within_window" for row in rows),
+        "sources": rows,
+    }
 
 
 def main() -> None:

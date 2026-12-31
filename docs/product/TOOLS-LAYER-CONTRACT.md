@@ -154,3 +154,7 @@ The current runner assumes a repository checkout. Packaging the root-level `tool
 ### Runner Boundary
 
 This is a controlled read-only wrapper, not an OS sandbox. It is appropriate for the repository-local skill linter. Higher-risk external tools require a separate isolation design, operator approval, scope binding, and rollback evidence before they can be admitted.
+
+## MCP permission snapshot comparison
+
+`tool:mcp-permission-check` compares declared sets in memory, using `check_mcp_permissions` or local JSON on stdin. It is not a subprocess target for `run_tool`. See the [review guide](DEFENSE-REVIEWS.md) for its inputs, decisions and limitations.

@@ -4,6 +4,11 @@ Older kali-claw and pre-reposition history remains available in Git history. Thi
 
 ## Unreleased
 
+- Add four read-only blue skills covering MCP data scope, delegated identity, memory isolation and release governance. `review_controls` evaluates sanitized observations against the selected profile.
+- Add `tool:mcp-permission-check` for offline exact policy comparisons via stdin or `check_mcp_permissions`. Subprocess execution stays limited to the existing skill linter.
+- Add memory and release provenance knowledge packs. `knowledge_freshness` and `get_knowledge` report per-source UTC deadlines; missing schedules require review.
+- Add the three MCP operations to the default registry. Operators using explicit allow-lists must grant the new operations and corresponding capability IDs separately.
+
 - Add `knowledge:mcp-read-scope`, a blue-team Knowledge pack on the difference between read-only annotations and effective data access. Includes scoped MCP and OWASP references, review questions and examples for missing evidence.
 - Cover discovery, authorized retrieval, denial and audit attribution through the existing MCP registry.
 

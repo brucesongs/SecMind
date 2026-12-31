@@ -46,13 +46,13 @@ The capability record also carries the common base metadata:
 
 | Metric | Count |
 |---|---:|
-| Total skills | 153 |
-| Explicit contract-complete skills | 19 |
+| Total skills | 157 |
+| Explicit contract-complete skills | 23 |
 | Legacy imported skills with derived draft contracts | 134 |
-| Validated Tool manifests | 1 |
-| Knowledge packs | 2 |
+| Validated Tool manifests | 2 |
+| Knowledge packs | 4 |
 | MCP capabilities | 1 |
-| Total capability-graph records | 157 |
+| Total capability-graph records | 164 |
 
 The contract-complete skills are:
 
@@ -75,8 +75,14 @@ The contract-complete skills are:
 - `ad-cs-abuse`
 - `identity-provider-attack`
 - `pam-privilege-attack`
+- `mcp-tool-access-review`
+- `agent-identity-isolation`
+- `agent-memory-isolation`
+- `software-supply-chain-governance`
 
-The first five are defensive P0 skills. The next four cover cloud, container, agent-plugin integrity, and Kubernetes attack paths. The final ten are the second review batch: they are direct dependencies of the P0 defensive skills, so reviewing them reduces real dependency warnings instead of randomly sampling the corpus.
+The first five are defensive P0 skills. The next four cover cloud, container, agent-plugin integrity, and Kubernetes attack paths. The next ten are the second review batch: they are direct dependencies of the P0 defensive skills, so reviewing them reduces real dependency warnings instead of randomly sampling the corpus.
+
+The last four are defensive workflows using `review_controls` with separate permissions for their knowledge sources.
 
 Legacy imported skills are not silently marked compliant. They receive a deterministic draft contract and an explicit limitation stating that their full contract metadata has not yet been reviewed.
 
@@ -100,12 +106,12 @@ The MCP registry now returns contract metadata through `get_skill`, inventory st
 
 `src/secmind/dependency_resolution.py` builds a local capability graph from:
 
-- 153 SKILL records
-- 1 validated Tool manifest
-- 2 Knowledge packs
+- 157 SKILL records
+- 2 validated Tool manifests
+- 4 Knowledge packs
 - 1 built-in MCP capability
 
-The current graph has 157 records and 42 dependency edges. It has 0 errors and 78 review warnings; the warnings identify incomplete imported dependencies, approval-boundary composition, higher-risk dependencies, and unreviewed compatibility hints.
+The current graph has 164 records and 47 dependency edges. It has 0 errors and 78 review warnings; the warnings identify incomplete imported dependencies, approval-boundary composition, higher-risk dependencies, and unreviewed compatibility hints.
 
 It resolves dependency references into a deterministic load order and reports:
 
@@ -126,7 +132,7 @@ The resolver does not install packages, fetch remote metadata, or prove runtime 
 
 ## 7. Limitations
 
-1. Only one Tool manifest exists; the Tools layer is not yet a broad tool registry.
+1. Two Tool manifests exist; the Tools layer is not yet a broad tool registry.
 2. The Tool wrapper executes only the repository-local `tool:skill-lint` manifest and does not provide an OS-level sandbox.
 3. Dependency resolution checks references, cycles, contract state, and version compatibility; it does not install packages or verify artifact provenance.
 4. Legacy skills still need individual contract and execution review.

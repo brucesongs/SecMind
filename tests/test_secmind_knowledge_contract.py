@@ -43,9 +43,9 @@ class KnowledgeContractTests(unittest.TestCase):
 
     def test_inventory_and_exact_lookup(self):
         inventory = knowledge_inventory()
-        self.assertEqual(inventory["total"], 2)
+        self.assertEqual(inventory["total"], 4)
         self.assertEqual(inventory["by_track"]["governance"], 1)
-        self.assertEqual(inventory["contract_compliant"], 2)
+        self.assertEqual(inventory["contract_compliant"], 4)
         record = get_knowledge("knowledge:capability-contract")
         self.assertIsNotNone(record)
         assert record is not None

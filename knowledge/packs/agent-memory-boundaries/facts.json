@@ -1,0 +1,20 @@
+{
+  "partitioning": {
+    "value": "Separate private memory by user and session; scope both writes and reads.",
+    "applicability": "Private memory stores",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+    "review_question": "Can the owner show separate retrieval decisions at both boundaries?"
+  },
+  "lifetime": {
+    "value": "Limit how long sensitive context is retained.",
+    "applicability": "Retained agent memory",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+    "review_question": "Are generated summaries and caches covered by the same expiry decision?"
+  },
+  "context_scope": {
+    "value": "Load only context needed for the active task.",
+    "applicability": "Context assembly",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+    "review_question": "Does the approved retrieval set match the actual task context?"
+  }
+}

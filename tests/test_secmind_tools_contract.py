@@ -15,8 +15,8 @@ SEED_MANIFEST = Path(__file__).resolve().parents[1] / "tools" / "manifests" / "s
 class ToolsContractTests(unittest.TestCase):
     def test_seed_manifest_satisfies_the_tools_layer_contract(self):
         manifests = load_tool_manifests()
-        self.assertEqual(len(manifests), 1)
-        manifest = manifests[0]
+        self.assertEqual(len(manifests), 2)
+        manifest = next(m for m in manifests if m.id == "tool:skill-lint")
         self.assertEqual(manifest.id, "tool:skill-lint")
         self.assertEqual(manifest.layer, "tool")
         self.assertEqual(manifest.track, "governance")

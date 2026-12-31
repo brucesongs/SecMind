@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import uuid
 from typing import Any, Mapping
@@ -23,6 +24,7 @@ from .capability_registry import (
     get_capability,
     search_capabilities,
 )
+from .defense_reviews import PROFILES, review_controls
 from .dependency_resolution import dependency_report
 from .knowledge_contract import (
     KnowledgeContract,
@@ -30,7 +32,9 @@ from .knowledge_contract import (
     knowledge_inventory,
     load_knowledge_facts,
     search_knowledge,
+    source_freshness,
 )
+from .permission_check import INPUT_SCHEMA, OUTPUT_SCHEMA, check_permissions
 from .tool_runner import ToolRunner
 from .mcp_security import (
     AuditLog,
@@ -47,7 +51,104 @@ CAPABILITY_ID = "mcp:secmind-capability-registry"
 DEFAULT_CALLER_ID = "local-agent"
 
 
+_REVIEW_OPS = ("review_controls", "check_mcp_permissions", "knowledge_freshness")
 _TOOLS: list[dict[str, Any]] = [
+    {
+        "name": "check_mcp_permissions",
+        "description": "Compare sanitized exact approved and configured allow-lists; no live execution.",
+        "inputSchema": INPUT_SCHEMA,
+        "outputSchema": OUTPUT_SCHEMA,
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    {
+        "name": "knowledge_freshness",
+        "description": "Report per-source review deadlines as of the server UTC date. Does not contact the publisher.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {"id": {"type": "string", "minLength": 1}},
+            "required": ["id"],
+            "additionalProperties": False,
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string"},
+                "as_of_utc": {"type": "string"},
+                "owner": {"type": "string"},
+                "next_review_on": {"type": ["string", "null"]},
+                "needs_review": {"type": "boolean"},
+                "sources": {"type": "array", "items": {"type": "object"}},
+            },
+            "required": [
+                "id",
+                "as_of_utc",
+                "owner",
+                "next_review_on",
+                "needs_review",
+                "sources",
+            ],
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
+    {
+        "name": "review_controls",
+        "description": "Assess supplied labels or per-check signal codes for a blue review. Send empty observations for criteria. No live action.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "enum": list(PROFILES)},
+                "observations": {
+                    "type": "object",
+                    "additionalProperties": {"type": "string", "maxLength": 64},
+                },
+            },
+            "required": ["name", "observations"],
+            "additionalProperties": False,
+        },
+        "outputSchema": {
+            "type": "object",
+            "properties": {
+                "id": {"type": "string"},
+                "status": {"enum": ["pass", "fail", "insufficient_evidence"]},
+                "failed": {"type": "array", "items": {"type": "string"}},
+                "missing": {"type": "array", "items": {"type": "string"}},
+                "criteria": {"type": "object"},
+                "signals": {"type": "object"},
+                "owner": {"type": "string"},
+                "scope": {"type": "string"},
+                "next_step": {"type": "string"},
+            },
+            "required": [
+                "id",
+                "status",
+                "failed",
+                "missing",
+                "criteria",
+                "signals",
+                "owner",
+                "scope",
+                "next_step",
+            ],
+            "additionalProperties": False,
+        },
+        "annotations": {
+            "readOnlyHint": True,
+            "destructiveHint": False,
+            "idempotentHint": True,
+            "openWorldHint": False,
+        },
+    },
     {
         "name": "capability_inventory",
         "description": "Return SecMind capability totals by Red/Blue/Purple/Governance track and domain.",
@@ -242,7 +343,7 @@ _TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "get_knowledge",
-        "description": "Return one SecMind Knowledge pack and its structured facts by exact ID.",
+        "description": "Return a Knowledge pack, structured facts and source review deadlines by exact ID.",
         "inputSchema": {
             "type": "object",
             "properties": {"id": {"type": "string", "minLength": 1}},
@@ -255,8 +356,9 @@ _TOOLS: list[dict[str, Any]] = [
                 "id": {"type": "string"},
                 "layer": {"type": "string"},
                 "facts": {"type": "object"},
+                "freshness": {"type": "object"},
             },
-            "required": ["id", "layer", "facts"],
+            "required": ["id", "layer", "facts", "freshness"],
             "additionalProperties": True,
         },
         "annotations": {
@@ -445,6 +547,11 @@ def _invoke_tool(
     arguments: Mapping[str, Any],
     capability_policy: CapabilityAuthorizationPolicy | None = None,
 ) -> tuple[Any, str]:
+    if tool_name == "review_controls":
+        try:
+            return review_controls(arguments["name"], arguments["observations"]), "ok"
+        except (OSError, ValueError, KeyError) as exc:
+            raise MCPError("invalid review observations or unavailable profile") from exc
     if tool_name == "capability_inventory":
         inventory = capability_inventory()
         payload = {
@@ -488,14 +595,28 @@ def _invoke_tool(
         limit = int(arguments.get("limit", 50))
         return search_knowledge(track=track, limit=limit), "ok"
 
-    if tool_name == "get_knowledge":
+    if tool_name == "check_mcp_permissions":
+        try:
+            return check_permissions(**arguments), "ok"
+        except ValueError as exc:
+            raise MCPError(str(exc)) from exc
+    if tool_name in {"get_knowledge", "knowledge_freshness"}:
         knowledge_id = str(arguments.get("id", ""))
-        payload = get_knowledge(knowledge_id)
+        try:
+            payload = get_knowledge(knowledge_id)
+        except ValueError as exc:
+            raise MCPError("knowledge manifest unavailable or invalid") from exc
         if payload is None:
             return {"error": f"knowledge not found: {knowledge_id}"}, "not_found"
         manifest = KnowledgeContract.from_mapping(payload)
-        facts = load_knowledge_facts(manifest)
-        return {**payload, "facts": facts}, "ok"
+        freshness = source_freshness(manifest)
+        if tool_name == "knowledge_freshness":
+            return freshness, "ok"
+        try:
+            facts = load_knowledge_facts(manifest)
+        except ValueError as exc:
+            raise MCPError("knowledge facts unavailable or invalid") from exc
+        return {**payload, "facts": facts, "freshness": freshness}, "ok"
 
     if tool_name == "search_knowledge":
         query = str(arguments.get("query", ""))
@@ -640,9 +761,36 @@ def _call_tool(
         )
         raise MCPError(error)
     tool_args = raw_tool_args
+    # Preserve attribution without retaining evidence labels or policy contents.
+    audit_args = (
+        {}
+        if tool_name in {"check_mcp_permissions", "knowledge_freshness"}
+        else tool_args
+    )
+    if tool_name == "review_controls":
+        audit_args = {
+            "name": tool_args.get("name") if tool_args.get("name") in PROFILES else None
+        }
 
-    target_capability_ids = target_capabilities_for_tool(tool_name, tool_args)
+    target_capability_ids = target_capabilities_for_tool(
+        tool_name, audit_args if tool_name == "review_controls" else tool_args
+    )
     try:
+        if tool_name == "review_controls":
+            if set(tool_args) != {"name", "observations"}:
+                raise MCPError("invalid review arguments")
+        if tool_name == "knowledge_freshness" and (
+            set(tool_args) != {"id"}
+            or not isinstance(tool_args["id"], str)
+            or not re.fullmatch(r"knowledge:[a-z0-9][a-z0-9._-]{0,95}", tool_args["id"])
+        ):
+            target_capability_ids = ()
+            raise MCPError("expected only a knowledge ID")
+        if tool_name == "check_mcp_permissions" and set(tool_args) != {
+            "approved",
+            "configured",
+        }:
+            raise MCPError("invalid permission arguments")
         _validate_arguments(tool, tool_args)
         selected_capability_policy = (
             capability_policy or CapabilityAuthorizationPolicy.from_environment()
@@ -661,7 +809,7 @@ def _call_tool(
                 capability_id=CAPABILITY_ID,
                 capability_version=SERVER_VERSION,
                 tool_name=tool_name,
-                input_arguments=tool_args,
+                input_arguments=audit_args,
                 authorization_decision="allow" if decision.allowed else "deny",
                 authorization_reason=decision.reason,
                 started_at=started_at,
@@ -685,7 +833,7 @@ def _call_tool(
                 capability_id=CAPABILITY_ID,
                 capability_version=SERVER_VERSION,
                 tool_name=tool_name,
-                input_arguments=tool_args,
+                input_arguments=audit_args,
                 authorization_decision="deny",
                 authorization_reason="capability authorization policy configuration is invalid",
                 started_at=started_at,
@@ -719,6 +867,8 @@ def _call_tool(
             "content": _text_content(payload),
             "isError": is_error,
         }
+        if (tool_name in _REVIEW_OPS or tool_name == "get_knowledge") and not is_error:
+            result["structuredContent"] = payload
         error = None if status == "ok" else str(payload.get("error", status))
     except MCPError as exc:
         status = "denied" if isinstance(exc, MCPPermissionError) else "error"
@@ -738,7 +888,7 @@ def _call_tool(
             capability_id=CAPABILITY_ID,
             capability_version=SERVER_VERSION,
             tool_name=tool_name,
-            input_arguments=tool_args,
+            input_arguments=audit_args,
             authorization_decision="allow" if authorization_allowed else "deny",
             authorization_reason=authorization_reason,
             started_at=started_at,

@@ -147,6 +147,8 @@ class ToolRunner:
         self.authorization_policy = authorization_policy
 
     def _get_manifest(self, tool_id: str) -> ToolContract:
+        if tool_id != "tool:skill-lint":
+            raise ToolRunnerError(f"unknown tool: {tool_id} (not approved for subprocess execution)")
         manifests = load_tool_manifests(self.root / "tools" / "manifests")
         for manifest in manifests:
             if manifest.id == tool_id:

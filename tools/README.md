@@ -18,3 +18,7 @@ tools/manifests/*.json    Machine-readable tool contracts
 6. Side-effecting tools require rollback or cleanup behavior.
 
 The first executable wrapper is `tool:skill-lint`. It is read-only and repository-local; the runner is not an OS sandbox.
+
+## MCP permission snapshot comparison
+
+`tool:mcp-permission-check` compares declared sets in memory, using `check_mcp_permissions` or local JSON on stdin. It is not a subprocess target for `run_tool`. See the [review guide](../docs/product/DEFENSE-REVIEWS.md) for its inputs, decisions and limitations.

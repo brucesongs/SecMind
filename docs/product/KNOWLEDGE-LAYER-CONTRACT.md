@@ -112,6 +112,10 @@ permission guidance. Its review questions and examples are SecMind interpretatio
 not certification criteria. The review date is the source access date, not a
 claim that these editions are the newest. Recheck when either source changes.
 
+### Additional defensive packs and freshness
+
+`knowledge:agent-memory-boundaries` and `knowledge:release-provenance` contain scoped OWASP and SLSA guidance, respectively. All four bundled packs schedule every cited source separately. See [the review guide](DEFENSE-REVIEWS.md) for the UTC deadline and re-review policy. This checks time, not publisher content.
+
 ## 9. Current Implementation
 
 | Asset | Value |
@@ -121,7 +125,7 @@ claim that these editions are the newest. Recheck when either source changes.
 | Internal facts | `knowledge/packs/capability-contract/facts.json` |
 | External manifest | `knowledge/manifests/mcp-read-scope.json` |
 | External facts | `knowledge/packs/mcp-read-scope/facts.json` |
-| MCP tools | `knowledge_inventory`, `list_knowledge`, `get_knowledge`, `search_knowledge` |
+| MCP tools | `knowledge_inventory`, `list_knowledge`, `get_knowledge`, `search_knowledge`, `knowledge_freshness` |
 
 The seed pack is internal normative knowledge: it describes SecMind's own contract and therefore has high confidence only inside this repository. It is not evidence for external vulnerability, threat, or compliance claims.
 

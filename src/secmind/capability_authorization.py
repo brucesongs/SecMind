@@ -11,6 +11,8 @@ from dataclasses import dataclass
 from fnmatch import fnmatchcase
 from typing import Any, Iterable, Mapping
 
+from .permission_check import TOOL_ID as PERMISSION_CHECK_ID
+
 
 DEFAULT_ALLOWED_PATTERNS = frozenset({"*"})
 MCP_REGISTRY_CAPABILITY_ID = "mcp:secmind-capability-registry"
@@ -102,12 +104,16 @@ def target_capabilities_for_tool(
     """Map an MCP operation and arguments to concrete capability IDs."""
 
     args = dict(arguments or {})
-    if tool_name == "get_skill":
+    if tool_name == "review_controls" and not isinstance(args.get("name"), str):
+        return ()
+    if tool_name in {"get_skill", "review_controls"}:
         name = str(args.get("name", "")).strip()
         return (f"skill:{name}",) if name else ()
     if tool_name in {"list_skills", "search_skills"}:
         return ("layer:skill",)
-    if tool_name == "get_knowledge":
+    if tool_name == "check_mcp_permissions":
+        return (PERMISSION_CHECK_ID,)
+    if tool_name in {"get_knowledge", "knowledge_freshness"}:
         knowledge_id = str(args.get("id", "")).strip()
         return (knowledge_id,) if knowledge_id else ()
     if tool_name in {"list_knowledge", "search_knowledge"}:

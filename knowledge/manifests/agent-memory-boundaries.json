@@ -1,0 +1,43 @@
+{
+  "id": "knowledge:agent-memory-boundaries",
+  "name": "Private agent memory boundaries",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.1.0a4",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Review of private user and session memory, context retrieval and retention.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "OWASP AI Agent Security Cheat Sheet: Memory & Context Security",
+      "source_type": "external-guidance",
+      "path_or_url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+      "citation_strength": "strong",
+      "reviewed_on": "2026-12-31",
+      "review_days": 30
+    }
+  ],
+  "facts_file": "knowledge/packs/agent-memory-boundaries/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "Review of private user and session memory, context retrieval and retention."
+  ],
+  "counterexamples": [
+    "Shared reference data can have a different approved visibility policy.",
+    "A response containing no private text does not establish retrieval isolation."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/agent-memory-boundaries.json"
+  ],
+  "limitations": [
+    "Review questions are local interpretations; no store is queried.",
+    "Retention periods and backup requirements are deployment-specific."
+  ],
+  "contract_compliant": true
+}

@@ -1,6 +1,6 @@
 # SecMind SKILL 使用手册
 
-> **版本**: 0.1.0a4 | **生成日期**: 2026-12-29 | **SKILL 总数**: 153 / **域数**: 23
+> **版本**: 0.1.0a4 | **生成日期**: 2026-12-31 | **SKILL 总数**: 157 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 ---
@@ -14,7 +14,7 @@
 - [cloud-container](#cloud-container) (11 个 SKILL)
 - [crypto-attack](#crypto-attack) (4 个 SKILL)
 - [data-attack](#data-attack) (4 个 SKILL)
-- [defense-detection](#defense-detection) (10 个 SKILL)
+- [defense-detection](#defense-detection) (14 个 SKILL)
 - [exploit-development](#exploit-development) (6 个 SKILL)
 - [fintech-blockchain](#fintech-blockchain) (4 个 SKILL)
 - [forensics](#forensics) (4 个 SKILL)
@@ -661,6 +661,30 @@
 
 ## defense-detection
 
+### agent-identity-isolation
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Review user delegation, workload identity boundaries and privilege lifetime for a scoped agent task.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
+
+---
+
+### agent-memory-isolation
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Review user, tenant and session separation across memory stores, retrieval, summaries, caches and final context.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
+
+---
+
 ### agentic-offensive-framework-detection
 
 **版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1595-Active Scanning, T1526-Cloud Service Discovery, T1078-Valid Accounts, T1059-Command and Scripting Interpreter | reviewed 2026-12-25
@@ -745,6 +769,18 @@
 
 ---
 
+### mcp-tool-access-review
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Check whether an MCP document reader is restricted to the approved operations and project data, independently of readOnlyHint.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
+
+---
+
 ### network-detection-engineering
 
 **版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1046 Network Service Discovery; T1021 Remote Services; T1071 Application Layer Protocol; T1090 Proxy; T1133 External Remote Services | reviewed 2026-12-29
@@ -754,6 +790,18 @@
 **Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
 
 **文件** (4): SKILL.md, guides/sensor-and-zone-model.md, payloads.md, test-cases.md
+
+---
+
+### software-supply-chain-governance
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Review a release candidate against an approved component inventory, independent provenance verification and promotion policy.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
 
 ---
 

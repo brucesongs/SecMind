@@ -1,0 +1,21 @@
+{
+  "checks": {
+    "inventory": "Match selected package identity, resolved dependency versions and source to the approved lockfile and change record. Reconcile each deviation.",
+    "subject_match": "Confirm the trusted verifier bound the provenance subject to the exact candidate digest, not merely a version label.",
+    "trusted_builder": "Require a successful independent verification of the envelope signature, provenance type and signer-builder pair against maintained trust policy. Missing verifier output is unknown.",
+    "build_inputs": "Compare the canonical source, build type and external build parameters to release expectations. Reject unexplained inputs.",
+    "release_gate": "Check the approved fixture passed and a mismatched fixture was held by the promotion gate; an advisory-only report is not enforcement."
+  },
+  "owner": "Release engineering and dependency owners",
+  "response": "Recommend holding promotion, obtaining a corrected inventory and independent verifier verdict, and retaining the last approved artifact pending a new review.",
+  "sources": [
+    "https://slsa.dev/spec/v1.2/verifying-artifacts"
+  ],
+  "signals": {
+    "subject_match": {
+      "verified_digest_match": "pass",
+      "different_digest": "fail",
+      "no_verifier_report": "unknown"
+    }
+  }
+}

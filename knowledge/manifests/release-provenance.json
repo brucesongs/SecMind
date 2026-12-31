@@ -1,0 +1,43 @@
+{
+  "id": "knowledge:release-provenance",
+  "name": "Release provenance review",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.1.0a4",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Review of trusted verification reports for artifacts with SLSA build provenance.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "SLSA v1.2: Verifying artifacts",
+      "source_type": "external-guidance",
+      "path_or_url": "https://slsa.dev/spec/v1.2/verifying-artifacts",
+      "citation_strength": "strong",
+      "reviewed_on": "2026-12-31",
+      "review_days": 90
+    }
+  ],
+  "facts_file": "knowledge/packs/release-provenance/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "Review of trusted verification reports for artifacts with SLSA build provenance."
+  ],
+  "counterexamples": [
+    "A matching version label alone does not bind a report to an artifact.",
+    "Verification of one build is not a decision about all its dependencies."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/release-provenance.json"
+  ],
+  "limitations": [
+    "No signature verification or build execution.",
+    "Inventory, release holds and paired test examples are local controls, not a SLSA level assignment."
+  ],
+  "contract_compliant": true
+}

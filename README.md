@@ -19,14 +19,14 @@ SecMind is not another general-purpose agent or standalone security workbench. I
 | Metric | Value |
 |---|---:|
 | Project version | 0.1.0a4 |
-| Skills | 153 |
-| Red / Blue / Purple / Governance | 96 / 21 / 28 / 8 |
-| Contract-complete skills | 19 |
+| Skills | 157 |
+| Red / Blue / Purple / Governance | 96 / 25 / 28 / 8 |
+| Contract-complete skills | 23 |
 | Imported skills still needing contract review | 134 |
-| Knowledge packs | 2 |
-| Validated Tool manifests | 1 |
-| Capability-graph records | 157 |
-| MCP tools | 10 |
+| Knowledge packs | 4 |
+| Validated Tool manifests | 2 |
+| Capability-graph records | 164 |
+| MCP tools | 13 |
 
 Contract-complete defensive skills:
 
@@ -35,6 +35,10 @@ Contract-complete defensive skills:
 - `network-detection-engineering`
 - `identity-governance-hardening`
 - `cloud-posture-hardening`
+- `mcp-tool-access-review`
+- `agent-identity-isolation`
+- `agent-memory-isolation`
+- `software-supply-chain-governance`
 
 Reviewed high-value imports:
 
@@ -60,7 +64,7 @@ The remaining imported skills are intentionally marked `draft` and contract-inco
 ```text
 docs/product/   SecMind product and capability contracts
 docs/skills/    Generated skill index, handbook, and domain matrix
-skills/         153 security skills
+skills/         157 security skills
 knowledge/      Knowledge manifests and structured fact packs
 tools/          Machine-readable Tool layer manifests
 src/secmind/    Capability contracts, registry, runner, resolver, and MCP server
@@ -87,6 +91,9 @@ Exposed tools:
 - `get_knowledge`
 - `search_knowledge`
 - `run_tool`
+- `review_controls`
+- `check_mcp_permissions`
+- `knowledge_freshness`
 
 The MCP tool allow-list remains the outer boundary. A second capability-level policy restricts the concrete skill, knowledge pack, tool, or registry operation selected by a call:
 
@@ -102,6 +109,11 @@ Listing operations authorize `layer:skill` or `layer:knowledge`; include those I
 `run_tool` currently accepts only the approved read-only `tool:skill-lint` manifest. The wrapper applies argument validation and the manifest timeout; it does not provide an OS-level sandbox.
 
 See [MCP Audit and Permissions](docs/product/MCP-AUDIT-AND-PERMISSIONS.md).
+
+## Defensive review workflows
+
+[Run the four evidence reviews, compare permission snapshots and check source deadlines](docs/product/DEFENSE-REVIEWS.md).
+These are local assessments of supplied evidence, not production controls. Configure explicit per-operation and per-capability allow-lists before sharing the server.
 
 ## Review the scope of a read-only tool
 

@@ -82,7 +82,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Classify current skills by red / blue / purple / governance
 - Identify missing defensive and governance capabilities
 
-**Status: complete.** 153 skills are classified.
+**Status: complete.** 157 skills are classified.
 
 ### Phase 1 — Capability Contract
 
@@ -90,7 +90,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Define validation and audit requirements
 - Define composability rules
 
-**Status: first implementation complete.** Nineteen skills now have explicit contract-complete metadata: five P0 defensive skills and fourteen reviewed high-value imports. The remaining 134 imported skills are explicitly marked draft and incomplete.
+**Status: first implementation complete.** Twenty-three skills now have explicit contract-complete metadata: five P0 defensive skills, four defensive review skills and fourteen reviewed high-value imports. The remaining 134 imported skills are explicitly marked draft and incomplete.
 
 ### Phase 2 — MCP Foundation
 
@@ -98,7 +98,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Implement permission and audit boundaries
 - Validate with one security capability
 
-**Status: first implementation complete.** The read-only capability registry MCP exposes ten tools, input/output schemas, an MCP tool allow-list, capability-level authorization, audit records, a tamper-evident JSONL hash chain, and dependency compatibility checks. Its `run_tool` operation executes only the approved read-only `tool:skill-lint` wrapper.
+**Status: first implementation complete.** The read-only capability registry MCP exposes thirteen tools, input/output schemas, an MCP tool allow-list, capability-level authorization, audit records, a tamper-evident JSONL hash chain, and dependency compatibility checks. Its `run_tool` operation executes only the approved read-only `tool:skill-lint` wrapper.
 
 ### Phase 3 — Capability Marketplace
 
@@ -128,11 +128,11 @@ This project starts from the completed legacy skill corpus, including:
 - Authorization, sandbox, and audit foundations
 - Agentic AI security capabilities
 
-The imported foundation is now augmented with five SecMind P0 defensive skills. Fourteen high-value imported skills have reviewed contracts; the other imported skills remain explicitly incomplete.
+The imported foundation is now augmented with five SecMind P0 defensive skills and four evidence reviews. Fourteen high-value imported skills have reviewed contracts; the other imported skills remain explicitly incomplete.
 
 ## 9. Next Priority
 
-The first external pack, `knowledge:mcp-read-scope`, is available for review via the registry.
+The registry provides four packs and per-source review deadlines. See [defensive reviews](DEFENSE-REVIEWS.md) for the limits of static evidence.
 
 1. Extend external Knowledge coverage and revisit confidence and freshness when sources change
 2. Continue reviewing high-value imported skills in bounded batches

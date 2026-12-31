@@ -26,6 +26,9 @@ The MCP capability uses an explicit read-only tool allow-list:
 - `get_knowledge`
 - `search_knowledge`
 - `run_tool`
+- `review_controls`
+- `check_mcp_permissions`
+- `knowledge_freshness`
 
 All tools are enabled by default. An operator can restrict the exposed subset with:
 
@@ -41,6 +44,9 @@ The tool allow-list is the outer boundary. A second policy authorizes the concre
 
 | Operation | Target capability |
 |---|---|
+| `review_controls` | exact `skill:<name>` for a supported review |
+| `check_mcp_permissions` | `tool:mcp-permission-check` |
+| `knowledge_freshness` | requested Knowledge ID |
 | `get_skill` | `skill:<name>` |
 | `list_skills`, `search_skills` | `layer:skill` |
 | `get_knowledge` | the requested `knowledge:<id>` |
@@ -56,6 +62,8 @@ SECMIND_ALLOWED_CAPABILITIES=skill:*
 ```
 
 A request must pass both the MCP tool allow-list and the capability policy. Denials return JSON-RPC error `-32003` and are audited.
+
+For the three [review operations](DEFENSE-REVIEWS.md) the audit log retains the target ID and output digest, not submitted observations or policy snapshots. A successful operation can return a negative review decision. Keep sanitized reports and request IDs under the operator’s evidence policy. Retrieval of the referenced knowledge requires its own authorization.
 
 ## 4. Caller Identity
 

@@ -23,7 +23,7 @@ class SecMindMCPServerTests(unittest.TestCase):
         self.assertEqual(result["serverInfo"]["version"], SERVER_VERSION)
         self.assertIn("tools", result["capabilities"])
 
-    def test_tools_list_exposes_ten_read_only_registry_tools(self):
+    def test_tools_list_exposes_thirteen_read_only_registry_tools(self):
         response = handle_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
         tools = response["result"]["tools"]
         self.assertEqual(
@@ -35,6 +35,9 @@ class SecMindMCPServerTests(unittest.TestCase):
                 "search_skills",
                 "dependency_check",
                 "knowledge_inventory",
+                "review_controls",
+                "knowledge_freshness",
+                "check_mcp_permissions",
                 "list_knowledge",
                 "get_knowledge",
                 "search_knowledge",
@@ -59,9 +62,9 @@ class SecMindMCPServerTests(unittest.TestCase):
         result = response["result"]
         self.assertFalse(result["isError"])
         payload = json.loads(result["content"][0]["text"])
-        self.assertEqual(payload["total"], 153)
-        self.assertEqual(payload["by_track"]["blue"], 21)
-        self.assertEqual(payload["contract_compliant"], 19)
+        self.assertEqual(payload["total"], 157)
+        self.assertEqual(payload["by_track"]["blue"], 25)
+        self.assertEqual(payload["contract_compliant"], 23)
         self.assertEqual(set(payload["by_track"]), {"red", "blue", "purple", "governance"})
 
     def test_read_scope_search_and_authorized_lookup(self):
@@ -112,8 +115,8 @@ class SecMindMCPServerTests(unittest.TestCase):
         result = response["result"]
         self.assertFalse(result["isError"])
         payload = json.loads(result["content"][0]["text"])
-        self.assertEqual(payload["total_capabilities"], 157)
-        self.assertEqual(payload["total_dependencies"], 42)
+        self.assertEqual(payload["total_capabilities"], 164)
+        self.assertEqual(payload["total_dependencies"], 47)
         self.assertTrue(payload["ok"])
         self.assertIn("skill:cloud-posture-hardening", payload["resolved_order"])
         self.assertIn("tool:skill-lint", payload["resolved_order"])
