@@ -11,14 +11,14 @@ import platform
 import re
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from pathlib import Path
 from typing import Any
 
+from .assets import ROOT
 from .capability_registry import build_capabilities
 from .knowledge_contract import KnowledgeContract, load_knowledge_manifests
 from .tools_contract import ToolContract, load_tool_manifests
 
-DEFAULT_VERSION_FILE = Path(__file__).resolve().parents[2] / "VERSION"
+DEFAULT_VERSION_FILE = ROOT / "VERSION"
 MCP_REGISTRY_CAPABILITY_ID = "mcp:secmind-capability-registry"
 
 _CAPABILITY_ID_RE = re.compile(

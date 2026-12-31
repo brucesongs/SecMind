@@ -3,6 +3,12 @@
 > **SecMind is the capability foundation for security agents.**
 > It provides verifiable, auditable, and composable **SKILL**, **MCP**, **Tools**, and **Knowledge** assets that agents can load, invoke, and trust.
 
+## Try SecMind 0.2.0
+
+[Install, discover and load a reviewed skill](docs/product/ACCESS-020.md) · [Five offline examples](examples/try_secmind.py) · [Python](integrations/python_client.py) / [Node](integrations/node_client.mjs)
+
+The 161-entry catalog is metadata, not 161 runnable tools. Eight defensive profiles expose full guidance and three supporting documents each. The host chooses the task and owns approval. [Download the GitHub release](https://github.com/brucesongs/SecMind/releases/tag/v0.2.0).
+
 ## Product Position
 
 SecMind is not another general-purpose agent or standalone security workbench. It supplies the professional capability layer that security agents need:
@@ -18,15 +24,15 @@ SecMind is not another general-purpose agent or standalone security workbench. I
 
 | Metric | Value |
 |---|---:|
-| Project version | 0.1.0a4 |
-| Skills | 157 |
-| Red / Blue / Purple / Governance | 96 / 25 / 28 / 8 |
-| Contract-complete skills | 23 |
-| Imported skills still needing contract review | 134 |
-| Knowledge packs | 4 |
-| Validated Tool manifests | 2 |
-| Capability-graph records | 164 |
-| MCP tools | 13 |
+| Project version | 0.2.0 |
+| Skills | 161 |
+| Red / Blue / Purple / Governance | 96 / 29 / 28 / 8 |
+| Contract-complete skills | 30 |
+| Imported skills still needing contract review | 131 |
+| Knowledge packs | 8 |
+| Validated Tool manifests | 4 |
+| Capability-graph records | 174 |
+| MCP tools | 16 |
 
 Contract-complete defensive skills:
 
@@ -39,6 +45,10 @@ Contract-complete defensive skills:
 - `agent-identity-isolation`
 - `agent-memory-isolation`
 - `software-supply-chain-governance`
+- `kubernetes-hardening`
+- `ai-asset-protection`
+- `data-protection-engineering`
+- `incident-response-orchestration`
 
 Reviewed high-value imports:
 
@@ -57,6 +67,8 @@ Reviewed high-value imports:
 - `identity-provider-attack`
 - `pam-privilege-attack`
 
+Three governance contracts (`article-writing`, `chronicle`, `knowledge-ops`) cover metadata only and require operator approval. They are not loadable documents.
+
 The remaining imported skills are intentionally marked `draft` and contract-incomplete until they receive individual review.
 
 ## Repository Layout
@@ -64,7 +76,7 @@ The remaining imported skills are intentionally marked `draft` and contract-inco
 ```text
 docs/product/   SecMind product and capability contracts
 docs/skills/    Generated skill index, handbook, and domain matrix
-skills/         157 security skills
+skills/         161 security skills
 knowledge/      Knowledge manifests and structured fact packs
 tools/          Machine-readable Tool layer manifests
 src/secmind/    Capability contracts, registry, runner, resolver, and MCP server
@@ -92,6 +104,9 @@ Exposed tools:
 - `search_knowledge`
 - `run_tool`
 - `review_controls`
+- `load_skill`
+- `check_inference_quota`
+- `check_export_fields`
 - `check_mcp_permissions`
 - `knowledge_freshness`
 
@@ -112,7 +127,7 @@ See [MCP Audit and Permissions](docs/product/MCP-AUDIT-AND-PERMISSIONS.md).
 
 ## Defensive review workflows
 
-[Run the four evidence reviews, compare permission snapshots and check source deadlines](docs/product/DEFENSE-REVIEWS.md).
+[Run the eight evidence reviews, compare permission snapshots and check source deadlines](docs/product/DEFENSE-REVIEWS.md).
 These are local assessments of supplied evidence, not production controls. Configure explicit per-operation and per-capability allow-lists before sharing the server.
 
 ## Review the scope of a read-only tool

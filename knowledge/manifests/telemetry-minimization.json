@@ -1,0 +1,43 @@
+{
+  "id": "knowledge:telemetry-minimization",
+  "name": "Data protection for exported telemetry guidance",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.2.0",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Review permitted log fields, minimization, transfer scope and retention for a sanitized telemetry export.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "OWASP Logging Cheat Sheet: Data to exclude and protection",
+      "source_type": "external-guidance",
+      "path_or_url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+      "citation_strength": "strong",
+      "reviewed_on": "2026-12-31",
+      "review_days": 30
+    }
+  ],
+  "facts_file": "knowledge/packs/telemetry-minimization/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "Event content and log export",
+    "Log sinks and archives"
+  ],
+  "counterexamples": [
+    "Approved field names alone do not establish that free text is free of sensitive data. This is not a legal assessment."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_knowledge_freshness tests.test_defense_reviews",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/telemetry-minimization.json"
+  ],
+  "limitations": [
+    "The local examples are not a compliance certificate or a live test.",
+    "Sensitive data may reach an unnecessary recipient through operational logs."
+  ],
+  "contract_compliant": true
+}

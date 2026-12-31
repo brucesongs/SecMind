@@ -1,0 +1,14 @@
+{
+  "integration": {
+    "value": "Connect incident preparation and handling with ongoing risk management.",
+    "applicability": "Organizational response planning",
+    "source": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "review_question": "Is accountability clear before a handoff?"
+  },
+  "recovery": {
+    "value": "Consider recovery alongside detection and response in risk management.",
+    "applicability": "Post-incident evaluation",
+    "source": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+    "review_question": "Which recorded service checks support recovery?"
+  }
+}

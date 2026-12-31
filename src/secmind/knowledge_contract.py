@@ -11,6 +11,7 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+from .assets import ROOT
 from .capability_contract import (
     AUTHORIZATION_MODES,
     RISK_LEVELS,
@@ -18,8 +19,8 @@ from .capability_contract import (
     TRACKS,
 )
 
-DEFAULT_MANIFEST_DIR = Path(__file__).resolve().parents[2] / "knowledge" / "manifests"
-DEFAULT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_MANIFEST_DIR = ROOT / "knowledge" / "manifests"
+DEFAULT_ROOT = ROOT
 
 _KNOWLEDGE_ID_RE = re.compile(r"^knowledge:[a-z0-9][a-z0-9._-]*$")
 _CITATION_STRENGTHS = ("strong", "medium", "weak")

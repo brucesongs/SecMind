@@ -1,0 +1,20 @@
+{
+  "modes": {
+    "value": "Only enforce blocks nonconforming Pods; warn and audit supply information.",
+    "applicability": "Pod admission with an enabled controller",
+    "source": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+    "review_question": "Was there a blocking decision?"
+  },
+  "objects": {
+    "value": "Template feedback is distinct from enforcement on the resulting Pods.",
+    "applicability": "Workload resource creation",
+    "source": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+    "review_question": "Which object does the evidence describe?"
+  },
+  "exceptions": {
+    "value": "Configured exemptions can change which requests are evaluated.",
+    "applicability": "Namespace policy review",
+    "source": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+    "review_question": "Were applicable exemptions reconciled?"
+  }
+}

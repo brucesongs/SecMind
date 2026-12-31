@@ -2,6 +2,8 @@
 
 Scope: review existing approved, sanitized evidence, not a live assessment. The actual data owner makes release decisions. These operations neither grant access nor change a deployment. Use synthetic IDs only; never send customer records, keys or access tokens.
 
+[Four additional profiles, resources and two independent comparison tools](ACCESS-020.md) use the same least-privilege model.
+
 ## 1. Authorize and evaluate a single profile
 
 Enable the operation and its **exact** target. Examples for a dedicated reviewer:

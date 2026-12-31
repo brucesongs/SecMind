@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "field_scope": "Match required and permitted field identifiers to the specific destination and purpose.",
+    "redaction": "Confirm the approved synthetic redaction report covers nested and free text values. Unmasked sensitive content fails.",
+    "usefulness": "Confirm that event type and a safe correlation reference survive redaction.",
+    "lifecycle": "Confirm authorized recipients, transfer protection, retention window and disposal evidence for the export."
+  },
+  "owner": "Privacy and observability owners",
+  "response": "Ask the owner to limit the export, check affected recipients and validate the corrected redaction policy.",
+  "sources": [
+    "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  ],
+  "signals": {
+    "redaction": {
+      "masked_fixture": "pass",
+      "unmasked_fixture": "fail",
+      "sample_missing": "unknown"
+    }
+  }
+}

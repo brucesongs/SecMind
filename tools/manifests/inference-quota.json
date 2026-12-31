@@ -1,0 +1,167 @@
+{
+  "id": "tool:inference-quota",
+  "name": "Inference quota ceiling",
+  "layer": "tool",
+  "track": "blue",
+  "version": "0.2.0",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Compare one approved and configured inference ceiling using identical units and time windows.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "executable": {
+    "name": "inference-quota",
+    "command": "python3 -m secmind.baselines check_inference_quota",
+    "working_directory": "repository root",
+    "argument_contract": {
+      "type": "object",
+      "properties": {
+        "approved": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "tokens",
+                "requests"
+              ]
+            },
+            "window_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31536000
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            }
+          },
+          "required": [
+            "unit",
+            "window_seconds",
+            "limit"
+          ],
+          "additionalProperties": false
+        },
+        "configured": {
+          "type": "object",
+          "properties": {
+            "unit": {
+              "type": "string",
+              "enum": [
+                "tokens",
+                "requests"
+              ]
+            },
+            "window_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 31536000
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1000000000000
+            }
+          },
+          "required": [
+            "unit",
+            "window_seconds",
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "approved",
+        "configured"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "environment": {
+    "runtime": "Python",
+    "runtime_version": ">=3.11,<4",
+    "package": "secmind 0.2.0",
+    "variables": [
+      {
+        "name": "PYTHONPATH",
+        "required": true,
+        "secret": false,
+        "example": "src"
+      }
+    ]
+  },
+  "scope": {
+    "allowed": [
+      "Compare one approved and configured inference ceiling using identical units and time windows."
+    ],
+    "denied": [
+      "No customer records, paths, account access, writes or subprocess execution."
+    ]
+  },
+  "execution": {
+    "timeout_seconds": 5,
+    "retry_policy": "no-retry",
+    "side_effects": false
+  },
+  "output": {
+    "format": "JSON",
+    "schema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "within_limit",
+            "over_limit",
+            "incomparable"
+          ]
+        },
+        "difference": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "difference"
+      ],
+      "additionalProperties": false
+    },
+    "success_condition": "CLI 0 for within_limit or match; MCP returns structured verdict."
+  },
+  "failure": {
+    "modes": [
+      "invalid input",
+      "difference",
+      "incomplete or incomparable evidence"
+    ],
+    "exit_code_behavior": "0 accepted, 1 negative or incomplete, 2 invalid input",
+    "diagnostics": "stdout for comparison; stderr for invalid input",
+    "partial_output": false
+  },
+  "safety": {
+    "authorization_boundary": "Local stdin or authorized MCP check_inference_quota and tool:inference-quota",
+    "rollback": "not required because the operation has no side effects",
+    "cleanup": "not required because no temporary state is created"
+  },
+  "compatibility": {
+    "secmind": ">=0.2.0",
+    "runtime": ">=3.11,<4"
+  },
+  "dependencies": [
+    "knowledge:inference-limits"
+  ],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_access",
+    "PYTHONPATH=src python3 -m secmind.tools_contract --manifest tools/manifests/inference-quota.json"
+  ],
+  "limitations": [
+    "Not proof of provider enforcement, asset identity or spend. Zero means an explicit zero ceiling, never unlimited."
+  ],
+  "contract_compliant": true
+}

@@ -1,0 +1,43 @@
+{
+  "id": "knowledge:inference-limits",
+  "name": "AI inference quota protection guidance",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.2.0",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Review AI endpoint ownership, token budgets and usage monitoring for one tenant and time window.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "OWASP API4:2023 Unrestricted Resource Consumption",
+      "source_type": "external-guidance",
+      "path_or_url": "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+      "citation_strength": "strong",
+      "reviewed_on": "2026-12-31",
+      "review_days": 30
+    }
+  ],
+  "facts_file": "knowledge/packs/inference-limits/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "Metered API integrations",
+    "Services with variable cost"
+  ],
+  "counterexamples": [
+    "Billing alerts are not evidence of a hard cap. Numeric token limits are local policy, not OWASP defaults."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_knowledge_freshness tests.test_defense_reviews",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/inference-limits.json"
+  ],
+  "limitations": [
+    "The local examples are not a compliance certificate or a live test.",
+    "A request count alone does not bound the cost of an inference workload."
+  ],
+  "contract_compliant": true
+}

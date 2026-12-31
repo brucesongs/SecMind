@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "generated_at": "2026-12-31T01:05:28+00:00",
-    "secmind_version": "0.1.0a4",
-    "total_skills": 157,
+    "generated_at": "2026-12-31T03:49:08+00:00",
+    "secmind_version": "0.2.0",
+    "total_skills": 161,
     "total_domains": 23,
     "skill_version": "0.2.0.2",
     "source": "regenerated from skills/ frontmatter by validation/gen-skill-handbook.py"
@@ -77,11 +77,15 @@
       "agent-identity-isolation",
       "agent-memory-isolation",
       "agentic-offensive-framework-detection",
+      "ai-asset-protection",
       "api-abuse-detection",
       "cloud-posture-hardening",
+      "data-protection-engineering",
       "deception-honeypot",
       "detection-engineering",
       "identity-governance-hardening",
+      "incident-response-orchestration",
+      "kubernetes-hardening",
       "logging-monitoring",
       "mcp-tool-access-review",
       "network-detection-engineering",
@@ -644,6 +648,50 @@
       "has_detection": true,
       "has_evasion": true
     },
+    "ai-asset-protection": {
+      "name": "ai-asset-protection",
+      "description": "Review AI endpoint ownership, token budgets and usage monitoring for one tenant and time window.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Billing alerts are not evidence of a hard cap. Numeric token limits are local policy, not OWASP defaults.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill ai-asset-protection",
+          "python3 validation/validate-payloads.py --skill ai-asset-protection",
+          "python3 validation/validate-testcases.py --skill ai-asset-protection",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:inference-limits"
+        ],
+        "contract_compliant": true
+      }
+    },
     "ai-fuzzing": {
       "name": "ai-fuzzing",
       "description": "AI-assisted fuzzing for automated vulnerability discovery. Coverage-guided fuzzing engines, AI-driven seed generation, intelligent mutation strategies, and systematic crash triage.",
@@ -924,7 +972,29 @@
       "defense_triple_required": false,
       "has_defense_perspective": false,
       "has_detection": false,
-      "has_evasion": false
+      "has_evasion": false,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "governance",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "operator-approval",
+        "owner": "SecMind Governance Review",
+        "limitations": [
+          "Review sanitized technical documentation for supported claims, scope and audience.",
+          "Drafts are not disclosure or publication authority. No external distribution or raw evidence; require human review before release.",
+          "Metadata only; no imported runtime, scripts or file access approved."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_access",
+          "python3 validation/skill-lint.py --skill article-writing",
+          "python3 validation/validate-testcases.py --skill article-writing"
+        ],
+        "dependencies": [
+          "knowledge:telemetry-minimization"
+        ],
+        "contract_compliant": true
+      }
     },
     "automotive-vehicle-security": {
       "name": "automotive-vehicle-security",
@@ -1206,7 +1276,29 @@
       "defense_triple_required": false,
       "has_defense_perspective": false,
       "has_detection": false,
-      "has_evasion": false
+      "has_evasion": false,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "governance",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "operator-approval",
+        "owner": "SecMind Governance Review",
+        "limitations": [
+          "Review a redacted event index against the approved retention and audience policy.",
+          "Only preselected events in one approved scope may be summarized. No raw conversations, automatic capture or background writes.",
+          "Metadata only; no imported runtime, scripts or file access approved."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_access",
+          "python3 validation/skill-lint.py --skill chronicle",
+          "python3 validation/validate-testcases.py --skill chronicle"
+        ],
+        "dependencies": [
+          "knowledge:telemetry-minimization"
+        ],
+        "contract_compliant": true
+      }
     },
     "ci-cd-supply-chain-attack": {
       "name": "ci-cd-supply-chain-attack",
@@ -1872,6 +1964,50 @@
       "has_defense_perspective": true,
       "has_detection": true,
       "has_evasion": true
+    },
+    "data-protection-engineering": {
+      "name": "data-protection-engineering",
+      "description": "Review permitted log fields, minimization, transfer scope and retention for a sanitized telemetry export.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Approved field names alone do not establish that free text is free of sensitive data. This is not a legal assessment.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill data-protection-engineering",
+          "python3 validation/validate-payloads.py --skill data-protection-engineering",
+          "python3 validation/validate-testcases.py --skill data-protection-engineering",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:telemetry-minimization"
+        ],
+        "contract_compliant": true
+      }
     },
     "data-scraper-agent": {
       "name": "data-scraper-agent",
@@ -2736,6 +2872,50 @@
         "contract_compliant": true
       }
     },
+    "incident-response-orchestration": {
+      "name": "incident-response-orchestration",
+      "description": "Assess a sanitized incident handoff for scope, ownership, recovery verification and follow-up. No workflow execution.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "A closed ticket is not a service health signal. This profile never sends notifications or performs containment.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill incident-response-orchestration",
+          "python3 validation/validate-payloads.py --skill incident-response-orchestration",
+          "python3 validation/validate-testcases.py --skill incident-response-orchestration",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:response-handoff"
+        ],
+        "contract_compliant": true
+      }
+    },
     "insecure-design": {
       "name": "insecure-design",
       "description": "Insecure Design (OWASP A06:2025) focuses on security flaws in system architecture and design phases, rather than code implementation-level bugs.",
@@ -2849,7 +3029,29 @@
       "defense_triple_required": false,
       "has_defense_perspective": false,
       "has_detection": false,
-      "has_evasion": false
+      "has_evasion": false,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "governance",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "operator-approval",
+        "owner": "SecMind Governance Review",
+        "limitations": [
+          "Review provenance, conflicts and expiration of sanitized knowledge units from one approved project.",
+          "Do not merge projects, read private session history or persist records without a separate approval. Repetition is not independent corroboration.",
+          "Metadata only; no imported runtime, scripts or file access approved."
+        ],
+        "validation": [
+          "PYTHONPATH=src python3 -m unittest tests.test_access",
+          "python3 validation/skill-lint.py --skill knowledge-ops",
+          "python3 validation/validate-testcases.py --skill knowledge-ops"
+        ],
+        "dependencies": [
+          "knowledge:capability-contract"
+        ],
+        "contract_compliant": true
+      }
     },
     "kubernetes-attack": {
       "name": "kubernetes-attack",
@@ -2901,6 +3103,50 @@
           "skill:cloud-native-vuln-research",
           "skill:privilege-escalation",
           "skill:post-exploitation"
+        ],
+        "contract_compliant": true
+      }
+    },
+    "kubernetes-hardening": {
+      "name": "kubernetes-hardening",
+      "description": "Assess Pod Security Admission enforcement and exceptions for one namespace from supplied records.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "A workload template warning does not prove a Pod was rejected. This does not evaluate RBAC, runtime or network controls.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill kubernetes-hardening",
+          "python3 validation/validate-payloads.py --skill kubernetes-hardening",
+          "python3 validation/validate-testcases.py --skill kubernetes-hardening",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:pod-admission"
         ],
         "contract_compliant": true
       }

@@ -12,6 +12,7 @@ from dataclasses import dataclass
 from fnmatch import fnmatchcase
 from typing import Any
 
+from .baselines import OPERATIONS
 from .permission_check import TOOL_ID as PERMISSION_CHECK_ID
 
 DEFAULT_ALLOWED_PATTERNS = frozenset({"*"})
@@ -49,13 +50,17 @@ class CapabilityAuthorizationPolicy:
         return cls(patterns)
 
     def allows(self, capability_id: str) -> bool:
-        return any(fnmatchcase(capability_id, pattern) for pattern in self.allowed_patterns)
+        return any(
+            fnmatchcase(capability_id, pattern) for pattern in self.allowed_patterns
+        )
 
     def authorize(
         self,
         capability_ids: Iterable[str],
     ) -> CapabilityAuthorizationDecision:
-        targets = tuple(dict.fromkeys(capability_id.strip() for capability_id in capability_ids))
+        targets = tuple(
+            dict.fromkeys(capability_id.strip() for capability_id in capability_ids)
+        )
         if not targets:
             return CapabilityAuthorizationDecision(
                 allowed=False,
@@ -104,19 +109,23 @@ def target_capabilities_for_tool(
     """Map an MCP operation and arguments to concrete capability IDs."""
 
     args = dict(arguments or {})
-    if tool_name == "review_controls" and not isinstance(args.get("name"), str):
+    if tool_name in {"review_controls", "load_skill"} and not isinstance(
+        args.get("name"), str
+    ):
         return ()
-    if tool_name in {"get_skill", "review_controls"}:
+    if tool_name in {"get_skill", "review_controls", "load_skill"}:
         name = str(args.get("name", "")).strip()
         return (f"skill:{name}",) if name else ()
     if tool_name in {"list_skills", "search_skills"}:
         return ("layer:skill",)
+    if tool_name in OPERATIONS:
+        return (OPERATIONS[tool_name],)
     if tool_name == "check_mcp_permissions":
         return (PERMISSION_CHECK_ID,)
     if tool_name in {"get_knowledge", "knowledge_freshness"}:
         knowledge_id = str(args.get("id", "")).strip()
         return (knowledge_id,) if knowledge_id else ()
-    if tool_name in {"list_knowledge", "search_knowledge"}:
+    if tool_name in {"list_knowledge", "search_knowledge", "knowledge_inventory"}:
         return ("layer:knowledge",)
     if tool_name in {"capability_inventory", "dependency_check"}:
         return (MCP_REGISTRY_CAPABILITY_ID,)

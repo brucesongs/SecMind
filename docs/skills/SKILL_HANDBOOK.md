@@ -1,6 +1,6 @@
 # SecMind SKILL 使用手册
 
-> **版本**: 0.1.0a4 | **生成日期**: 2026-12-31 | **SKILL 总数**: 157 / **域数**: 23
+> **版本**: 0.2.0 | **生成日期**: 2026-12-31 | **SKILL 总数**: 161 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 ---
@@ -14,7 +14,7 @@
 - [cloud-container](#cloud-container) (11 个 SKILL)
 - [crypto-attack](#crypto-attack) (4 个 SKILL)
 - [data-attack](#data-attack) (4 个 SKILL)
-- [defense-detection](#defense-detection) (14 个 SKILL)
+- [defense-detection](#defense-detection) (18 个 SKILL)
 - [exploit-development](#exploit-development) (6 个 SKILL)
 - [fintech-blockchain](#fintech-blockchain) (4 个 SKILL)
 - [forensics](#forensics) (4 个 SKILL)
@@ -697,6 +697,18 @@
 
 ---
 
+### ai-asset-protection
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Review AI endpoint ownership, token budgets and usage monitoring for one tenant and time window.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
+
+---
+
 ### api-abuse-detection
 
 **版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: T1078 Valid Accounts; T1528 Steal Application Access Token; T1110 Brute Force; T1499 Endpoint Denial of Service | reviewed 2026-12-29
@@ -718,6 +730,18 @@
 **Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
 
 **文件** (4): SKILL.md, guides/control-matrix.md, payloads.md, test-cases.md
+
+---
+
+### data-protection-engineering
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Review permitted log fields, minimization, transfer scope and retention for a sanitized telemetry export.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
 
 ---
 
@@ -754,6 +778,30 @@
 **Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
 
 **文件** (4): SKILL.md, guides/identity-control-matrix.md, payloads.md, test-cases.md
+
+---
+
+### incident-response-orchestration
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Assess a sanitized incident handoff for scope, ownership, recovery verification and follow-up. No workflow execution.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
+
+---
+
+### kubernetes-hardening
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Assess Pod Security Admission enforcement and exceptions for one namespace from supplied records.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
 
 ---
 

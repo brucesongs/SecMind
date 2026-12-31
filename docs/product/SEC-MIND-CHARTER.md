@@ -15,6 +15,10 @@ It is not another standalone workbench and not another general-purpose agent. It
 
 The product goal is to become a practical, verifiable, and auditable capability layer that security agents can directly consume.
 
+### Product boundary for version reviews
+
+Help any host agent reuse trusted, testable security capabilities. Before scheduling work, identify the SKILL, MCP, Tools or Knowledge improvement, cross-host reuse, scenario-independent value, responsibilities retained by the host and whether existing composition would suffice. Treat client setup and examples as supporting material, not as a fifth layer. Leave workflow orchestration, case tracking and sign-off to the host.
+
 ## 2. Problem
 
 Security agents are becoming more capable, but their value still depends on four missing layers:
@@ -82,7 +86,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Classify current skills by red / blue / purple / governance
 - Identify missing defensive and governance capabilities
 
-**Status: complete.** 157 skills are classified.
+**Status: complete.** 161 skills are classified.
 
 ### Phase 1 — Capability Contract
 
@@ -90,7 +94,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Define validation and audit requirements
 - Define composability rules
 
-**Status: first implementation complete.** Twenty-three skills now have explicit contract-complete metadata: five P0 defensive skills, four defensive review skills and fourteen reviewed high-value imports. The remaining 134 imported skills are explicitly marked draft and incomplete.
+**Status: first implementation complete.** Thirty skills now have explicit contract-complete metadata: five P0 defensive skills, eight defensive reviews and seventeen reviewed imports (including three metadata-only governance contracts). The remaining 131 imported skills are explicitly marked draft and incomplete.
 
 ### Phase 2 — MCP Foundation
 
@@ -98,7 +102,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Implement permission and audit boundaries
 - Validate with one security capability
 
-**Status: first implementation complete.** The read-only capability registry MCP exposes thirteen tools, input/output schemas, an MCP tool allow-list, capability-level authorization, audit records, a tamper-evident JSONL hash chain, and dependency compatibility checks. Its `run_tool` operation executes only the approved read-only `tool:skill-lint` wrapper.
+**Status: first implementation complete.** The read-only capability registry MCP exposes sixteen tools, input/output schemas, an MCP tool allow-list, capability-level authorization, audit records, a tamper-evident JSONL hash chain, and dependency compatibility checks. Its `run_tool` operation executes only the approved read-only `tool:skill-lint` wrapper.
 
 ### Phase 3 — Capability Marketplace
 
@@ -106,7 +110,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Provide installation and update paths
 - Enable agents to select capabilities by task
 
-**Status: not started.**
+**Status: local packaging only.** The wheel includes scoped review assets. A marketplace, automated installation and update channels are not implemented.
 
 ## 7. Success Criteria
 
@@ -128,11 +132,11 @@ This project starts from the completed legacy skill corpus, including:
 - Authorization, sandbox, and audit foundations
 - Agentic AI security capabilities
 
-The imported foundation is now augmented with five SecMind P0 defensive skills and four evidence reviews. Fourteen high-value imported skills have reviewed contracts; the other imported skills remain explicitly incomplete.
+The imported foundation is now augmented with five SecMind P0 defensive skills and eight evidence reviews. Seventeen imported skills have reviewed contracts; the other imported skills remain explicitly incomplete.
 
 ## 9. Next Priority
 
-The registry provides four packs and per-source review deadlines. See [defensive reviews](DEFENSE-REVIEWS.md) for the limits of static evidence.
+The registry provides eight packs and per-source review deadlines. See [defensive reviews](DEFENSE-REVIEWS.md) for the limits of static evidence.
 
 1. Extend external Knowledge coverage and revisit confidence and freshness when sources change
 2. Continue reviewing high-value imported skills in bounded batches

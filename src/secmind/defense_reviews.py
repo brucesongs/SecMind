@@ -1,14 +1,19 @@
 """Local, read-only review of sanitized control observations, never live access."""
 
 import json
-from pathlib import Path
 
-SKILLS = Path(__file__).resolve().parents[2] / "skills"
+from .assets import ROOT
+
+SKILLS = ROOT / "skills"
 PROFILES = (
     "mcp-tool-access-review",
     "agent-identity-isolation",
     "agent-memory-isolation",
     "software-supply-chain-governance",
+    "kubernetes-hardening",
+    "ai-asset-protection",
+    "data-protection-engineering",
+    "incident-response-orchestration",
 )
 
 

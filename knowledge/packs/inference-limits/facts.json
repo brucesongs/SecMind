@@ -1,0 +1,14 @@
+{
+  "bounds": {
+    "value": "Apply limits to consumption and operation frequency appropriate to the workload.",
+    "applicability": "Metered API integrations",
+    "source": "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+    "review_question": "Do request size and rate impose distinct limits?"
+  },
+  "cost": {
+    "value": "Use provider spending controls or billing notifications when a cap is unavailable.",
+    "applicability": "Services with variable cost",
+    "source": "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/",
+    "review_question": "Does local policy require an enforced ceiling?"
+  }
+}

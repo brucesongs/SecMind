@@ -1,8 +1,7 @@
 """Minimal MCP server exposing the SecMind capability registry.
 
 The server uses the Model Context Protocol's stdio transport and JSON-RPC 2.0.
-It intentionally has no third-party dependency so the capability foundation can
-boot in a constrained agent runtime.
+The registry uses the standard library. The optional skill lint operation needs PyYAML.
 """
 
 from __future__ import annotations
@@ -15,6 +14,7 @@ import uuid
 from collections.abc import Mapping
 from typing import Any
 
+from . import __version__, baselines
 from .capability_authorization import (
     CapabilityAuthorizationPolicy,
     target_capabilities_for_tool,
@@ -42,17 +42,72 @@ from .mcp_security import (
     utc_now,
 )
 from .permission_check import INPUT_SCHEMA, OUTPUT_SCHEMA, check_permissions
+from .skill_content import DOCUMENTS, available, load_document
 from .tool_runner import ToolRunner
 
-PROTOCOL_VERSION = "2026-01-28"
+PROTOCOL_VERSION = "2025-11-25"
 SERVER_NAME = "secmind-capability-registry"
-SERVER_VERSION = "0.1.0a4"
+SERVER_VERSION = __version__
 CAPABILITY_ID = "mcp:secmind-capability-registry"
 DEFAULT_CALLER_ID = "local-agent"
 
 
-_REVIEW_OPS = ("review_controls", "check_mcp_permissions", "knowledge_freshness")
+_READ_ONLY = {
+    "readOnlyHint": True,
+    "destructiveHint": False,
+    "idempotentHint": True,
+    "openWorldHint": False,
+}
+_LIST_OUTPUT = baselines.schema(
+    {"items": {"type": "array", "items": {"type": "object"}}}
+)
 _TOOLS: list[dict[str, Any]] = [
+    {
+        "name": "load_skill",
+        "description": "Load one reviewed blue skill document as data. No instructions are executed. Use search_skills with loadable_only to discover names.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "name": {"type": "string", "enum": list(PROFILES)},
+                "resource": {
+                    "type": "string",
+                    "enum": list(DOCUMENTS),
+                    "default": "instructions",
+                },
+            },
+            "required": ["name"],
+            "additionalProperties": False,
+        },
+        "outputSchema": baselines.schema(
+            {
+                **{
+                    k: {"type": "string"}
+                    for k in ("id", "version", "content", "resource", "sha256")
+                },
+                "resources": {"type": "array", "items": {"type": "string"}},
+            }
+        ),
+        "annotations": _READ_ONLY,
+    },
+    *[
+        {
+            "name": op,
+            "description": desc,
+            "inputSchema": baselines.INPUTS[op],
+            "outputSchema": baselines.OUTPUTS[op],
+            "annotations": _READ_ONLY,
+        }
+        for op, desc in (
+            (
+                "check_inference_quota",
+                "Compare explicit limits for the same deployment. Different units or windows are incomparable.",
+            ),
+            (
+                "check_export_fields",
+                "Compare sanitized field names only. No event values or raw logs.",
+            ),
+        )
+    ],
     {
         "name": "check_mcp_permissions",
         "description": "Compare sanitized exact approved and configured allow-lists; no live execution.",
@@ -152,7 +207,11 @@ _TOOLS: list[dict[str, Any]] = [
     {
         "name": "capability_inventory",
         "description": "Return SecMind capability totals by Red/Blue/Purple/Governance track and domain.",
-        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": False,
+        },
         "outputSchema": {
             "type": "object",
             "properties": {
@@ -182,14 +241,15 @@ _TOOLS: list[dict[str, Any]] = [
             "properties": {
                 "track": {"type": "string", "enum": list(TRACKS)},
                 "domain": {"type": "string"},
+                "loadable_only": {
+                    "type": "boolean",
+                    "description": "Only approved documents this caller can load.",
+                },
                 "limit": {"type": "integer", "minimum": 1, "maximum": 500},
             },
             "additionalProperties": False,
         },
-        "outputSchema": {
-            "type": "array",
-            "items": {"type": "object"},
-        },
+        "outputSchema": _LIST_OUTPUT,
         "annotations": {
             "title": "List skills",
             "readOnlyHint": True,
@@ -236,11 +296,15 @@ _TOOLS: list[dict[str, Any]] = [
                 "query": {"type": "string"},
                 "track": {"type": "string", "enum": list(TRACKS)},
                 "domain": {"type": "string"},
+                "loadable_only": {
+                    "type": "boolean",
+                    "description": "Only approved documents this caller can load.",
+                },
                 "limit": {"type": "integer", "minimum": 1, "maximum": 500},
             },
             "additionalProperties": False,
         },
-        "outputSchema": {"type": "array", "items": {"type": "object"}},
+        "outputSchema": _LIST_OUTPUT,
         "annotations": {
             "title": "Search skills",
             "readOnlyHint": True,
@@ -252,7 +316,11 @@ _TOOLS: list[dict[str, Any]] = [
     {
         "name": "dependency_check",
         "description": "Resolve SecMind capability dependencies and return deterministic compatibility findings.",
-        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": False,
+        },
         "outputSchema": {
             "type": "object",
             "properties": {
@@ -273,7 +341,13 @@ _TOOLS: list[dict[str, Any]] = [
                             "severity": {"type": "string"},
                             "message": {"type": "string"},
                         },
-                        "required": ["capability_id", "dependency", "code", "severity", "message"],
+                        "required": [
+                            "capability_id",
+                            "dependency",
+                            "code",
+                            "severity",
+                            "message",
+                        ],
                         "additionalProperties": False,
                     },
                 },
@@ -300,7 +374,11 @@ _TOOLS: list[dict[str, Any]] = [
     {
         "name": "knowledge_inventory",
         "description": "Return SecMind Knowledge pack totals by track, status, and confidence.",
-        "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
+        "inputSchema": {
+            "type": "object",
+            "properties": {},
+            "additionalProperties": False,
+        },
         "outputSchema": {
             "type": "object",
             "properties": {
@@ -310,7 +388,13 @@ _TOOLS: list[dict[str, Any]] = [
                 "by_confidence": {"type": "object"},
                 "contract_compliant": {"type": "integer", "minimum": 0},
             },
-            "required": ["total", "by_track", "by_status", "by_confidence", "contract_compliant"],
+            "required": [
+                "total",
+                "by_track",
+                "by_status",
+                "by_confidence",
+                "contract_compliant",
+            ],
             "additionalProperties": False,
         },
         "annotations": {
@@ -332,7 +416,7 @@ _TOOLS: list[dict[str, Any]] = [
             },
             "additionalProperties": False,
         },
-        "outputSchema": {"type": "array", "items": {"type": "object"}},
+        "outputSchema": _LIST_OUTPUT,
         "annotations": {
             "title": "List knowledge",
             "readOnlyHint": True,
@@ -381,7 +465,7 @@ _TOOLS: list[dict[str, Any]] = [
             },
             "additionalProperties": False,
         },
-        "outputSchema": {"type": "array", "items": {"type": "object"}},
+        "outputSchema": _LIST_OUTPUT,
         "annotations": {
             "title": "Search knowledge",
             "readOnlyHint": True,
@@ -482,7 +566,9 @@ def _initialize_result() -> dict[str, Any]:
 
 
 def _caller_id() -> str:
-    return os.getenv("SECMIND_CALLER_ID", DEFAULT_CALLER_ID).strip() or DEFAULT_CALLER_ID
+    return (
+        os.getenv("SECMIND_CALLER_ID", DEFAULT_CALLER_ID).strip() or DEFAULT_CALLER_ID
+    )
 
 
 def _request_id(jsonrpc_id: Any) -> str:
@@ -528,11 +614,15 @@ def _validate_arguments(tool: Mapping[str, Any], arguments: Mapping[str, Any]) -
         _validate_argument_type(value, field_schema, field)
         enum_values = field_schema.get("enum")
         if enum_values is not None and value not in enum_values:
-            raise MCPError(f"{field} must be one of: {', '.join(map(str, enum_values))}")
+            raise MCPError(
+                f"{field} must be one of: {', '.join(map(str, enum_values))}"
+            )
         if isinstance(value, str):
             minimum_length = field_schema.get("minLength")
             if minimum_length is not None and len(value) < minimum_length:
-                raise MCPError(f"{field} must have at least {minimum_length} characters")
+                raise MCPError(
+                    f"{field} must have at least {minimum_length} characters"
+                )
         if isinstance(value, int) and not isinstance(value, bool):
             minimum = field_schema.get("minimum")
             maximum = field_schema.get("maximum")
@@ -547,11 +637,23 @@ def _invoke_tool(
     arguments: Mapping[str, Any],
     capability_policy: CapabilityAuthorizationPolicy | None = None,
 ) -> tuple[Any, str]:
+    if tool_name == "load_skill":
+        try:
+            return load_document(**arguments), "ok"
+        except (OSError, ValueError, RuntimeError) as exc:
+            raise MCPError("approved document unavailable") from exc
+    if tool_name in baselines.OPERATIONS:
+        try:
+            return baselines.compare(tool_name, arguments), "ok"
+        except ValueError as exc:
+            raise MCPError("invalid comparison input") from exc
     if tool_name == "review_controls":
         try:
             return review_controls(arguments["name"], arguments["observations"]), "ok"
         except (OSError, ValueError, TypeError, KeyError) as exc:
-            raise MCPError("invalid review observations or unavailable profile") from exc
+            raise MCPError(
+                "invalid review observations or unavailable profile"
+            ) from exc
     if tool_name == "capability_inventory":
         inventory = capability_inventory()
         payload = {
@@ -564,11 +666,22 @@ def _invoke_tool(
         }
         return payload, "ok"
 
-    if tool_name == "list_skills":
-        track = arguments.get("track")
-        domain = arguments.get("domain")
-        limit = int(arguments.get("limit", 50))
-        return search_capabilities(track=track, domain=domain, limit=limit), "ok"
+    if tool_name in {"list_skills", "search_skills"}:
+        selected = dict(arguments)
+        restricted = selected.pop("loadable_only", False)
+        if restricted:
+            requested = selected.pop("limit", 50)
+            selected["limit"] = len(PROFILES)
+            policy = (
+                capability_policy or CapabilityAuthorizationPolicy.from_environment()
+            )
+            selected["permitted_names"] = frozenset(
+                name for name in PROFILES if policy.allows(f"skill:{name}")
+            )
+        records = search_capabilities(**selected)
+        if restricted:
+            records = [item for item in records if available(item)][:requested]
+        return records, "ok"
 
     if tool_name == "get_skill":
         name = str(arguments.get("name", ""))
@@ -639,14 +752,7 @@ def _invoke_tool(
             return {"error": str(exc)}, "error"
         return result.to_dict(), "ok" if result.status == "ok" else "error"
 
-    query = str(arguments.get("query", ""))
-    track = arguments.get("track")
-    domain = arguments.get("domain")
-    limit = int(arguments.get("limit", 50))
-    return (
-        search_capabilities(query=query, track=track, domain=domain, limit=limit),
-        "ok",
-    )
+    raise MCPError("unsupported operation")
 
 
 def _call_tool(
@@ -735,7 +841,7 @@ def _call_tool(
         raise MCPError(error, code=-32601)
 
     tool = next(tool for tool in _TOOLS if tool["name"] == tool_name)
-    raw_tool_args = args.get("arguments") or {}
+    raw_tool_args = args.get("arguments", {})
     if not isinstance(raw_tool_args, dict):
         error = "tools/call arguments must be an object"
         target_capability_ids = target_capabilities_for_tool(tool_name, {})
@@ -767,16 +873,38 @@ def _call_tool(
         if tool_name in {"check_mcp_permissions", "knowledge_freshness"}
         else tool_args
     )
-    if tool_name == "review_controls":
+    if tool_name in baselines.OPERATIONS:
+        audit_args = {}
+    if tool_name in {"review_controls", "load_skill"}:
         audit_args = {
             "name": tool_args.get("name") if tool_args.get("name") in PROFILES else None
         }
 
+    resource = tool_args.get("resource", "instructions")
+    if (
+        tool_name == "load_skill"
+        and isinstance(resource, str)
+        and resource in DOCUMENTS
+    ):
+        audit_args["resource"] = resource
     target_capability_ids = target_capabilities_for_tool(
-        tool_name, audit_args if tool_name == "review_controls" else tool_args
+        tool_name,
+        audit_args if tool_name in {"review_controls", "load_skill"} else tool_args,
     )
     try:
-        if tool_name == "review_controls" and set(tool_args) != {"name", "observations"}:
+        if tool_name in baselines.OPERATIONS and set(tool_args) != set(
+            tool["inputSchema"]["required"]
+        ):
+            raise MCPError("invalid comparison arguments")
+        if tool_name == "load_skill" and (
+            set(tool_args) - {"name", "resource"}
+            or tool_args.get("name") not in PROFILES
+        ):
+            raise MCPError("unsupported skill document")
+        if tool_name == "review_controls" and set(tool_args) != {
+            "name",
+            "observations",
+        }:
             raise MCPError("invalid review arguments")
         if tool_name == "knowledge_freshness" and (
             set(tool_args) != {"id"}
@@ -848,9 +976,7 @@ def _call_tool(
     target_capability_ids = capability_decision.target_capability_ids
     authorization_allowed = decision.allowed and capability_decision.allowed
     authorization_reason = (
-        decision.reason
-        if not decision.allowed
-        else capability_decision.reason
+        decision.reason if not decision.allowed else capability_decision.reason
     )
 
     try:
@@ -858,16 +984,25 @@ def _call_tool(
             raise MCPPermissionError(decision.reason)
         if not capability_decision.allowed:
             raise MCPPermissionError(capability_decision.reason)
-        payload, status = _invoke_tool(
-            tool_name, tool_args, selected_capability_policy
-        )
+        if (
+            tool_name in {"list_skills", "search_skills"}
+            and tool_args.get("loadable_only")
+            and not policy.authorize("load_skill").allowed
+        ):
+            payload, status = [], "ok"
+        else:
+            payload, status = _invoke_tool(
+                tool_name, tool_args, selected_capability_policy
+            )
         is_error = status != "ok"
         result = {
             "content": _text_content(payload),
             "isError": is_error,
         }
-        if (tool_name in _REVIEW_OPS or tool_name == "get_knowledge") and not is_error:
-            result["structuredContent"] = payload
+        if not is_error:
+            result["structuredContent"] = (
+                {"items": payload} if isinstance(payload, list) else payload
+            )
         error = None if status == "ok" else str(payload.get("error", status))
     except MCPError as exc:
         status = "denied" if isinstance(exc, MCPPermissionError) else "error"
@@ -932,7 +1067,9 @@ def handle_request(
         if method == "ping":
             return {"jsonrpc": "2.0", "id": request_id, "result": {}}
         if method == "tools/list":
-            return {"jsonrpc": "2.0", "id": request_id, "result": {"tools": _TOOLS}}
+            policy = permission_policy or PermissionPolicy.from_environment(_TOOL_NAMES)
+            visible = [t for t in _TOOLS if policy.authorize(t["name"]).allowed]
+            return {"jsonrpc": "2.0", "id": request_id, "result": {"tools": visible}}
         if method == "tools/call":
             if not isinstance(params, Mapping):
                 raise MCPError("tools/call params must be an object")
@@ -981,8 +1118,19 @@ def serve(stream_in: Any = None, stream_out: Any = None) -> None:
                 "error": {"code": -32700, "message": "invalid JSON"},
             }
         else:
-            response = handle_request(request, audit_log=audit_log)
-        writer.write(json.dumps(response, ensure_ascii=False, separators=(",", ":")) + "\n")
+            if not isinstance(request, dict):
+                response = {
+                    "jsonrpc": "2.0",
+                    "id": None,
+                    "error": {"code": -32600, "message": "expected a JSON-RPC object"},
+                }
+            elif "id" not in request and isinstance(request.get("method"), str):
+                continue
+            else:
+                response = handle_request(request, audit_log=audit_log)
+        writer.write(
+            json.dumps(response, ensure_ascii=False, separators=(",", ":")) + "\n"
+        )
         writer.flush()
 
 

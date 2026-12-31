@@ -27,6 +27,9 @@ The MCP capability uses an explicit read-only tool allow-list:
 - `search_knowledge`
 - `run_tool`
 - `review_controls`
+- `load_skill`
+- `check_inference_quota`
+- `check_export_fields`
 - `check_mcp_permissions`
 - `knowledge_freshness`
 
@@ -44,13 +47,16 @@ The tool allow-list is the outer boundary. A second policy authorizes the concre
 
 | Operation | Target capability |
 |---|---|
+| `load_skill` | exact `skill:<name>` in the published defensive subset |
+| `check_inference_quota` | `tool:inference-quota` |
+| `check_export_fields` | `tool:export-fields` |
 | `review_controls` | exact `skill:<name>` for a supported review |
 | `check_mcp_permissions` | `tool:mcp-permission-check` |
 | `knowledge_freshness` | requested Knowledge ID |
 | `get_skill` | `skill:<name>` |
 | `list_skills`, `search_skills` | `layer:skill` |
 | `get_knowledge` | the requested `knowledge:<id>` |
-| `list_knowledge`, `search_knowledge` | `layer:knowledge` |
+| `knowledge_inventory`, `list_knowledge`, `search_knowledge` | `layer:knowledge` |
 | `run_tool` | the requested `tool:<id>` |
 | `capability_inventory`, `dependency_check` | `mcp:secmind-capability-registry` |
 
@@ -63,7 +69,9 @@ SECMIND_ALLOWED_CAPABILITIES=skill:*
 
 A request must pass both the MCP tool allow-list and the capability policy. Denials return JSON-RPC error `-32003` and are audited.
 
-For the three [review operations](DEFENSE-REVIEWS.md) the audit log retains the target ID and output digest, not submitted observations or policy snapshots. A successful operation can return a negative review decision. Keep sanitized reports and request IDs under the operator’s evidence policy. Retrieval of the referenced knowledge requires its own authorization.
+For the [review operations](DEFENSE-REVIEWS.md) the audit log retains the target ID and output digest, not submitted observations or policy snapshots. A successful operation can return a negative review decision. Keep sanitized reports and request IDs under the operator’s evidence policy. Retrieval of the referenced knowledge requires its own authorization.
+
+`load_skill` logs only the validated logical name and resource, not the document. The two new comparison operations omit submitted snapshots. `loadable_only` restricts discovery to the caller’s approved profiles and requires both discovery and load access. An ordinary layer search still reveals catalog metadata. Restrict layer discovery separately when necessary. See [access guide](ACCESS-020.md).
 
 ## 4. Caller Identity
 
@@ -154,3 +162,7 @@ PYTHONPATH=src python3 -m unittest tests.test_secmind_mcp_server tests.test_secm
 PYTHONPATH=src python3 validation/validate-contracts.py
 ruff check src/secmind tests/test_secmind_mcp_server.py
 ```
+
+## 0.2.0 access additions
+
+`load_skill` targets `skill:<name>` and records only the approved name and resource. `knowledge_inventory` uses `layer:knowledge`. `check_inference_quota` targets `tool:inference-quota`; `check_export_fields` targets `tool:export-fields`. Their input snapshots are omitted from the audit. The output digest covers the original logical payload, not the transport envelope. See [access and compatibility](ACCESS-020.md).

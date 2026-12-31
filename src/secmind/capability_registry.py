@@ -13,9 +13,10 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .assets import ROOT
 from .capability_contract import CapabilityContract, legacy_contract
 
-DEFAULT_SKILL_INDEX = Path(__file__).resolve().parents[2] / "docs" / "skills" / "SKILL_INDEX.json"
+DEFAULT_SKILL_INDEX = ROOT / "docs" / "skills" / "SKILL_INDEX.json"
 
 TRACKS = ("red", "blue", "purple", "governance")
 
@@ -195,12 +196,26 @@ def capability_inventory(index: Mapping[str, Any] | None = None) -> dict[str, An
     }
 
 
+# Curated discovery terms for the independently loadable defense profiles.
+_SEARCH_TERMS = {
+    "agent-identity-isolation":"身份隔离 最小权限 delegation",
+    "agent-memory-isolation":"记忆隔离 上下文隔离 memory isolation",
+    "mcp-tool-access-review":"工具权限 数据范围 read-only",
+    "software-supply-chain-governance":"软件供应链 制品来源 supply chain provenance",
+    "kubernetes-hardening":"k8s pod admission 准入策略 容器加固",
+    "ai-asset-protection":"quota token budget AI 配额 资源限额",
+    "data-protection-engineering":"数据保护 日志脱敏 log redaction",
+    "incident-response-orchestration":"事件响应 恢复交接 incident recovery",
+}
+
+
 def search_capabilities(
     *,
     query: str = "",
     track: str | None = None,
     domain: str | None = None,
     layer: str = "skill",
+    permitted_names: frozenset[str] | None = None,
     limit: int = 50,
     index: Mapping[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
@@ -209,6 +224,8 @@ def search_capabilities(
     normalized_query = " ".join(query.lower().split())
     selected: list[Capability] = []
     for capability in build_capabilities(index):
+        if permitted_names is not None and capability.name not in permitted_names:
+            continue
         if capability.layer != layer:
             continue
         if track is not None and capability.track != track:
@@ -218,7 +235,8 @@ def search_capabilities(
         if normalized_query:
             haystack = (
                 f"{capability.name} {capability.description} "
-                f"{capability.domain} {capability.category}"
+                f"{capability.domain} {capability.category} "
+                f"{_SEARCH_TERMS.get(capability.name, '')}"
             ).lower()
             if normalized_query not in haystack:
                 continue

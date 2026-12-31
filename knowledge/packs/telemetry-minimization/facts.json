@@ -1,0 +1,14 @@
+{
+  "minimization": {
+    "value": "Exclude or transform sensitive values rather than routinely recording them.",
+    "applicability": "Event content and log export",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "review_question": "Which fields serve the approved purpose?"
+  },
+  "protection": {
+    "value": "Restrict log access and protect records during transfer and storage.",
+    "applicability": "Log sinks and archives",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+    "review_question": "Which destinations and readers are authorized?"
+  }
+}

@@ -149,7 +149,7 @@ The result records:
 
 The MCP `run_tool` operation uses the same runner and is additionally protected by the MCP tool allow-list and capability-level authorization.
 
-The current runner assumes a repository checkout. Packaging the root-level `tools/` and `knowledge/` manifests into a wheel is a later distribution milestone; the module entry point does not by itself make an installed package self-contained.
+The wheel contains the linter and eight reviewed skill directories. Checkout-only skills require a checkout for linting. See [the local installation guide](ACCESS-020.md) for the in-process quota and field comparators.
 
 ### Runner Boundary
 
@@ -158,3 +158,7 @@ This is a controlled read-only wrapper, not an OS sandbox. It is appropriate for
 ## MCP permission snapshot comparison
 
 `tool:mcp-permission-check` compares declared sets in memory, using `check_mcp_permissions` or local JSON on stdin. It is not a subprocess target for `run_tool`. See the [review guide](DEFENSE-REVIEWS.md) for its inputs, decisions and limitations.
+
+## 0.2.0 bounded comparisons
+
+The `check_inference_quota` and `check_export_fields` operations use in-process, bounded comparisons on explicit snapshots. No remote access, automatic action or generic subprocess execution. CLI and MCP input formats are in the [access guide](ACCESS-020.md). Their timeout fields describe the caller budget; there is no preemptive in-process timeout.

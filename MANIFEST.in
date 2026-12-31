@@ -1,0 +1,29 @@
+include VERSION docs/skills/SKILL_INDEX.json validation/skill-lint.py
+include knowledge/manifests/agent-memory-boundaries.json
+include knowledge/manifests/capability-contract.json
+include knowledge/manifests/inference-limits.json
+include knowledge/manifests/mcp-read-scope.json
+include knowledge/manifests/pod-admission.json
+include knowledge/manifests/release-provenance.json
+include knowledge/manifests/response-handoff.json
+include knowledge/manifests/telemetry-minimization.json
+include knowledge/packs/agent-memory-boundaries/facts.json
+include knowledge/packs/capability-contract/facts.json
+include knowledge/packs/inference-limits/facts.json
+include knowledge/packs/mcp-read-scope/facts.json
+include knowledge/packs/pod-admission/facts.json
+include knowledge/packs/release-provenance/facts.json
+include knowledge/packs/response-handoff/facts.json
+include knowledge/packs/telemetry-minimization/facts.json
+include tools/manifests/export-fields.json
+include tools/manifests/inference-quota.json
+include tools/manifests/mcp-permission-check.json
+include tools/manifests/skill-lint.json
+include skills/mcp-tool-access-review/SKILL.md skills/mcp-tool-access-review/guides/handoff.md skills/mcp-tool-access-review/test-cases.md skills/mcp-tool-access-review/payloads.md skills/mcp-tool-access-review/review.json
+include skills/agent-identity-isolation/SKILL.md skills/agent-identity-isolation/guides/handoff.md skills/agent-identity-isolation/test-cases.md skills/agent-identity-isolation/payloads.md skills/agent-identity-isolation/review.json
+include skills/agent-memory-isolation/SKILL.md skills/agent-memory-isolation/guides/handoff.md skills/agent-memory-isolation/test-cases.md skills/agent-memory-isolation/payloads.md skills/agent-memory-isolation/review.json
+include skills/software-supply-chain-governance/SKILL.md skills/software-supply-chain-governance/guides/handoff.md skills/software-supply-chain-governance/test-cases.md skills/software-supply-chain-governance/payloads.md skills/software-supply-chain-governance/review.json
+include skills/kubernetes-hardening/SKILL.md skills/kubernetes-hardening/guides/handoff.md skills/kubernetes-hardening/test-cases.md skills/kubernetes-hardening/payloads.md skills/kubernetes-hardening/review.json
+include skills/ai-asset-protection/SKILL.md skills/ai-asset-protection/guides/handoff.md skills/ai-asset-protection/test-cases.md skills/ai-asset-protection/payloads.md skills/ai-asset-protection/review.json
+include skills/data-protection-engineering/SKILL.md skills/data-protection-engineering/guides/handoff.md skills/data-protection-engineering/test-cases.md skills/data-protection-engineering/payloads.md skills/data-protection-engineering/review.json
+include skills/incident-response-orchestration/SKILL.md skills/incident-response-orchestration/guides/handoff.md skills/incident-response-orchestration/test-cases.md skills/incident-response-orchestration/payloads.md skills/incident-response-orchestration/review.json

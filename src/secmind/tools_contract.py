@@ -16,6 +16,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .assets import ROOT
 from .capability_contract import (
     AUTHORIZATION_MODES,
     RISK_LEVELS,
@@ -23,7 +24,7 @@ from .capability_contract import (
     TRACKS,
 )
 
-DEFAULT_MANIFEST_DIR = Path(__file__).resolve().parents[2] / "tools" / "manifests"
+DEFAULT_MANIFEST_DIR = ROOT / "tools" / "manifests"
 _TOOL_ID_RE = re.compile(r"^tool:[a-z0-9][a-z0-9._-]*$")
 _SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9._-]*$")
 

@@ -158,6 +158,9 @@ Implemented:
   - `search_knowledge`
   - `run_tool`
   - `review_controls`
+  - `load_skill`
+  - `check_inference_quota`
+  - `check_export_fields`
   - `check_mcp_permissions`
   - `knowledge_freshness`
 - Knowledge: `src/secmind/knowledge_contract.py`
@@ -166,12 +169,12 @@ Implemented:
 
 Current state:
 
-- 157 SKILL records are represented.
-- 23 skills have explicit contract-complete metadata.
-- 134 imported skills are marked as draft and contract-incomplete.
-- 2 Tool manifests are represented. Only skill lint is allowed through the subprocess runner; policy comparison runs in memory.
-- 4 Knowledge packs cover internal rules, read scope, memory and provenance.
-- The capability graph has 164 records and 47 dependency edges, with 0 errors and 78 review warnings.
+- 161 SKILL records are represented.
+- 30 skills have explicit contract-complete metadata.
+- 131 imported skills are marked as draft and contract-incomplete.
+- 4 Tool manifests are represented. Only skill lint is allowed through the subprocess runner; policy comparison runs in memory.
+- 8 Knowledge packs cover internal rules and seven scoped defensive topics.
+- The capability graph has 174 records and 56 dependency edges, with 0 errors and 78 review warnings.
 - The MCP is read-only, deterministic, protected by tool and capability authorization, audited with a hash chain, and exposes dependency checks.
 
 See [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) and [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md).

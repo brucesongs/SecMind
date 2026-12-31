@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "asset_owner": "Tie the approved model deployment, tenant, period and unit to a named budget owner.",
+    "quota_scope": "Compare normalised token ceilings only for the same deployment and time window. A higher ceiling than approved fails.",
+    "enforced_limit": "Check the supplied over-limit decision for a mandatory hard cap. Notification alone fails; absent records are unknown.",
+    "normal_use": "Confirm normal work remains available and that budget events reach the accountable team."
+  },
+  "owner": "Model service and budget owners",
+  "response": "Request owner review of the effective limit and cost notification path. Verify ordinary work remains available.",
+  "sources": [
+    "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/"
+  ],
+  "signals": {
+    "enforced_limit": {
+      "cap_applied": "pass",
+      "alert_only": "fail",
+      "decision_unavailable": "unknown"
+    }
+  }
+}

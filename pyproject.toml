@@ -4,13 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "secmind"
-version = "0.1.0a4"
+version = "0.2.0"
 description = "Security Agent Capability Kit — SKILL, MCP, Tools, and Knowledge"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["PyYAML>=6,<7"]
 
 [project.scripts]
+secmind-check = "secmind.baselines:main"
 secmind-mcp = "secmind.mcp_server:main"
 secmind-tool = "secmind.tool_runner:main"
 

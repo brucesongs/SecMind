@@ -47,8 +47,8 @@ class VersionCompatibilityTests(unittest.TestCase):
 class DependencyResolutionTests(unittest.TestCase):
     def test_repository_graph_resolves_without_errors(self):
         report = dependency_report()
-        self.assertEqual(report.total_capabilities, 164)
-        self.assertEqual(report.total_dependencies, 47)
+        self.assertEqual(report.total_capabilities, 174)
+        self.assertEqual(report.total_dependencies, 56)
         self.assertTrue(report.ok)
         self.assertIn("skill:cloud-posture-hardening", report.resolved_order)
         self.assertIn("tool:skill-lint", report.resolved_order)

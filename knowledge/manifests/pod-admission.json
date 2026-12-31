@@ -1,0 +1,44 @@
+{
+  "id": "knowledge:pod-admission",
+  "name": "Kubernetes namespace admission review guidance",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.2.0",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Assess Pod Security Admission enforcement and exceptions for one namespace from supplied records.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "Kubernetes: Pod Security Admission (stable since v1.25)",
+      "source_type": "external-guidance",
+      "path_or_url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+      "citation_strength": "strong",
+      "reviewed_on": "2026-12-31",
+      "review_days": 30
+    }
+  ],
+  "facts_file": "knowledge/packs/pod-admission/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "Pod admission with an enabled controller",
+    "Workload resource creation",
+    "Namespace policy review"
+  ],
+  "counterexamples": [
+    "A workload template warning does not prove a Pod was rejected. This does not evaluate RBAC, runtime or network controls."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_knowledge_freshness tests.test_defense_reviews",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/pod-admission.json"
+  ],
+  "limitations": [
+    "The local examples are not a compliance certificate or a live test.",
+    "Warnings alone can leave a required policy unenforced."
+  ],
+  "contract_compliant": true
+}

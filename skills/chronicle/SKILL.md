@@ -23,7 +23,28 @@ metadata:
   guide_count: 5
   mitre: "N/A (non-attack meta skill)"
   last_reviewed: "2026-09-04"
+secmind_contract:
+  layer: skill
+  track: governance
+  status: review
+  risk_level: medium
+  authorization: operator-approval
+  owner: SecMind Governance Review
+  limitations:
+  - Review a redacted event index against the approved retention and audience policy.
+  - Only preselected events in one approved scope may be summarized. No raw conversations, automatic capture or background
+    writes.
+  - Metadata only; no imported runtime, scripts or file access approved.
+  validation:
+  - PYTHONPATH=src python3 -m unittest tests.test_access
+  - python3 validation/skill-lint.py --skill chronicle
+  - python3 validation/validate-testcases.py --skill chronicle
+  dependencies:
+  - knowledge:telemetry-minimization
+  contract_compliant: true
 ---
+
+> SecMind metadata review (2026-12-31): Review a redacted event index against the approved retention and audience policy. Only preselected events in one approved scope may be summarized. No raw conversations, automatic capture or background writes. Imported tool lists are historical, not grants. The host must obtain operator approval.
 
 
 

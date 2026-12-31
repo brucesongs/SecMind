@@ -1,11 +1,11 @@
 # SecMind 域覆盖矩阵
 
-> **版本**: 0.1.0a4 | **生成日期**: 2026-12-31 | **SKILL 总数**: 157 / **域数**: 23
+> **版本**: 0.2.0 | **生成日期**: 2026-12-31 | **SKILL 总数**: 161 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 | 域 | SKILL 数 | Defense Triple 完整 | 豁免 | SKILL 清单 |
 |------|---------|--------------------|------|-----------|
-| defense-detection | 14 | 14/14 (100%) | — | agent-identity-isolation, agent-memory-isolation, agentic-offensive-framework-detection, api-abuse-detection, cloud-posture-hardening, deception-honeypot, detection-engineering, identity-governance-hardening, logging-monitoring, mcp-tool-access-review, network-detection-engineering, software-supply-chain-governance, threat-hunting, web-appsec-hardening |
+| defense-detection | 18 | 18/18 (100%) | — | agent-identity-isolation, agent-memory-isolation, agentic-offensive-framework-detection, ai-asset-protection, api-abuse-detection, cloud-posture-hardening, data-protection-engineering, deception-honeypot, detection-engineering, identity-governance-hardening, incident-response-orchestration, kubernetes-hardening, logging-monitoring, mcp-tool-access-review, network-detection-engineering, software-supply-chain-governance, threat-hunting, web-appsec-hardening |
 | web-appsec | 14 | 14/14 (100%) | — | api-auth-signing-bypass, api-security, cms-framework-attack, command-injection-advanced, file-inclusion, insecure-design, security-misconfiguration, web-access-control, web-auth-bypass, web-deserialization, web-sqli, web-ssrf, web-xss, web-xxe |
 | ai-security | 11 | 11/11 (100%) | — | agent-memory-context-poisoning, agentic-identity-trust-abuse, agentic-pentest, ai-agent-framework-attack, ai-agent-security, ai-fuzzing, ai-safety-redteam-advanced, ai-security, eu-ai-act-compliance-redteam, llm-red-team, llmjacking-ai-asset-abuse |
 | assessment-workflow | 11 | 8/8 (100%) | 3 | browser-qa, docker-patterns, engagement-manager, pentest-reporting, repo-scan, search-first, security-bounty-hunter, security-review, terminal-ops, tool-mastery, vulnerability-assessment |

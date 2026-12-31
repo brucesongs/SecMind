@@ -23,7 +23,28 @@ metadata:
   guide_count: 8
   mitre: "N/A (non-attack meta skill)"
   last_reviewed: "2026-11-16"
+secmind_contract:
+  layer: skill
+  track: governance
+  status: review
+  risk_level: medium
+  authorization: operator-approval
+  owner: SecMind Governance Review
+  limitations:
+  - Review sanitized technical documentation for supported claims, scope and audience.
+  - Drafts are not disclosure or publication authority. No external distribution or raw evidence; require human review before
+    release.
+  - Metadata only; no imported runtime, scripts or file access approved.
+  validation:
+  - PYTHONPATH=src python3 -m unittest tests.test_access
+  - python3 validation/skill-lint.py --skill article-writing
+  - python3 validation/validate-testcases.py --skill article-writing
+  dependencies:
+  - knowledge:telemetry-minimization
+  contract_compliant: true
 ---
+
+> SecMind metadata review (2026-12-31): Review sanitized technical documentation for supported claims, scope and audience. Drafts are not disclosure or publication authority. No external distribution or raw evidence; require human review before release. Imported tool lists are historical, not grants. The host must obtain operator approval.
 
 
 

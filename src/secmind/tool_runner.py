@@ -11,18 +11,21 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shlex
 import subprocess
+import sys
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .assets import ROOT
 from .capability_authorization import CapabilityAuthorizationPolicy
 from .tools_contract import ToolContract, load_tool_manifests
 
-DEFAULT_ROOT = Path(__file__).resolve().parents[2]
+DEFAULT_ROOT = ROOT
 
 
 class ToolRunnerError(ValueError):
@@ -104,7 +107,9 @@ def _validate_arguments(manifest: ToolContract, arguments: Mapping[str, Any]) ->
             raise ToolRunnerError(f"{field} must be an object")
         enum_values = field_schema.get("enum")
         if isinstance(enum_values, (list, tuple)) and value not in enum_values:
-            raise ToolRunnerError(f"{field} must be one of: {', '.join(map(str, enum_values))}")
+            raise ToolRunnerError(
+                f"{field} must be one of: {', '.join(map(str, enum_values))}"
+            )
         if isinstance(value, (int, float)) and not isinstance(value, bool):
             minimum = field_schema.get("minimum")
             maximum = field_schema.get("maximum")
@@ -115,10 +120,14 @@ def _validate_arguments(manifest: ToolContract, arguments: Mapping[str, Any]) ->
         if isinstance(value, str):
             minimum_length = field_schema.get("minLength")
             if minimum_length is not None and len(value) < int(minimum_length):
-                raise ToolRunnerError(f"{field} must have at least {minimum_length} characters")
+                raise ToolRunnerError(
+                    f"{field} must have at least {minimum_length} characters"
+                )
 
 
-def _build_command(manifest: ToolContract, arguments: Mapping[str, Any]) -> tuple[str, ...]:
+def _build_command(
+    manifest: ToolContract, arguments: Mapping[str, Any]
+) -> tuple[str, ...]:
     try:
         command = tuple(shlex.split(manifest.command))
     except ValueError as exc:
@@ -148,7 +157,9 @@ class ToolRunner:
 
     def _get_manifest(self, tool_id: str) -> ToolContract:
         if tool_id != "tool:skill-lint":
-            raise ToolRunnerError(f"unknown tool: {tool_id} (not approved for subprocess execution)")
+            raise ToolRunnerError(
+                f"unknown tool: {tool_id} (not approved for subprocess execution)"
+            )
         manifests = load_tool_manifests(self.root / "tools" / "manifests")
         for manifest in manifests:
             if manifest.id == tool_id:
@@ -161,16 +172,23 @@ class ToolRunner:
         arguments: Mapping[str, Any] | None = None,
     ) -> ToolRunResult:
         manifest = self._get_manifest(tool_id)
-        policy = self.authorization_policy or CapabilityAuthorizationPolicy.from_environment()
+        policy = (
+            self.authorization_policy
+            or CapabilityAuthorizationPolicy.from_environment()
+        )
         authorization = policy.authorize((manifest.id,))
         if not authorization.allowed:
             raise ToolRunnerError(authorization.reason)
         if manifest.status == "deprecated":
             raise ToolRunnerError(f"tool is deprecated: {tool_id}")
         if manifest.authorization != "read-only":
-            raise ToolRunnerError(f"tool requires non-read-only authorization: {tool_id}")
+            raise ToolRunnerError(
+                f"tool requires non-read-only authorization: {tool_id}"
+            )
         if manifest.side_effects:
-            raise ToolRunnerError(f"side-effecting tool is not executable by this runner: {tool_id}")
+            raise ToolRunnerError(
+                f"side-effecting tool is not executable by this runner: {tool_id}"
+            )
         if manifest.retry_policy != "no-retry":
             raise ToolRunnerError(f"unsupported retry policy: {manifest.retry_policy}")
         if manifest.timeout_seconds <= 0:
@@ -178,7 +196,13 @@ class ToolRunner:
 
         args = dict(arguments or {})
         _validate_arguments(manifest, args)
+        if "skill" in args and not re.fullmatch(
+            r"[a-z0-9][a-z0-9-]{0,95}", args["skill"]
+        ):
+            raise ToolRunnerError("expected exact skill slug")
         command = _build_command(manifest, args)
+        if command[:2] != ("python3", "validation/skill-lint.py"):
+            raise ToolRunnerError("unapproved linter command")
         started = time.monotonic()
         timed_out = False
         exit_code: int | None = None
@@ -186,7 +210,7 @@ class ToolRunner:
         stderr = ""
         try:
             completed = subprocess.run(
-                command,
+                (sys.executable, *command[1:]),
                 cwd=self.root,
                 capture_output=True,
                 text=True,
@@ -226,7 +250,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tool_id", help="Tool manifest ID, for example tool:skill-lint")
     parser.add_argument("--skill", help="Optional exact skill directory name")
-    parser.add_argument("--json", action="store_true", help="Emit machine-readable report")
+    parser.add_argument(
+        "--json", action="store_true", help="Emit machine-readable report"
+    )
     args = parser.parse_args()
     runner = ToolRunner()
     arguments: dict[str, Any] = {}

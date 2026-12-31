@@ -6,28 +6,28 @@
 
 | Track | Count | Share |
 |---|---:|---:|
-| red | 96 | 61.1% |
-| blue | 25 | 15.9% |
-| purple | 28 | 17.8% |
-| governance | 8 | 5.1% |
-| **Total** | **157** | **100.0%** |
+| red | 96 | 59.6% |
+| blue | 29 | 18.0% |
+| purple | 28 | 17.4% |
+| governance | 8 | 5.0% |
+| **Total** | **161** | **100.0%** |
 
-**Contract-complete capabilities**: 23 / 157 (14.6%)
+**Contract-complete capabilities**: 30 / 161 (18.6%)
 
 ## Contract Status
 
 | Status | Count |
 |---|---:|
-| draft | 134 |
-| review | 23 |
+| draft | 131 |
+| review | 30 |
 
 ## Risk Levels
 
 | Risk level | Count |
 |---|---:|
 | high | 96 |
-| low | 8 |
-| medium | 53 |
+| low | 5 |
+| medium | 60 |
 
 ## Track Definitions
 
@@ -44,9 +44,9 @@
 
 `5g-6g-telecom-attack-advanced`, `5g-telecom-attack`, `ad-cs-abuse`, `ad-ldap-attack`, `agent-memory-context-poisoning`, `agentic-identity-trust-abuse`, `agentic-pentest`, `ai-agent-framework-attack`, `ai-agent-supply-chain-attack`, `ai-safety-redteam-advanced`, `api-auth-signing-bypass`, `api-security`, `automotive-vehicle-security`, `av-edr-evasion`, `binary-reverse`, `blockchain-l2-attack`, `blockchain-web3`, `bluetooth-rfid-nfc`, `ci-cd-supply-chain-attack`, `cloud-identity-attack`, `cms-framework-attack`, `command-injection-advanced`, `concurrency-exploitation`, `confidential-computing-attack`, `cps-attack`, `crypto-attacks`, `cspm-casb-attack`, `data-exfiltration-attack`, `data-loss-prevention-bypass`, `data-platform-attack`, `database-attack`, `dns-attacks`, `edge-computing-attack`, `email-protocol-attack`, `email-security-deep`, `embedded-rtos-security`, `exploit-development`, `file-inclusion`, `firmware-reverse`, `game-anticheat-bypass`, `hardware-security`, `hardware-side-channel-advanced`, `hf-vhf-radio-attack`, `hsm-attack`, `hypervisor-introspection`, `ics-fieldbus-attack`, `identity-provider-attack`, `insecure-design`, `inter-agent-protocol-abuse`, `iot-pentest`, `kubernetes-attack`, `llm-red-team`, `llmjacking-ai-asset-abuse`, `macos-security`, `mainframe-security`, `malware-analysis-advanced`, `mobile-app-instrumentation`, `mobile-security`, `network-pentest`, `network-sniffing-mitm`, `network-tunneling-proxy`, `open-banking-attack`, `pam-privilege-attack`, `password-attack`, `patch-to-poc-pipeline`, `payload-generation`, `payment-security`, `physical-security-testing`, `post-exploitation`, `post-quantum-migration-attack`, `pqc-implementation-attack`, `privilege-escalation`, `protocol-state-exploitation`, `quantum-crypto-attack`, `red-team-infrastructure`, `reverse-engineering-advanced`, `sase-sse-attack`, `satellite-leo-security`, `scada-ics-security`, `sdr-rf-attack`, `secret-management-attack`, `security-misconfiguration`, `social-engineering`, `storage-san-attack`, `supply-chain-security`, `uav-drone-security`, `voip-sip-attack`, `vpn-attack`, `web-access-control`, `web-auth-bypass`, `web-deserialization`, `web-sqli`, `web-ssrf`, `web-xss`, `web-xxe`, `wifi-pentest`
 
-### Blue (25)
+### Blue (29)
 
-`agent-identity-isolation`, `agent-memory-isolation`, `agentic-attack-forensics`, `agentic-offensive-framework-detection`, `ai-agent-security`, `ai-security`, `anti-forensics`, `api-abuse-detection`, `cloud-posture-hardening`, `cloud-security`, `container-security`, `deception-honeypot`, `detection-engineering`, `digital-forensics`, `edge-computing-security`, `gitops-security`, `identity-governance-hardening`, `logging-monitoring`, `mcp-plugin-integrity-audit`, `mcp-tool-access-review`, `network-detection-engineering`, `software-supply-chain-governance`, `steganography`, `threat-hunting`, `web-appsec-hardening`
+`agent-identity-isolation`, `agent-memory-isolation`, `agentic-attack-forensics`, `agentic-offensive-framework-detection`, `ai-agent-security`, `ai-asset-protection`, `ai-security`, `anti-forensics`, `api-abuse-detection`, `cloud-posture-hardening`, `cloud-security`, `container-security`, `data-protection-engineering`, `deception-honeypot`, `detection-engineering`, `digital-forensics`, `edge-computing-security`, `gitops-security`, `identity-governance-hardening`, `incident-response-orchestration`, `kubernetes-hardening`, `logging-monitoring`, `mcp-plugin-integrity-audit`, `mcp-tool-access-review`, `network-detection-engineering`, `software-supply-chain-governance`, `steganography`, `threat-hunting`, `web-appsec-hardening`
 
 ### Purple (28)
 
@@ -58,7 +58,7 @@
 
 ## Contract-Complete Capabilities
 
-`ad-cs-abuse`, `agent-identity-isolation`, `agent-memory-isolation`, `api-abuse-detection`, `api-security`, `cloud-posture-hardening`, `cloud-security`, `container-security`, `identity-governance-hardening`, `identity-provider-attack`, `kubernetes-attack`, `mcp-plugin-integrity-audit`, `mcp-tool-access-review`, `network-detection-engineering`, `network-pentest`, `network-sniffing-mitm`, `pam-privilege-attack`, `software-supply-chain-governance`, `vpn-attack`, `web-appsec-hardening`, `web-sqli`, `web-ssrf`, `web-xss`
+`ad-cs-abuse`, `agent-identity-isolation`, `agent-memory-isolation`, `ai-asset-protection`, `api-abuse-detection`, `api-security`, `article-writing`, `chronicle`, `cloud-posture-hardening`, `cloud-security`, `container-security`, `data-protection-engineering`, `identity-governance-hardening`, `identity-provider-attack`, `incident-response-orchestration`, `knowledge-ops`, `kubernetes-attack`, `kubernetes-hardening`, `mcp-plugin-integrity-audit`, `mcp-tool-access-review`, `network-detection-engineering`, `network-pentest`, `network-sniffing-mitm`, `pam-privilege-attack`, `software-supply-chain-governance`, `vpn-attack`, `web-appsec-hardening`, `web-sqli`, `web-ssrf`, `web-xss`
 
 ## Machine-Readable Contract
 

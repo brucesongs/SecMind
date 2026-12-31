@@ -2,7 +2,15 @@
 
 Older kali-claw and pre-reposition history remains available in Git history. This file now records SecMind product releases only.
 
-## Unreleased
+## 2026-12-31 — SecMind 0.2.0
+
+> Version: `0.2.0`
+
+- Introduce bounded full-text access for eight defensive profiles via `load_skill`, optional bilingual discovery terms, and caller-aware `loadable_only` filtering. The other catalog entries remain metadata, not executable instructions.
+- Add four blue profiles, four sourced Knowledge packs, two in-memory comparators and three governance metadata reviews. Add wheel packaging, five synthetic examples and two SDK adapters.
+- Align stdio initialization with protocol 2025-11-25, suppress notification replies, expose authorized tools and map knowledge inventory to the knowledge layer. List operations keep legacy text arrays; structured outputs use an `items` object.
+
+### Also included since 0.1.0a4
 
 - Add four read-only blue skills covering MCP data scope, delegated identity, memory isolation and release governance. `review_controls` evaluates sanitized observations against the selected profile.
 - Add `tool:mcp-permission-check` for offline exact policy comparisons via stdin or `check_mcp_permissions`. Subprocess execution stays limited to the existing skill linter.

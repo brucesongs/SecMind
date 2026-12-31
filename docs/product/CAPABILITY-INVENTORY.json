@@ -1,8 +1,8 @@
 {
-  "total": 157,
+  "total": 161,
   "by_track": {
     "red": 96,
-    "blue": 25,
+    "blue": 29,
     "purple": 28,
     "governance": 8
   },
@@ -14,7 +14,7 @@
     "cloud-container": 11,
     "crypto-attack": 4,
     "data-attack": 4,
-    "defense-detection": 14,
+    "defense-detection": 18,
     "exploit-development": 6,
     "fintech-blockchain": 4,
     "forensics": 4,
@@ -32,15 +32,15 @@
     "wireless-telecom": 7
   },
   "by_status": {
-    "draft": 134,
-    "review": 23
+    "draft": 131,
+    "review": 30
   },
   "by_risk_level": {
     "high": 96,
-    "low": 8,
-    "medium": 53
+    "low": 5,
+    "medium": 60
   },
-  "contract_compliant": 23,
+  "contract_compliant": 30,
   "capabilities": [
     {
       "id": "skill:5g-6g-telecom-attack-advanced",
@@ -468,6 +468,38 @@
       }
     },
     {
+      "id": "skill:ai-asset-protection",
+      "name": "ai-asset-protection",
+      "layer": "skill",
+      "track": "blue",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "description": "Review AI endpoint ownership, token budgets and usage monitoring for one tenant and time window.",
+      "last_reviewed": "2026-12-31",
+      "contract": {
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Billing alerts are not evidence of a hard cap. Numeric token limits are local policy, not OWASP defaults.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill ai-asset-protection",
+          "python3 validation/validate-payloads.py --skill ai-asset-protection",
+          "python3 validation/validate-testcases.py --skill ai-asset-protection",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:inference-limits"
+        ],
+        "contract_compliant": true
+      }
+    },
+    {
       "id": "skill:ai-fuzzing",
       "name": "ai-fuzzing",
       "layer": "skill",
@@ -705,18 +737,24 @@
       "description": "Transform technical findings into clear, structured written content: penetration test reports, vulnerability disclosures, security blog posts, and technical documentation.",
       "last_reviewed": "2026-11-16",
       "contract": {
-        "status": "draft",
-        "risk_level": "low",
-        "authorization": "read-only",
-        "owner": "SecMind Capability Team",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "operator-approval",
+        "owner": "SecMind Governance Review",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Review sanitized technical documentation for supported claims, scope and audience.",
+          "Drafts are not disclosure or publication authority. No external distribution or raw evidence; require human review before release.",
+          "Metadata only; no imported runtime, scripts or file access approved."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_access",
+          "python3 validation/skill-lint.py --skill article-writing",
+          "python3 validation/validate-testcases.py --skill article-writing"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "knowledge:telemetry-minimization"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -977,18 +1015,24 @@
       "description": "A system for recording, indexing, and distilling knowledge from agent lifecycle events. Through a three-layer document system (overview -> detailed records -> knowledge distillation), raw conversation events are transformed into reusable experience.",
       "last_reviewed": "2026-09-04",
       "contract": {
-        "status": "draft",
-        "risk_level": "low",
-        "authorization": "read-only",
-        "owner": "SecMind Capability Team",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "operator-approval",
+        "owner": "SecMind Governance Review",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Review a redacted event index against the approved retention and audience policy.",
+          "Only preselected events in one approved scope may be summarized. No raw conversations, automatic capture or background writes.",
+          "Metadata only; no imported runtime, scripts or file access approved."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_access",
+          "python3 validation/skill-lint.py --skill chronicle",
+          "python3 validation/validate-testcases.py --skill chronicle"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "knowledge:telemetry-minimization"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -1624,6 +1668,38 @@
         ],
         "dependencies": [],
         "contract_compliant": false
+      }
+    },
+    {
+      "id": "skill:data-protection-engineering",
+      "name": "data-protection-engineering",
+      "layer": "skill",
+      "track": "blue",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "description": "Review permitted log fields, minimization, transfer scope and retention for a sanitized telemetry export.",
+      "last_reviewed": "2026-12-31",
+      "contract": {
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Approved field names alone do not establish that free text is free of sensitive data. This is not a legal assessment.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill data-protection-engineering",
+          "python3 validation/validate-payloads.py --skill data-protection-engineering",
+          "python3 validation/validate-testcases.py --skill data-protection-engineering",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:telemetry-minimization"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -2509,6 +2585,38 @@
       }
     },
     {
+      "id": "skill:incident-response-orchestration",
+      "name": "incident-response-orchestration",
+      "layer": "skill",
+      "track": "blue",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "description": "Assess a sanitized incident handoff for scope, ownership, recovery verification and follow-up. No workflow execution.",
+      "last_reviewed": "2026-12-31",
+      "contract": {
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "A closed ticket is not a service health signal. This profile never sends notifications or performs containment.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill incident-response-orchestration",
+          "python3 validation/validate-payloads.py --skill incident-response-orchestration",
+          "python3 validation/validate-testcases.py --skill incident-response-orchestration",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:response-handoff"
+        ],
+        "contract_compliant": true
+      }
+    },
+    {
       "id": "skill:insecure-design",
       "name": "insecure-design",
       "layer": "skill",
@@ -2613,18 +2721,24 @@
       "description": "Build and maintain structured, persistent knowledge graphs across sessions. Knowledge-ops transforms ephemeral session findings into reusable intelligence — connecting entities, tracking confidence over time, and enabling recall across engagements.",
       "last_reviewed": "2026-11-16",
       "contract": {
-        "status": "draft",
-        "risk_level": "low",
-        "authorization": "read-only",
-        "owner": "SecMind Capability Team",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "operator-approval",
+        "owner": "SecMind Governance Review",
         "limitations": [
-          "Imported legacy skill; full SecMind contract metadata has not been reviewed."
+          "Review provenance, conflicts and expiration of sanitized knowledge units from one approved project.",
+          "Do not merge projects, read private session history or persist records without a separate approval. Repetition is not independent corroboration.",
+          "Metadata only; no imported runtime, scripts or file access approved."
         ],
         "validation": [
-          "SecMind capability registry inventory check"
+          "PYTHONPATH=src python3 -m unittest tests.test_access",
+          "python3 validation/skill-lint.py --skill knowledge-ops",
+          "python3 validation/validate-testcases.py --skill knowledge-ops"
         ],
-        "dependencies": [],
-        "contract_compliant": false
+        "dependencies": [
+          "knowledge:capability-contract"
+        ],
+        "contract_compliant": true
       }
     },
     {
@@ -2659,6 +2773,38 @@
           "skill:cloud-native-vuln-research",
           "skill:privilege-escalation",
           "skill:post-exploitation"
+        ],
+        "contract_compliant": true
+      }
+    },
+    {
+      "id": "skill:kubernetes-hardening",
+      "name": "kubernetes-hardening",
+      "layer": "skill",
+      "track": "blue",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.2.0",
+      "description": "Assess Pod Security Admission enforcement and exceptions for one namespace from supplied records.",
+      "last_reviewed": "2026-12-31",
+      "contract": {
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "A workload template warning does not prove a Pod was rejected. This does not evaluate RBAC, runtime or network controls.",
+          "Use sanitized observations only. No production access."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill kubernetes-hardening",
+          "python3 validation/validate-payloads.py --skill kubernetes-hardening",
+          "python3 validation/validate-testcases.py --skill kubernetes-hardening",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+        ],
+        "dependencies": [
+          "knowledge:pod-admission"
         ],
         "contract_compliant": true
       }

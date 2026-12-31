@@ -1,0 +1,43 @@
+{
+  "id": "knowledge:response-handoff",
+  "name": "Incident response handoff review guidance",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.2.0",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Assess a sanitized incident handoff for scope, ownership, recovery verification and follow-up. No workflow execution.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "NIST SP 800-61 Rev. 3 (April 2025)",
+      "source_type": "external-guidance",
+      "path_or_url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "citation_strength": "strong",
+      "reviewed_on": "2026-12-31",
+      "review_days": 90
+    }
+  ],
+  "facts_file": "knowledge/packs/response-handoff/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "Organizational response planning",
+    "Post-incident evaluation"
+  ],
+  "counterexamples": [
+    "A closed ticket is not a service health signal. This profile never sends notifications or performs containment."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_knowledge_freshness tests.test_defense_reviews",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/response-handoff.json"
+  ],
+  "limitations": [
+    "The local examples are not a compliance certificate or a live test.",
+    "An administrative closure can precede validated service recovery."
+  ],
+  "contract_compliant": true
+}
