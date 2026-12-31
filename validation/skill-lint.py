@@ -22,10 +22,9 @@ import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Optional
+from typing import Any
 
 import yaml
-
 
 REQUIRED_YAML_FIELDS = ["name", "description", "version", "compatibility", "allowed-tools", "metadata"]
 REQUIRED_METADATA_FIELDS = ["domain", "last_reviewed"]
@@ -47,7 +46,7 @@ class LintFinding:
     code: str
     message: str
     skill: str = ""
-    fix: Optional[str] = None
+    fix: str | None = None
 
 
 @dataclass
@@ -68,7 +67,7 @@ class LintReport:
         return sum(1 for f in self.findings if f.severity == "WARN")
 
 
-def parse_frontmatter(content: str) -> tuple[Optional[dict[str, Any]], Optional[str]]:
+def parse_frontmatter(content: str) -> tuple[dict[str, Any] | None, str | None]:
     """Return (parsed_yaml, raw_text) or (None, None) if missing/malformed."""
     fm_match = FRONTMATTER_RE.match(content)
     if not fm_match:
@@ -97,7 +96,7 @@ def lint_skill(skill_dir: Path) -> LintReport:
     content = skill_file.read_text(encoding="utf-8", errors="replace")
 
     # 1. YAML frontmatter (parse + field presence)
-    fm, fm_text = parse_frontmatter(content)
+    fm, _ = parse_frontmatter(content)
     if fm is None:
         report.findings.append(LintFinding("ERROR", "MISSING_FRONTMATTER",
                                            "YAML frontmatter (--- block) is missing or malformed"))
@@ -129,11 +128,11 @@ def lint_skill(skill_dir: Path) -> LintReport:
     required_sections = REQUIRED_SECTIONS if defense_required else ["## Summary"]
 
     # Pre-compute Methodology size for Practical Steps relaxation
-    method_match = re.search(r'^## Methodology\s*\n(.*?)(?=^## |\Z)', content, re.M | re.DOTALL)
+    method_match = re.search(r'^## Methodology\s*\n(.*?)(?=^## |\Z)', content, re.MULTILINE | re.DOTALL)
     method_lines = len(method_match.group(1).strip().split('\n')) if method_match else 0
 
     for section in required_sections:
-        if re.search(rf'^{re.escape(section)}', content, re.M):
+        if re.search(rf'^{re.escape(section)}', content, re.MULTILINE):
             continue
         # Relax Practical Steps when Methodology is detailed (≥50 lines)
         if section == "## Practical Steps" and method_lines >= 50:
@@ -151,9 +150,9 @@ def lint_skill(skill_dir: Path) -> LintReport:
                                            skill_name))
     else:
         # Detect heading-level regressions (H2 instead of H3) for Defense Perspective
-        h2_dp = re.search(r"^## Defense Perspective\s*$", content, re.M)
+        h2_dp = re.search(r"^## Defense Perspective\s*$", content, re.MULTILINE)
         for name, pattern in DEFENSE_TRIPLE_STRICT.items():
-            if not re.search(pattern, content, re.M):
+            if not re.search(pattern, content, re.MULTILINE):
                 if name == "Defense Perspective" and h2_dp:
                     report.findings.append(LintFinding("ERROR", "DEFENSE_PERSPECTIVE_WRONG_LEVEL",
                                                        "Defense Perspective uses H2 (##) but should be H3 (###) under ## Defense Triple",

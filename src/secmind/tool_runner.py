@@ -14,13 +14,13 @@ import json
 import shlex
 import subprocess
 import time
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping
+from typing import Any
 
 from .capability_authorization import CapabilityAuthorizationPolicy
 from .tools_contract import ToolContract, load_tool_manifests
-
 
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
 

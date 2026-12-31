@@ -5,10 +5,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import date, datetime, timedelta, timezone
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any
 
 from .capability_contract import (
     AUTHORIZATION_MODES,
@@ -16,7 +17,6 @@ from .capability_contract import (
     STATUSES,
     TRACKS,
 )
-
 
 DEFAULT_MANIFEST_DIR = Path(__file__).resolve().parents[2] / "knowledge" / "manifests"
 DEFAULT_ROOT = Path(__file__).resolve().parents[2]
@@ -88,7 +88,7 @@ def _validate_relative_path(value: str, field: str) -> None:
 def _validate_source_path(value: str) -> None:
     """Reject local absolute and traversal paths while permitting URLs."""
 
-    if value.startswith("file://") or value.startswith("/") or _WINDOWS_ABSOLUTE_PATH_RE.match(value):
+    if value.startswith(("file://", "/")) or _WINDOWS_ABSOLUTE_PATH_RE.match(value):
         raise KnowledgeContractError(
             "source citation path_or_url must not be an absolute local path"
         )
@@ -212,7 +212,7 @@ class KnowledgeContract:
         _validate_date(self.freshness_date, "freshness_date")
 
     @classmethod
-    def from_mapping(cls, data: Mapping[str, Any]) -> "KnowledgeContract":
+    def from_mapping(cls, data: Mapping[str, Any]) -> KnowledgeContract:
         if not isinstance(data, Mapping):
             raise KnowledgeContractError("knowledge manifest must be an object")
 
@@ -435,7 +435,7 @@ def source_freshness(
     manifest: KnowledgeContract, *, today: date | None = None
 ) -> dict[str, Any]:
     """Calculate independent review deadlines. No remote fetch or automatic renewal."""
-    day = today or datetime.now(timezone.utc).date()
+    day = today or datetime.now(UTC).date()
     rows = []
     for source in manifest.source_citations:
         due = None

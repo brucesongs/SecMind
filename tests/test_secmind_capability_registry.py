@@ -14,7 +14,6 @@ from secmind.capability_registry import (
     search_capabilities,
 )
 
-
 P0_BLUE_SKILLS = (
     "api-abuse-detection",
     "cloud-posture-hardening",

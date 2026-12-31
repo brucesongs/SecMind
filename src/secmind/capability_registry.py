@@ -8,12 +8,12 @@ assignment must stay stable for packaging and audit.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any
 
 from .capability_contract import CapabilityContract, legacy_contract
-
 
 DEFAULT_SKILL_INDEX = Path(__file__).resolve().parents[2] / "docs" / "skills" / "SKILL_INDEX.json"
 
@@ -216,13 +216,9 @@ def search_capabilities(
         if domain is not None and capability.domain != domain:
             continue
         if normalized_query:
-            haystack = " ".join(
-                (
-                    capability.name,
-                    capability.description,
-                    capability.domain,
-                    capability.category,
-                )
+            haystack = (
+                f"{capability.name} {capability.description} "
+                f"{capability.domain} {capability.category}"
             ).lower()
             if normalized_query not in haystack:
                 continue

@@ -8,7 +8,6 @@ from secmind.tools_contract import (
     load_tool_manifests,
 )
 
-
 SEED_MANIFEST = Path(__file__).resolve().parents[1] / "tools" / "manifests" / "skill-lint.json"
 
 

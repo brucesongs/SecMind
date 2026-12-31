@@ -10,10 +10,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any
 
 from .capability_contract import (
     AUTHORIZATION_MODES,
@@ -21,7 +22,6 @@ from .capability_contract import (
     STATUSES,
     TRACKS,
 )
-
 
 DEFAULT_MANIFEST_DIR = Path(__file__).resolve().parents[2] / "tools" / "manifests"
 _TOOL_ID_RE = re.compile(r"^tool:[a-z0-9][a-z0-9._-]*$")
@@ -198,7 +198,7 @@ class ToolContract:
             raise ToolContractError("compatibility must include runtime")
 
     @classmethod
-    def from_mapping(cls, data: Mapping[str, Any]) -> "ToolContract":
+    def from_mapping(cls, data: Mapping[str, Any]) -> ToolContract:
         """Parse and validate one Tool manifest mapping."""
 
         if not isinstance(data, Mapping):

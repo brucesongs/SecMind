@@ -13,7 +13,6 @@ from secmind.knowledge_contract import (
     search_knowledge,
 )
 
-
 SEED_MANIFEST = (
     Path(__file__).resolve().parents[1]
     / "knowledge"
@@ -134,9 +133,11 @@ class KnowledgeContractTests(unittest.TestCase):
         raw["id"] = "knowledge:missing-facts-test"
         raw["facts_file"] = "knowledge/packs/not-present/facts.json"
         manifest = KnowledgeContract.from_mapping(raw)
-        with tempfile.TemporaryDirectory() as directory:
-            with self.assertRaises(KnowledgeContractError):
-                load_knowledge_facts(manifest, root=directory)
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            self.assertRaises(KnowledgeContractError),
+        ):
+            load_knowledge_facts(manifest, root=directory)
 
 
 if __name__ == "__main__":

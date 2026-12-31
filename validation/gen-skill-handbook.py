@@ -20,11 +20,10 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import yaml
-
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS_DIR = ROOT / "skills"
@@ -92,11 +91,11 @@ def scan_skills() -> list[dict]:
         defense_required = bool(fm.get("defense_triple_required", True))
         triple = {
             "has_defense_perspective": defense_required and bool(
-                re.search(DEFENSE_TRIPLE_STRICT["Defense Perspective"], content, re.M)),
+                re.search(DEFENSE_TRIPLE_STRICT["Defense Perspective"], content, re.MULTILINE)),
             "has_detection": defense_required and bool(
-                re.search(DEFENSE_TRIPLE_STRICT["Detection Methods"], content, re.M)),
+                re.search(DEFENSE_TRIPLE_STRICT["Detection Methods"], content, re.MULTILINE)),
             "has_evasion": defense_required and bool(
-                re.search(DEFENSE_TRIPLE_STRICT["Defense Evasion Techniques"], content, re.M)),
+                re.search(DEFENSE_TRIPLE_STRICT["Defense Evasion Techniques"], content, re.MULTILINE)),
         }
 
         raw_contract = fm.get("secmind_contract") or metadata.get("secmind_contract")
@@ -128,7 +127,7 @@ def build_index(skills: list[dict]) -> dict:
     version = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").exists() else "dev"
     return {
         "metadata": {
-            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "generated_at": datetime.now(UTC).isoformat(timespec="seconds"),
             "secmind_version": version,
             "total_skills": len(skills),
             "total_domains": len(domains),
@@ -147,8 +146,8 @@ def render_handbook(index: dict) -> str:
     lines = [
         "# SecMind SKILL 使用手册",
         "",
-        f"> **版本**: {meta['secmind_version']} | **生成日期**: {meta['generated_at'][:10]} | "
-        f"**SKILL 总数**: {meta['total_skills']} / **域数**: {meta['total_domains']}",
+        (f"> **版本**: {meta['secmind_version']} | **生成日期**: {meta['generated_at'][:10]} | "
+        f"**SKILL 总数**: {meta['total_skills']} / **域数**: {meta['total_domains']}"),
         "> 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。",
         "",
         "---",
@@ -181,8 +180,8 @@ def render_handbook(index: dict) -> str:
             lines += [
                 f"### {name}",
                 "",
-                f"**版本**: {s['version']} | **域**: {s['domain']} | "
-                f"**MITRE**: {s['mitre']}{owasp}{reviewed}",
+                (f"**版本**: {s['version']} | **域**: {s['domain']} | "
+                f"**MITRE**: {s['mitre']}{owasp}{reviewed}"),
                 "",
                 f"> {s['description']}",
                 "",
@@ -204,8 +203,8 @@ def render_matrix(index: dict) -> str:
     lines = [
         "# SecMind 域覆盖矩阵",
         "",
-        f"> **版本**: {meta['secmind_version']} | **生成日期**: {meta['generated_at'][:10]} | "
-        f"**SKILL 总数**: {meta['total_skills']} / **域数**: {meta['total_domains']}",
+        (f"> **版本**: {meta['secmind_version']} | **生成日期**: {meta['generated_at'][:10]} | "
+        f"**SKILL 总数**: {meta['total_skills']} / **域数**: {meta['total_domains']}"),
         "> 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。",
         "",
         "| 域 | SKILL 数 | Defense Triple 完整 | 豁免 | SKILL 清单 |",

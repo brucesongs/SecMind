@@ -5,11 +5,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Iterable, Mapping, TextIO
-
+from typing import Any, TextIO
 
 AUDIT_SCHEMA_VERSION = 2
 GENESIS_RECORD_HASH = "0" * 64
@@ -24,7 +24,7 @@ def output_hash(value: Any) -> str:
 
 
 def utc_now() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
+    return datetime.now(UTC).isoformat(timespec="milliseconds")
 
 
 def _record_hash(record: Mapping[str, Any]) -> str:
@@ -54,7 +54,7 @@ class PermissionPolicy:
         self.allowed_tools = frozenset(allowed_tools or ())
 
     @classmethod
-    def from_environment(cls, default_tools: set[str] | frozenset[str]) -> "PermissionPolicy":
+    def from_environment(cls, default_tools: set[str] | frozenset[str]) -> PermissionPolicy:
         raw = os.getenv("SECMIND_MCP_ALLOWED_TOOLS")
         if raw is None:
             return cls(default_tools)
@@ -220,7 +220,7 @@ class AuditLog:
             self._path.parent.mkdir(parents=True, exist_ok=True)
 
     @classmethod
-    def from_environment(cls, sink: TextIO | None = None) -> "AuditLog":
+    def from_environment(cls, sink: TextIO | None = None) -> AuditLog:
         path = os.getenv("SECMIND_AUDIT_PATH")
         return cls(sink=sink, path=path)
 

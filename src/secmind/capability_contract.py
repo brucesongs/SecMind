@@ -7,9 +7,9 @@ agent or published by SecMind.
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Mapping
-
+from typing import Any
 
 LAYERS = ("skill", "mcp", "tool", "knowledge")
 TRACKS = ("red", "blue", "purple", "governance")
@@ -97,7 +97,7 @@ class CapabilityContract:
             raise CapabilityContractError("contract_compliant must be boolean")
 
     @classmethod
-    def from_mapping(cls, data: Mapping[str, Any]) -> "CapabilityContract":
+    def from_mapping(cls, data: Mapping[str, Any]) -> CapabilityContract:
         """Parse and validate a contract mapping."""
 
         if not isinstance(data, Mapping):

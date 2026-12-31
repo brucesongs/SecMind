@@ -60,7 +60,7 @@ class DefenseReviewTests(unittest.TestCase):
                     self.assertEqual(conflict["status"], "fail")
                     self.assertEqual(conflict["failed"], [key])
                     self.assertTrue(conflict["missing"])
-                    with self.assertRaises(ValueError):
+                    with self.assertRaises(TypeError):
                         review_controls(name, {key: True})
 
     def test_domain_signals_map_only_to_their_own_criterion(self):
@@ -103,7 +103,7 @@ class DefenseReviewTests(unittest.TestCase):
                 target = "skill:" + slug
                 raw = (SKILLS / slug / "payloads.md").read_text()
                 cases = re.findall(
-                    r"```json\n(.*?)\n```\n\nExpected: `([a-z_]+)`", raw, re.S
+                    r"```json\n(.*?)\n```\n\nExpected: `([a-z_]+)`", raw, re.DOTALL
                 )
                 self.assertEqual(len(cases), 7)
                 for data, expected in cases:

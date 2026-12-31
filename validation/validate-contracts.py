@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+
 from secmind.dependency_resolution import dependency_report
 from secmind.knowledge_contract import load_knowledge_manifests
 from secmind.tools_contract import load_tool_manifests

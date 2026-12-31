@@ -45,7 +45,7 @@ def validate_payloads(skill_dir: Path) -> dict:
     content = payload_file.read_text(encoding="utf-8", errors="replace")
     lines = content.count("\n")
     code_blocks = len(re.findall(r"```", content)) // 2
-    sections = len(re.findall(r"^##+ ", content, re.M))
+    sections = len(re.findall(r"^##+ ", content, re.MULTILINE))
     placeholders = []
     for pattern in PLACEHOLDER_PATTERNS:
         matches = re.findall(pattern, content, re.IGNORECASE)

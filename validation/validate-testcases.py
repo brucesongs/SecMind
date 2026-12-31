@@ -49,10 +49,10 @@ def validate_testcases(skill_dir: Path) -> dict:
     lines = content.count("\n")
 
     # Count test cases (## TC- patterns or ### TC- patterns)
-    tc_count = len(re.findall(r"^##+\s*(TC-|Test Case|TC\d)", content, re.M))
+    tc_count = len(re.findall(r"^##+\s*(TC-|Test Case|TC\d)", content, re.MULTILINE))
     if tc_count == 0:
         # Alternative: count "## " sections that look like test cases
-        tc_count = len(re.findall(r"^##+\s+\d+\.", content, re.M))
+        tc_count = len(re.findall(r"^##+\s+\d+\.", content, re.MULTILINE))
 
     # Check AAA pattern
     aaa_found = sum(1 for p in AAA_PATTERNS if re.search(p, content, re.IGNORECASE))

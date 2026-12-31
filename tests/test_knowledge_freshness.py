@@ -1,13 +1,13 @@
 import json
+import unittest
 from dataclasses import replace
 from datetime import date
-import unittest
 
 from secmind.knowledge_contract import (
     KnowledgeContractError,
+    load_knowledge_facts,
     load_knowledge_manifests,
     source_freshness,
-    load_knowledge_facts,
 )
 from secmind.mcp_security import AuditLog
 from tests.test_defense_reviews import call

@@ -12,7 +12,8 @@ import os
 import re
 import sys
 import uuid
-from typing import Any, Mapping
+from collections.abc import Mapping
+from typing import Any
 
 from .capability_authorization import (
     CapabilityAuthorizationPolicy,
@@ -34,15 +35,14 @@ from .knowledge_contract import (
     search_knowledge,
     source_freshness,
 )
-from .permission_check import INPUT_SCHEMA, OUTPUT_SCHEMA, check_permissions
-from .tool_runner import ToolRunner
 from .mcp_security import (
     AuditLog,
     PermissionPolicy,
     build_audit_record,
     utc_now,
 )
-
+from .permission_check import INPUT_SCHEMA, OUTPUT_SCHEMA, check_permissions
+from .tool_runner import ToolRunner
 
 PROTOCOL_VERSION = "2026-01-28"
 SERVER_NAME = "secmind-capability-registry"
@@ -550,7 +550,7 @@ def _invoke_tool(
     if tool_name == "review_controls":
         try:
             return review_controls(arguments["name"], arguments["observations"]), "ok"
-        except (OSError, ValueError, KeyError) as exc:
+        except (OSError, ValueError, TypeError, KeyError) as exc:
             raise MCPError("invalid review observations or unavailable profile") from exc
     if tool_name == "capability_inventory":
         inventory = capability_inventory()
@@ -776,9 +776,8 @@ def _call_tool(
         tool_name, audit_args if tool_name == "review_controls" else tool_args
     )
     try:
-        if tool_name == "review_controls":
-            if set(tool_args) != {"name", "observations"}:
-                raise MCPError("invalid review arguments")
+        if tool_name == "review_controls" and set(tool_args) != {"name", "observations"}:
+            raise MCPError("invalid review arguments")
         if tool_name == "knowledge_freshness" and (
             set(tool_args) != {"id"}
             or not isinstance(tool_args["id"], str)

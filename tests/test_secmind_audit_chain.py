@@ -92,11 +92,11 @@ class AuditChainTests(unittest.TestCase):
                     raise PermissionError("simulated read-only audit destination")
                 return original_open(target, mode, *args, **kwargs)
 
-            with patch.object(Path, "open", fail_append):
-                with self.assertRaisesRegex(
-                    AuditChainError, "could not persist audit record"
-                ):
-                    audit_log.append(record("2", "skill:web-xss"))
+            with (
+                patch.object(Path, "open", fail_append),
+                self.assertRaisesRegex(AuditChainError, "could not persist audit record"),
+            ):
+                audit_log.append(record("2", "skill:web-xss"))
 
             self.assertEqual(len(audit_log.records), 1)
             verification = audit_log.verify()

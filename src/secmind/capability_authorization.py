@@ -7,12 +7,12 @@ finer boundary based on the actual capability ID selected by a request.
 from __future__ import annotations
 
 import os
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from fnmatch import fnmatchcase
-from typing import Any, Iterable, Mapping
+from typing import Any
 
 from .permission_check import TOOL_ID as PERMISSION_CHECK_ID
-
 
 DEFAULT_ALLOWED_PATTERNS = frozenset({"*"})
 MCP_REGISTRY_CAPABILITY_ID = "mcp:secmind-capability-registry"
@@ -39,7 +39,7 @@ class CapabilityAuthorizationPolicy:
         self.allowed_patterns = frozenset(pattern.strip() for pattern in patterns)
 
     @classmethod
-    def from_environment(cls) -> "CapabilityAuthorizationPolicy":
+    def from_environment(cls) -> CapabilityAuthorizationPolicy:
         raw = os.getenv("SECMIND_ALLOWED_CAPABILITIES")
         if raw is None:
             return cls(DEFAULT_ALLOWED_PATTERNS)

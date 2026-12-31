@@ -14,7 +14,6 @@ from secmind.capability_registry import (
     load_skill_index,
 )
 
-
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INDEX = ROOT / "docs" / "skills" / "SKILL_INDEX.json"
 DEFAULT_JSON = ROOT / "docs" / "product" / "CAPABILITY-INVENTORY.json"

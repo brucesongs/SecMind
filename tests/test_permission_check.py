@@ -101,6 +101,7 @@ class PermissionCheckTests(unittest.TestCase):
             text=True,
             capture_output=True,
             timeout=5,
+            check=False,
         )
 
     def test_audit_omits_snapshots_on_all_paths(self):

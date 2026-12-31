@@ -17,7 +17,7 @@ def review_controls(name: str, observations: dict) -> dict:
         raise ValueError("unsupported review profile")
     profile = json.loads((SKILLS / name / "review.json").read_text(encoding="utf-8"))
     if not isinstance(profile, dict) or not isinstance(profile.get("checks"), dict):
-        raise ValueError("invalid profile")
+        raise TypeError("invalid profile")
     rules = profile["checks"]
     if (
         not isinstance(observations, dict)
@@ -30,7 +30,7 @@ def review_controls(name: str, observations: dict) -> dict:
     for key in rules:
         raw = observations.get(key, "unknown")
         if not isinstance(raw, str):
-            raise ValueError("invalid observation type")
+            raise TypeError("invalid observation type")
         label = signals.get(key, {}).get(raw, raw)
         if label not in ("pass", "fail", "unknown"):
             raise ValueError("invalid observation")
