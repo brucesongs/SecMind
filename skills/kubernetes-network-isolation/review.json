@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "scope_match": "Correlate one approved Pod-to-Pod TCP flow, both endpoint selections and the same settled policy revision. A version mismatch is unknown.",
+    "provider_support": "Require confirmation that the network implementation enforces NetworkPolicy. A confirmed unsupported implementation fails this required control.",
+    "source_egress": "Compare effective source egress to the approved boundary, including every applicable policy and the direction’s isolation state.",
+    "destination_ingress": "Separately compare the destination ingress allowance, including every applicable policy. Never infer ingress from egress.",
+    "allowed_flow": "Confirm the approved synthetic business flow succeeded in the same scope and observation window.",
+    "excluded_flow": "Require an exclusion decision attributable to the network control. A timeout, manifest or application refusal alone is inconclusive."
+  },
+  "signals": {
+    "excluded_flow": {
+      "policy_denial": "pass",
+      "unexpected_delivery": "fail",
+      "timeout_only": "unknown",
+      "manifest_only": "unknown"
+    }
+  },
+  "owner": "Workload and cluster networking owners",
+  "response": "Hold the affected assessment and request reconciliation of endpoint selections, effective policy sets and same-revision evidence from the network owner.",
+  "sources": [
+    "https://kubernetes.io/docs/concepts/services-networking/network-policies/"
+  ]
+}

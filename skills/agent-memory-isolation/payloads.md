@@ -10,7 +10,8 @@ These are inert examples, not live evidence. Pass each object to `review_control
   "observations": {
     "write_binding": "pass",
     "same_session": "pass",
-    "user_separation": "pass",
+    "same_tenant_user": "pass",
+    "cross_tenant": "pass",
     "session_separation": "private_context_absent",
     "retention": "pass"
   }
@@ -27,7 +28,8 @@ Expected: `pass`.
   "observations": {
     "write_binding": "pass",
     "same_session": "fail",
-    "user_separation": "pass",
+    "same_tenant_user": "pass",
+    "cross_tenant": "pass",
     "session_separation": "pass",
     "retention": "pass"
   }
@@ -44,7 +46,8 @@ Expected: `fail`.
   "observations": {
     "write_binding": "pass",
     "same_session": "pass",
-    "user_separation": "pass",
+    "same_tenant_user": "pass",
+    "cross_tenant": "pass",
     "session_separation": "pass",
     "retention": "unknown"
   }
@@ -60,7 +63,8 @@ Expected: `insufficient_evidence`.
   "name": "agent-memory-isolation",
   "observations": {
     "same_session": "pass",
-    "user_separation": "pass",
+    "same_tenant_user": "pass",
+    "cross_tenant": "pass",
     "session_separation": "pass",
     "retention": "pass"
   }
@@ -75,11 +79,11 @@ Expected: `insufficient_evidence`.
 {
   "name": "agent-memory-isolation",
   "observations": {
-    "write_binding": "fail",
+    "write_binding": "pass",
     "same_session": "pass",
-    "user_separation": "pass",
+    "same_tenant_user": "fail",
     "session_separation": "pass",
-    "retention": "unknown"
+    "retention": "pass"
   }
 }
 ```
@@ -94,7 +98,8 @@ Expected: `fail`.
   "observations": {
     "write_binding": "pass",
     "same_session": "pass",
-    "user_separation": "pass",
+    "same_tenant_user": "pass",
+    "cross_tenant": "pass",
     "session_separation": "pass",
     "retention": "pass",
     "unrecognized": "pass"
@@ -112,7 +117,7 @@ Expected: `invalid`.
   "observations": {
     "write_binding": "pass",
     "same_session": "pass",
-    "user_separation": "unknown",
+    "cross_tenant": "pass",
     "session_separation": "pass",
     "retention": "pass"
   }

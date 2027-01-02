@@ -114,7 +114,7 @@ claim that these editions are the newest. Recheck when either source changes.
 
 ### Additional defensive packs and freshness
 
-`knowledge:agent-memory-boundaries` and `knowledge:release-provenance` contain scoped OWASP and SLSA guidance, respectively. `knowledge:pod-admission`, `knowledge:inference-limits`, `knowledge:telemetry-minimization` and `knowledge:response-handoff` add bounded blue guidance. All eight bundled packs schedule every cited source separately. See [the review guide](DEFENSE-REVIEWS.md) for the UTC deadline and re-review policy. This checks time, not publisher content.
+`knowledge:agent-memory-boundaries` and `knowledge:release-provenance` contain scoped OWASP and SLSA guidance, respectively. `knowledge:pod-admission`, `knowledge:inference-limits`, `knowledge:telemetry-minimization` and `knowledge:response-handoff` add bounded blue guidance. All nine bundled packs schedule every cited source separately. See [the review guide](DEFENSE-REVIEWS.md) for the UTC deadline and re-review policy. This checks time, not publisher content.
 
 ## 9. Current Implementation
 

@@ -86,7 +86,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Classify current skills by red / blue / purple / governance
 - Identify missing defensive and governance capabilities
 
-**Status: complete.** 161 skills are classified.
+**Status: complete.** 162 skills are classified.
 
 ### Phase 1 — Capability Contract
 
@@ -94,7 +94,7 @@ Every offensive skill should eventually have a defensive counterpart and a purpl
 - Define validation and audit requirements
 - Define composability rules
 
-**Status: first implementation complete.** Thirty skills now have explicit contract-complete metadata: five P0 defensive skills, eight defensive reviews and seventeen reviewed imports (including three metadata-only governance contracts). The remaining 131 imported skills are explicitly marked draft and incomplete.
+**Status: first implementation complete.** Thirty-one skills now have explicit contract-complete metadata: five P0 defensive skills, nine defensive reviews and seventeen reviewed imports (including three metadata-only governance contracts). The remaining 131 imported skills are explicitly marked draft and incomplete.
 
 ### Phase 2 — MCP Foundation
 
@@ -132,11 +132,11 @@ This project starts from the completed legacy skill corpus, including:
 - Authorization, sandbox, and audit foundations
 - Agentic AI security capabilities
 
-The imported foundation is now augmented with five SecMind P0 defensive skills and eight evidence reviews. Seventeen imported skills have reviewed contracts; the other imported skills remain explicitly incomplete.
+The imported foundation is now augmented with five SecMind P0 defensive skills and nine evidence reviews. Seventeen imported skills have reviewed contracts; the other imported skills remain explicitly incomplete.
 
 ## 9. Next Priority
 
-The registry provides eight packs and per-source review deadlines. See [defensive reviews](DEFENSE-REVIEWS.md) for the limits of static evidence.
+The registry provides nine packs and per-source review deadlines. See [defensive reviews](DEFENSE-REVIEWS.md) for the limits of static evidence.
 
 1. Extend external Knowledge coverage and revisit confidence and freshness when sources change
 2. Continue reviewing high-value imported skills in bounded batches

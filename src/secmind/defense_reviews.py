@@ -11,6 +11,7 @@ PROFILES = (
     "agent-memory-isolation",
     "software-supply-chain-governance",
     "kubernetes-hardening",
+    "kubernetes-network-isolation",
     "ai-asset-protection",
     "data-protection-engineering",
     "incident-response-orchestration",
@@ -24,6 +25,20 @@ def review_controls(name: str, observations: dict) -> dict:
     if not isinstance(profile, dict) or not isinstance(profile.get("checks"), dict):
         raise TypeError("invalid profile")
     rules = profile["checks"]
+    # An older aggregate cannot attest two boundaries. Never invent the failing one.
+    legacy_failure = False
+    if (
+        name == "agent-memory-isolation"
+        and isinstance(observations, dict)
+        and "user_separation" in observations
+    ):
+        if {"same_tenant_user", "cross_tenant"}.intersection(observations):
+            raise ValueError("conflicting memory review formats")
+        observations = observations.copy()
+        previous = observations.pop("user_separation")
+        if previous not in ("pass", "fail", "unknown"):
+            raise ValueError("invalid legacy observation")
+        legacy_failure = previous == "fail"
     if (
         not isinstance(observations, dict)
         or not rules
@@ -42,6 +57,8 @@ def review_controls(name: str, observations: dict) -> dict:
         checks[key] = label
     failed = [k for k, v in checks.items() if v == "fail"]
     missing = [k for k, v in checks.items() if v == "unknown"]
+    if legacy_failure:
+        failed.append("user_separation")
     return {
         "id": f"skill:{name}",
         "status": "fail" if failed else "insufficient_evidence" if missing else "pass",

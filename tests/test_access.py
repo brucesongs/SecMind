@@ -26,7 +26,7 @@ FIELDS = {"permitted": ["event", "time"], "required": ["event"], "observed": ["e
 class DocumentTests(unittest.TestCase):
     def test_release_and_read_only_resources(self):
         self.assertEqual(__version__, (ROOT / "VERSION").read_text().strip())
-        self.assertEqual(len(PROFILES), 8)
+        self.assertEqual(len(PROFILES), 9)
         log = AuditLog()
         for name in PROFILES:
             for resource, file in DOCUMENTS.items():
@@ -129,7 +129,7 @@ class DocumentTests(unittest.TestCase):
             call("knowledge_inventory", {}, "layer:knowledge", log)["result"][
                 "structuredContent"
             ]["total"],
-            8,
+            9,
         )
         self.assertEqual(
             call("knowledge_inventory", {}, "knowledge:pod-admission", log)["error"][

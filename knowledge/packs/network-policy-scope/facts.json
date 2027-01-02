@@ -1,0 +1,20 @@
+{
+  "enforcement": {
+    "value": "Creating a policy object is insufficient without support from the network implementation.",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "applicability": "Native NetworkPolicy enforcement",
+    "review_question": "Which implementation confirms enforcement?"
+  },
+  "directions": {
+    "value": "Source egress and destination ingress must both permit a new connection; isolation is directional.",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "applicability": "New Pod-to-Pod TCP flows",
+    "review_question": "Is there an assessment for both endpoints?"
+  },
+  "composition": {
+    "value": "Applicable allow rules combine additively within a direction, independent of their order.",
+    "source": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+    "applicability": "Selected Pods and the policy revision in scope",
+    "review_question": "Does the evidence account for all applicable policies?"
+  }
+}

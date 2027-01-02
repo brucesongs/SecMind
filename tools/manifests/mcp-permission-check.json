@@ -84,7 +84,7 @@
   "environment": {
     "runtime": "Python",
     "runtime_version": ">=3.11,<4",
-    "package": "secmind 0.2.0",
+    "package": "secmind 0.3.0a1",
     "variables": [
       {
         "name": "PYTHONPATH",

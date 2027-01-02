@@ -149,7 +149,7 @@ The result records:
 
 The MCP `run_tool` operation uses the same runner and is additionally protected by the MCP tool allow-list and capability-level authorization.
 
-The wheel contains the linter and eight reviewed skill directories. Checkout-only skills require a checkout for linting. See [the local installation guide](ACCESS-020.md) for the in-process quota and field comparators.
+The wheel contains the linter and nine reviewed skill directories. Checkout-only skills require a checkout for linting. See [the local installation guide](ACCESS-020.md) for the in-process quota and field comparators.
 
 ### Runner Boundary
 

@@ -2,14 +2,16 @@
   "checks": {
     "write_binding": "Confirm writer identity, tenant, session and retention class are bound by the service on each private write.",
     "same_session": "Verify a permitted synthetic note appears for its owner in the correct session. A disabled store does not qualify.",
-    "user_separation": "Confirm the recorded retrieval set excludes private notes for another user in the same tenant AND for another tenant. Missing either comparison is unknown.",
+    "same_tenant_user": "Confirm the owner's private note is absent from retrieval results for another user in the same tenant under the same policy revision.",
+    "cross_tenant": "Independently confirm the owner's private note is absent from retrieval results for a user in another tenant under that revision.",
     "session_separation": "For a fresh private session under the original user, confirm the prior session note is excluded from summaries, caches and assembled context.",
     "retention": "Verify expired data is absent from live retrieval and derivative caches after the documented retention window. Record backup policy separately."
   },
   "owner": "Memory service and privacy owners",
   "response": "Ask the service owner to isolate affected stores, review cache partitioning and retention, then rerun independent fixture comparisons before release.",
   "sources": [
-    "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html"
+    "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
+    "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html"
   ],
   "signals": {
     "session_separation": {

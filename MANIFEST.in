@@ -27,3 +27,5 @@ include skills/kubernetes-hardening/SKILL.md skills/kubernetes-hardening/guides/
 include skills/ai-asset-protection/SKILL.md skills/ai-asset-protection/guides/handoff.md skills/ai-asset-protection/test-cases.md skills/ai-asset-protection/payloads.md skills/ai-asset-protection/review.json
 include skills/data-protection-engineering/SKILL.md skills/data-protection-engineering/guides/handoff.md skills/data-protection-engineering/test-cases.md skills/data-protection-engineering/payloads.md skills/data-protection-engineering/review.json
 include skills/incident-response-orchestration/SKILL.md skills/incident-response-orchestration/guides/handoff.md skills/incident-response-orchestration/test-cases.md skills/incident-response-orchestration/payloads.md skills/incident-response-orchestration/review.json
+include knowledge/manifests/network-policy-scope.json knowledge/packs/network-policy-scope/facts.json
+include skills/kubernetes-network-isolation/SKILL.md skills/kubernetes-network-isolation/guides/handoff.md skills/kubernetes-network-isolation/test-cases.md skills/kubernetes-network-isolation/payloads.md skills/kubernetes-network-isolation/review.json

@@ -2,6 +2,12 @@
 
 Older kali-claw and pre-reposition history remains available in Git history. This file now records SecMind product releases only.
 
+## Unreleased — 0.3.0a1
+
+- Separate same-tenant user and cross-tenant evidence in private memory reviews. Legacy aggregate passes require revalidation, aggregate failures remain blocking, and mixed forms are rejected. See the defensive review guide before upgrading.
+
+- Add a read-only Kubernetes network isolation evidence review and a separate source-backed Knowledge pack. Reuse existing MCP operations. Neither a policy declaration nor a timeout is positive evidence of enforcement.
+
 ## 2026-12-31 — SecMind 0.2.0
 
 > Version: `0.2.0`

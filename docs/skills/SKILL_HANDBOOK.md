@@ -1,6 +1,6 @@
 # SecMind SKILL 使用手册
 
-> **版本**: 0.2.0 | **生成日期**: 2026-12-31 | **SKILL 总数**: 161 / **域数**: 23
+> **版本**: 0.3.0a1 | **生成日期**: 2026-12-31 | **SKILL 总数**: 162 / **域数**: 23
 > 本文件由 `validation/gen-skill-handbook.py` 自动生成（以 skills/ frontmatter 为权威源），请勿手工编辑。
 
 ---
@@ -14,7 +14,7 @@
 - [cloud-container](#cloud-container) (11 个 SKILL)
 - [crypto-attack](#crypto-attack) (4 个 SKILL)
 - [data-attack](#data-attack) (4 个 SKILL)
-- [defense-detection](#defense-detection) (18 个 SKILL)
+- [defense-detection](#defense-detection) (19 个 SKILL)
 - [exploit-development](#exploit-development) (6 个 SKILL)
 - [fintech-blockchain](#fintech-blockchain) (4 个 SKILL)
 - [forensics](#forensics) (4 个 SKILL)
@@ -675,7 +675,7 @@
 
 ### agent-memory-isolation
 
-**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2027-01-01
 
 > Review user, tenant and session separation across memory stores, retrieval, summaries, caches and final context.
 
@@ -798,6 +798,18 @@
 **版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
 
 > Assess Pod Security Admission enforcement and exceptions for one namespace from supplied records.
+
+**Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
+
+**文件** (5): SKILL.md, guides/handoff.md, payloads.md, review.json, test-cases.md
+
+---
+
+### kubernetes-network-isolation
+
+**版本**: 0.2.0.2 | **域**: defense-detection | **MITRE**: N/A | reviewed 2026-12-31
+
+> Review sanitized Kubernetes NetworkPolicy evidence for required Pod-to-Pod TCP isolation, independently of workload admission.
 
 **Defense Triple**: Defense Perspective ✓ | Detection Methods ✓ | Defense Evasion ✓
 

@@ -28,9 +28,9 @@ Use the matching numbered JSON in payloads.md. No live data is required.
 
 ## TC-05: Mixed evidence
 
-- Arrange: load fixture 5 for `agent-memory-isolation`.
+- Arrange: load fixture 5 (confirmed same-tenant failure, no cross-tenant evidence) for `agent-memory-isolation`.
 - Act: submit as an authorized reviewer to `review_controls`.
-- Assert: `fail`; verify the returned reasons against the listed checks and confirm the target ID in the audit.
+- Assert: `fail`; `failed` lists `same_tenant_user` and `missing` lists `cross_tenant`. Confirm the target ID in the audit.
 
 ## TC-06: Unrecognized check
 
@@ -40,6 +40,6 @@ Use the matching numbered JSON in payloads.md. No live data is required.
 
 ## TC-07: Evidence boundary
 
-- Arrange: The tenant comparison is present but the second same-tenant user report is missing. Record user_separation as unknown.
+- Arrange: The tenant comparison is present but the second same-tenant user report is missing. Omit `same_tenant_user` and keep `cross_tenant` as `pass`.
 - Act: evaluate fixture 7 with the other checks passing.
-- Assert: `insufficient_evidence` names `user_separation`; do not sign off.
+- Assert: `insufficient_evidence` names `same_tenant_user`; do not sign off.

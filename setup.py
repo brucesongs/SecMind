@@ -35,6 +35,7 @@ class BuildAssets(build_py):
             "release-provenance",
             "inference-limits",
             "pod-admission",
+            "network-policy-scope",
             "response-handoff",
             "telemetry-minimization",
         ):

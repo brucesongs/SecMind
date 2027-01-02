@@ -1,0 +1,43 @@
+{
+  "id": "knowledge:network-policy-scope",
+  "name": "Kubernetes NetworkPolicy scope and direction",
+  "layer": "knowledge",
+  "track": "blue",
+  "version": "0.3.0a1",
+  "status": "review",
+  "risk_level": "low",
+  "authorization": "read-only",
+  "description": "Separate policy declarations from enforcement and distinguish source egress from destination ingress.",
+  "owner": "SecMind Capability Team",
+  "last_reviewed": "2026-12-31",
+  "source_citations": [
+    {
+      "title": "Kubernetes documentation: Network Policies",
+      "source_type": "external-guidance",
+      "path_or_url": "https://kubernetes.io/docs/concepts/services-networking/network-policies/",
+      "citation_strength": "strong",
+      "reviewed_on": "2026-12-31",
+      "review_days": 30
+    }
+  ],
+  "facts_file": "knowledge/packs/network-policy-scope/facts.json",
+  "confidence": "high",
+  "freshness_date": "2026-12-31",
+  "applicability": [
+    "Native Kubernetes NetworkPolicy on Pod-to-Pod TCP flows where the network implementation supports it."
+  ],
+  "counterexamples": [
+    "Pod Security Admission approval does not demonstrate network isolation.",
+    "An isolated direction alone is not evidence that the opposite direction has identical controls."
+  ],
+  "dependencies": [],
+  "validation": [
+    "PYTHONPATH=src python3 -m unittest tests.test_network_isolation tests.test_knowledge_freshness",
+    "PYTHONPATH=src python3 -m secmind.knowledge_contract --manifest knowledge/manifests/network-policy-scope.json"
+  ],
+  "limitations": [
+    "Only supplied observations for one declared Pod-to-Pod TCP boundary; no live tests or policy changes.",
+    "Not a decision about node traffic, host networking, service meshes, application identity or all cluster traffic."
+  ],
+  "contract_compliant": true
+}

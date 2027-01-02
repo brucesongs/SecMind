@@ -4,6 +4,14 @@ Scope: review existing approved, sanitized evidence, not a live assessment. The 
 
 [Four additional profiles, resources and two independent comparison tools](ACCESS-020.md) use the same least-privilege model.
 
+### 0.3.0a1 development: network evidence
+
+`kubernetes-network-isolation` is independent of `kubernetes-hardening` (admission). Ask `review_controls` for the new profile with empty observations first. Grant `skill:kubernetes-network-isolation` for the review and `knowledge:network-policy-scope` separately for the cited rationale. `manifest_only` and `timeout_only` do not demonstrate enforcement. The host supplies approved summaries only; this profile does not contact a cluster. See [the handoff](../../skills/kubernetes-network-isolation/guides/handoff.md).
+
+### 0.3.0a1 development: private memory migration
+
+In `agent-memory-isolation`, submit `same_tenant_user` and `cross_tenant` separately for a single evidence revision. An absent result remains `missing` even if the other is `failed`. Re-read criteria with `{}` before migration. Legacy `user_separation` pass or unknown is not evidence for either new check. Legacy failure remains `failed: ["user_separation"]` when no other checks fail, with both granular checks missing. Mixed forms are invalid. An existing 0.2.0 server still uses the old field; do not send the new shape until the server advertises both checks.
+
 ## 1. Authorize and evaluate a single profile
 
 Enable the operation and its **exact** target. Examples for a dedicated reviewer:

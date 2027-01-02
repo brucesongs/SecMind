@@ -202,6 +202,7 @@ _SEARCH_TERMS = {
     "agent-memory-isolation":"记忆隔离 上下文隔离 memory isolation",
     "mcp-tool-access-review":"工具权限 数据范围 read-only",
     "software-supply-chain-governance":"软件供应链 制品来源 supply chain provenance",
+    "kubernetes-network-isolation": "k8s network policy 网络隔离 网络策略",
     "kubernetes-hardening":"k8s pod admission 准入策略 容器加固",
     "ai-asset-protection":"quota token budget AI 配额 资源限额",
     "data-protection-engineering":"数据保护 日志脱敏 log redaction",

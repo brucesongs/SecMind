@@ -48,11 +48,11 @@ CONTRACT_COMPLETE_SKILLS = (
 class CapabilityRegistryTests(unittest.TestCase):
     def test_inventory_has_all_imported_and_new_skills(self):
         inventory = capability_inventory()
-        self.assertEqual(inventory["total"], 161)
-        self.assertEqual(sum(inventory["by_track"].values()), 161)
+        self.assertEqual(inventory["total"], 162)
+        self.assertEqual(sum(inventory["by_track"].values()), 162)
         self.assertEqual(set(inventory["by_track"]), set(TRACKS))
-        self.assertEqual(inventory["by_track"]["blue"], 29)
-        self.assertEqual(inventory["contract_compliant"], 30)
+        self.assertEqual(inventory["by_track"]["blue"], 30)
+        self.assertEqual(inventory["contract_compliant"], 31)
 
     def test_classification_is_deterministic_and_covers_all_tracks(self):
         capabilities = build_capabilities()

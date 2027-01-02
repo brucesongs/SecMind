@@ -169,12 +169,12 @@ Implemented:
 
 Current state:
 
-- 161 SKILL records are represented.
-- 30 skills have explicit contract-complete metadata.
+- 162 SKILL records are represented.
+- 31 skills have explicit contract-complete metadata.
 - 131 imported skills are marked as draft and contract-incomplete.
 - 4 Tool manifests are represented. Only skill lint is allowed through the subprocess runner; policy comparison runs in memory.
-- 8 Knowledge packs cover internal rules and seven scoped defensive topics.
-- The capability graph has 174 records and 56 dependency edges, with 0 errors and 78 review warnings.
+- 9 Knowledge packs cover internal rules and eight scoped defensive topics.
+- The capability graph has 176 records and 57 dependency edges, with 0 errors and 78 review warnings.
 - The MCP is read-only, deterministic, protected by tool and capability authorization, audited with a hash chain, and exposes dependency checks.
 
 See [CAPABILITY-CONTRACT-IMPLEMENTATION.md](CAPABILITY-CONTRACT-IMPLEMENTATION.md) and [MCP-AUDIT-AND-PERMISSIONS.md](MCP-AUDIT-AND-PERMISSIONS.md).

@@ -1,8 +1,8 @@
 {
   "metadata": {
-    "generated_at": "2026-12-31T03:49:08+00:00",
-    "secmind_version": "0.2.0",
-    "total_skills": 161,
+    "generated_at": "2026-12-31T23:08:12+00:00",
+    "secmind_version": "0.3.0a1",
+    "total_skills": 162,
     "total_domains": 23,
     "skill_version": "0.2.0.2",
     "source": "regenerated from skills/ frontmatter by validation/gen-skill-handbook.py"
@@ -86,6 +86,7 @@
       "identity-governance-hardening",
       "incident-response-orchestration",
       "kubernetes-hardening",
+      "kubernetes-network-isolation",
       "logging-monitoring",
       "mcp-tool-access-review",
       "network-detection-engineering",
@@ -419,12 +420,12 @@
       "name": "agent-memory-isolation",
       "description": "Review user, tenant and session separation across memory stores, retrieval, summaries, caches and final context.",
       "version": "0.2.0.2",
-      "compatibility": ">=0.1.0a4",
+      "compatibility": ">=0.3.0a1",
       "domain": "defense-detection",
       "category": "defensive-engineering",
       "mitre": "N/A",
       "owasp": "",
-      "last_reviewed": "2026-12-31",
+      "last_reviewed": "2027-01-01",
       "files": [
         "SKILL.md",
         "guides/handoff.md",
@@ -451,7 +452,8 @@
           "python3 validation/skill-lint.py --skill agent-memory-isolation",
           "python3 validation/validate-payloads.py --skill agent-memory-isolation",
           "python3 validation/validate-testcases.py --skill agent-memory-isolation",
-          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews"
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews",
+          "PYTHONPATH=src python3 -m unittest tests.test_memory_boundaries"
         ],
         "dependencies": [
           "knowledge:agent-memory-boundaries"
@@ -3147,6 +3149,51 @@
         ],
         "dependencies": [
           "knowledge:pod-admission"
+        ],
+        "contract_compliant": true
+      }
+    },
+    "kubernetes-network-isolation": {
+      "name": "kubernetes-network-isolation",
+      "description": "Review sanitized Kubernetes NetworkPolicy evidence for required Pod-to-Pod TCP isolation, independently of workload admission.",
+      "version": "0.2.0.2",
+      "compatibility": ">=0.3.0a1",
+      "domain": "defense-detection",
+      "category": "defensive-engineering",
+      "mitre": "N/A",
+      "owasp": "",
+      "last_reviewed": "2026-12-31",
+      "files": [
+        "SKILL.md",
+        "guides/handoff.md",
+        "payloads.md",
+        "review.json",
+        "test-cases.md"
+      ],
+      "defense_triple_required": true,
+      "has_defense_perspective": true,
+      "has_detection": true,
+      "has_evasion": true,
+      "secmind_contract": {
+        "layer": "skill",
+        "track": "blue",
+        "status": "review",
+        "risk_level": "medium",
+        "authorization": "read-only",
+        "owner": "SecMind Capability Team",
+        "limitations": [
+          "Only supplied observations for one declared Pod-to-Pod TCP boundary; no live tests or policy changes.",
+          "Not a decision about node traffic, host networking, service meshes, application identity or all cluster traffic."
+        ],
+        "validation": [
+          "python3 validation/skill-lint.py --skill kubernetes-network-isolation",
+          "python3 validation/validate-payloads.py --skill kubernetes-network-isolation",
+          "python3 validation/validate-testcases.py --skill kubernetes-network-isolation",
+          "PYTHONPATH=src python3 -m unittest tests.test_defense_reviews",
+          "PYTHONPATH=src python3 -m unittest tests.test_network_isolation"
+        ],
+        "dependencies": [
+          "knowledge:network-policy-scope"
         ],
         "contract_compliant": true
       }

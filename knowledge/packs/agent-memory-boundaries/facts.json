@@ -16,5 +16,11 @@
     "applicability": "Context assembly",
     "source": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
     "review_question": "Does the approved retrieval set match the actual task context?"
+  },
+  "tenant_scope": {
+    "value": "Keep tenant context bound to data access and cache isolation.",
+    "applicability": "Private records in a multi-tenant service; not an approved shared collection.",
+    "source": "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html",
+    "review_question": "Which separate records support isolation within the tenant and across tenants for the same revision?"
   }
 }

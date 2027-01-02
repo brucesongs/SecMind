@@ -46,13 +46,13 @@ The capability record also carries the common base metadata:
 
 | Metric | Count |
 |---|---:|
-| Total skills | 161 |
-| Explicit contract-complete skills | 30 |
+| Total skills | 162 |
+| Explicit contract-complete skills | 31 |
 | Legacy imported skills with derived draft contracts | 131 |
 | Validated Tool manifests | 4 |
-| Knowledge packs | 8 |
+| Knowledge packs | 9 |
 | MCP capabilities | 1 |
-| Total capability-graph records | 174 |
+| Total capability-graph records | 176 |
 
 The contract-complete skills are:
 
@@ -80,6 +80,7 @@ The contract-complete skills are:
 - `agent-memory-isolation`
 - `software-supply-chain-governance`
 - `kubernetes-hardening`
+- `kubernetes-network-isolation`
 - `ai-asset-protection`
 - `data-protection-engineering`
 - `incident-response-orchestration`
@@ -89,7 +90,7 @@ The contract-complete skills are:
 
 The first five are defensive P0 skills. The next four cover cloud, container, agent-plugin integrity, and Kubernetes attack paths. The next ten are the second review batch: they are direct dependencies of the P0 defensive skills, so reviewing them reduces real dependency warnings instead of randomly sampling the corpus.
 
-The eight defense profiles are workflows using `review_controls` with separate permissions for their knowledge sources.
+The nine defense profiles are workflows using `review_controls` with separate permissions for their knowledge sources.
 
 Legacy imported skills are not silently marked compliant. They receive a deterministic draft contract and an explicit limitation stating that their full contract metadata has not yet been reviewed.
 
@@ -113,12 +114,12 @@ The MCP registry now returns contract metadata through `get_skill`, inventory st
 
 `src/secmind/dependency_resolution.py` builds a local capability graph from:
 
-- 161 SKILL records
+- 162 SKILL records
 - 4 validated Tool manifests
-- 8 Knowledge packs
+- 9 Knowledge packs
 - 1 built-in MCP capability
 
-The current graph has 174 records and 56 dependency edges. It has 0 errors and 78 review warnings; the warnings identify incomplete imported dependencies, approval-boundary composition, higher-risk dependencies, and unreviewed compatibility hints.
+The current graph has 176 records and 57 dependency edges. It has 0 errors and 78 review warnings; the warnings identify incomplete imported dependencies, approval-boundary composition, higher-risk dependencies, and unreviewed compatibility hints.
 
 It resolves dependency references into a deterministic load order and reports:
 

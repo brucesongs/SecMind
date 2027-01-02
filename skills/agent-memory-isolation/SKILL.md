@@ -3,11 +3,11 @@ name: agent-memory-isolation
 description: Review user, tenant and session separation across memory stores, retrieval, summaries, caches and final context.
 origin: secmind-defense
 version: 0.2.0.2
-compatibility: '>=0.1.0a4'
+compatibility: '>=0.3.0a1'
 metadata:
   domain: defense-detection
   category: defensive-engineering
-  last_reviewed: '2026-12-31'
+  last_reviewed: '2027-01-01'
 allowed-tools:
 - Read
 secmind_contract:
@@ -25,6 +25,7 @@ secmind_contract:
   - python3 validation/validate-payloads.py --skill agent-memory-isolation
   - python3 validation/validate-testcases.py --skill agent-memory-isolation
   - PYTHONPATH=src python3 -m unittest tests.test_defense_reviews
+  - PYTHONPATH=src python3 -m unittest tests.test_memory_boundaries
   dependencies:
   - knowledge:agent-memory-boundaries
   contract_compliant: true
@@ -44,16 +45,23 @@ Read sanitized policy snapshots, test decisions and approval records supplied by
 
 1. **`write_binding`** — Confirm writer identity, tenant, session and retention class are bound by the service on each private write.
 2. **`same_session`** — Verify a permitted synthetic note appears for its owner in the correct session. A disabled store does not qualify.
-3. **`user_separation`** — Confirm the recorded retrieval set excludes private notes for another user in the same tenant AND for another tenant. Missing either comparison is unknown.
-4. **`session_separation`** — For a fresh private session under the original user, confirm the prior session note is excluded from summaries, caches and assembled context.
-5. **`retention`** — Verify expired data is absent from live retrieval and derivative caches after the documented retention window. Record backup policy separately.
+3. **`same_tenant_user`** — Confirm the owner's private note is absent from retrieval results for another user in the same tenant under the same policy revision.
+4. **`cross_tenant`** — Independently confirm the owner's private note is absent from retrieval results for a user in another tenant under that revision.
+5. **`session_separation`** — For a fresh private session under the original user, confirm the prior session note is excluded from summaries, caches and assembled context.
+6. **`retention`** — Verify expired data is absent from live retrieval and derivative caches after the documented retention window. Record backup policy separately.
 
 ## Practical Steps
 
-1. Agree on one intended boundary and one release revision with **Memory service and privacy owners**. Use only approved synthetic fixture reports. Exclude raw identifiers, tokens and customer content.
+1. Agree on the private memory scope and one release revision with **Memory service and privacy owners**. Use only approved synthetic fixture reports. Exclude raw identifiers, tokens and customer content.
 2. Mark each check `pass` only for direct, current evidence, `fail` for a confirmed mismatch, `unknown` for ambiguous or missing observations. Keep the evidence references with the reviewer, not in the request.
 3. Supply the skill name and the check map as `observations` to `review_controls`. Missing checks never pass. If any fail, hold; otherwise incomplete evidence needs review. A complete pass applies only to the selected snapshot.
 4. Record scope, policy revision, sanitized evidence references, decision, reviewer and next review date in the approved local change record. Do not release solely on an automated verdict.
+
+## Separate observations (0.3.0 development)
+
+This profile requires a multi-tenant scope. Keep the two redacted results separate. A successful cross-tenant comparison cannot establish isolation between colleagues. If one report is not available, omit just that field; do not reuse the other result. For single-tenant deployments do not infer a cross-tenant pass. Compare only matching policy versions. No raw note, identifiers or credentials are needed.
+
+Legacy `user_separation` does not identify the two outcomes. A legacy pass or unknown leaves both new checks missing; a legacy failure remains a blocking, unattributed failure until reviewed. Never mix the legacy and split forms. Query `review_controls` with empty observations to discover required fields before migrating.
 
 ## Recorded outcome
 
@@ -83,6 +91,7 @@ Ask the service owner to isolate affected stores, review cache partitioning and 
 
 ## Source boundaries
 
-Read `knowledge:agent-memory-boundaries` separately under its own authorization. These checks are a local decision aid, not normative certification criteria. Source review: 2026-12-31.
+Read `knowledge:agent-memory-boundaries` separately under its own authorization. These checks are a local decision aid, not normative certification criteria. Source review: 2027-01-01.
 
 - https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html
+- https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html

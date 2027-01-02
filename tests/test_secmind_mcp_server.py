@@ -65,9 +65,9 @@ class SecMindMCPServerTests(unittest.TestCase):
         result = response["result"]
         self.assertFalse(result["isError"])
         payload = json.loads(result["content"][0]["text"])
-        self.assertEqual(payload["total"], 161)
-        self.assertEqual(payload["by_track"]["blue"], 29)
-        self.assertEqual(payload["contract_compliant"], 30)
+        self.assertEqual(payload["total"], 162)
+        self.assertEqual(payload["by_track"]["blue"], 30)
+        self.assertEqual(payload["contract_compliant"], 31)
         self.assertEqual(set(payload["by_track"]), {"red", "blue", "purple", "governance"})
 
     def test_read_scope_search_and_authorized_lookup(self):
@@ -118,8 +118,8 @@ class SecMindMCPServerTests(unittest.TestCase):
         result = response["result"]
         self.assertFalse(result["isError"])
         payload = json.loads(result["content"][0]["text"])
-        self.assertEqual(payload["total_capabilities"], 174)
-        self.assertEqual(payload["total_dependencies"], 56)
+        self.assertEqual(payload["total_capabilities"], 176)
+        self.assertEqual(payload["total_dependencies"], 57)
         self.assertTrue(payload["ok"])
         self.assertIn("skill:cloud-posture-hardening", payload["resolved_order"])
         self.assertIn("tool:skill-lint", payload["resolved_order"])

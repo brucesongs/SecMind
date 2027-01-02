@@ -8,11 +8,11 @@ After the P0 defensive batch, cloud posture addition, and second high-value impo
 
 | Track | Count | Share |
 |---|---:|---:|
-| Red | 96 | 59.6% |
-| Purple | 28 | 17.4% |
-| Blue | 29 | 18.0% |
-| Governance | 8 | 5.0% |
-| **Total** | **161** | **100%** |
+| Red | 96 | 59.3% |
+| Purple | 28 | 17.3% |
+| Blue | 30 | 18.5% |
+| Governance | 8 | 4.9% |
+| **Total** | **162** | **100%** |
 
 The imported corpus is useful for offensive research, but SecMind must continue adding defensive capabilities until blue skills are a practical selection surface for defenders, not a minor appendix.
 
@@ -42,7 +42,7 @@ Each skill includes:
 | Area | Existing red examples | Existing blue examples | Missing defensive capability | Proposed skill | Priority |
 |---|---|---|---|---|---|
 | Cloud | `cloud-identity-attack`, `sase-sse-attack` | `cloud-security`, `cloud-posture-hardening` | Covered for baseline posture; deeper cloud incident response remains later | — | Covered |
-| Kubernetes | `kubernetes-attack` | `container-security`, `kubernetes-hardening` | Pod admission only; runtime still open | — | Partial |
+| Kubernetes | `kubernetes-attack` | `container-security`, `kubernetes-hardening`, `kubernetes-network-isolation` | Pod admission and network evidence review; runtime enforcement remains external | — | Partial |
 | Supply chain | `ci-cd-supply-chain-attack`, `ai-agent-supply-chain-attack` | `software-supply-chain-governance` | Release report review covered; live CI enforcement remains external | — | Partial |
 | Agent security | `agent-memory-context-poisoning`, `inter-agent-protocol-abuse` | `mcp-plugin-integrity-audit`, `mcp-tool-access-review`, `agent-identity-isolation`, `agent-memory-isolation` | Review profiles available; runtime enforcement remains external | `agent-guardrail-engineering` | P1 |
 | AI assets | `llmjacking-ai-asset-abuse` | `ai-asset-protection` | Quota evidence only; no live billing | — | Partial |
@@ -53,7 +53,7 @@ Each skill includes:
 
 Web, API, network, identity, and cloud rows from the previous P0 matrix are now covered by the five implemented defensive skills. Their high-value offensive dependencies are represented by fourteen reviewed imported skills in total; this improves traceability but does not change the blue-skill count.
 
-Eight blue review profiles include synthetic regression cases. See [access and scope](ACCESS-020.md).
+Nine blue review profiles include synthetic regression cases. See [access and scope](ACCESS-020.md).
 
 ## 4. Pairing Rule
 
@@ -76,4 +76,4 @@ The defense gap is closed when:
 4. Defensive skills include detection, hardening, response, and limitations
 5. The MCP registry exposes both red and blue capabilities for agent selection
 
-Current status: 29 blue versus 96 red (30.2% relative to red; 18.0% of all skills), and 30 of 161 have complete contracts. The count target is met, not the entire defense gap. Live enforcement and cross-environment validation remain outside the static reviews.
+Current status: 30 blue versus 96 red (31.25% relative to red; 18.5% of all skills), and 31 of 162 have complete contracts. The count target is met, not the entire defense gap. Live enforcement and cross-environment validation remain outside the static reviews.

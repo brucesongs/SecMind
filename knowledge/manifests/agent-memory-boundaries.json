@@ -3,32 +3,41 @@
   "name": "Private agent memory boundaries",
   "layer": "knowledge",
   "track": "blue",
-  "version": "0.1.0a4",
+  "version": "0.3.0a1",
   "status": "review",
   "risk_level": "low",
   "authorization": "read-only",
   "description": "Review of private user and session memory, context retrieval and retention.",
   "owner": "SecMind Capability Team",
-  "last_reviewed": "2026-12-31",
+  "last_reviewed": "2027-01-01",
   "source_citations": [
     {
       "title": "OWASP AI Agent Security Cheat Sheet: Memory & Context Security",
       "source_type": "external-guidance",
       "path_or_url": "https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html",
       "citation_strength": "strong",
-      "reviewed_on": "2026-12-31",
+      "reviewed_on": "2027-01-01",
+      "review_days": 30
+    },
+    {
+      "title": "OWASP Multi Tenant Security Cheat Sheet: isolation and caching",
+      "source_type": "external-guidance",
+      "path_or_url": "https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html",
+      "citation_strength": "strong",
+      "reviewed_on": "2027-01-01",
       "review_days": 30
     }
   ],
   "facts_file": "knowledge/packs/agent-memory-boundaries/facts.json",
   "confidence": "high",
-  "freshness_date": "2026-12-31",
+  "freshness_date": "2027-01-01",
   "applicability": [
     "Review of private user and session memory, context retrieval and retention."
   ],
   "counterexamples": [
     "Shared reference data can have a different approved visibility policy.",
-    "A response containing no private text does not establish retrieval isolation."
+    "A response containing no private text does not establish retrieval isolation.",
+    "A result from another tenant does not establish same-tenant user privacy."
   ],
   "dependencies": [],
   "validation": [
